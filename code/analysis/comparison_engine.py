@@ -5,7 +5,7 @@ from __future__ import annotations
 from dataclasses import dataclass
 from typing import Iterable, Optional
 
-from ingestion.schema_validator import ABTestArmRecord, MarketingRequest, VideoSegmentMetricRecord
+from ingestion.schema_validator import ABTestArmRecord, MarketingRequest
 from retrieval.creative_retriever import CreativeAssetBundle
 from retrieval.performance_retriever import DeliveryPerformanceBundle
 from utils.logging_config import get_logger

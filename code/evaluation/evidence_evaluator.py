@@ -49,7 +49,7 @@ class EvidenceEvaluator:
             referenced_delivery_ids=brief_ctx.referenced_delivery_ids,
         )
 
-        allowed_source_ids = self._collect_allowed_source_ids(request, perf, brief_ctx)
+        allowed_source_ids = self._collect_allowed_source_ids(request, perf)
 
         # 1. Check trace retrieval accuracy and cutoff compliance when trace is provided
         if trace is not None:
@@ -156,7 +156,6 @@ class EvidenceEvaluator:
         self,
         request: MarketingRequest,
         perf: RetrievedPerformance,
-        brief_ctx: Any,
     ) -> set[str]:
         allowed: set[str] = {request.case_id, request.campaign_id}
         for sc in perf.scopes:

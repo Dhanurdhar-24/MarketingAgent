@@ -98,9 +98,6 @@ class ConstraintEvaluator:
         )
 
         scopes_by_id = {s.scope_id: s for s in perf.scopes}
-        bundles_by_pair: dict[tuple[str, str], list[Any]] = defaultdict(list)
-        for b in perf.delivery_bundles:
-            bundles_by_pair[(b.ad.ad_id, b.scope.scope_id)].append(b)
         metrics_by_pair: dict[tuple[str, str], list[Any]] = defaultdict(list)
         for m in analyzed:
             metrics_by_pair[(m.ad_id, m.scope_id)].append(m)

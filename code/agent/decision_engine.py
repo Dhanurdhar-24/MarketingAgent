@@ -9,7 +9,7 @@ from typing import Any, Optional, Protocol
 
 import httpx
 
-from analysis.comparison_engine import ABTestAnalysis, ComparisonEngine, PeerBenchmarkEvaluation
+from analysis.comparison_engine import ABTestAnalysis, PeerBenchmarkEvaluation
 from analysis.creative_analyzer import CreativeAnalysisReport
 from analysis.metric_analyzer import AnalyzedDeliveryMetrics
 from analysis.uncertainty_analyzer import UncertaintyReport

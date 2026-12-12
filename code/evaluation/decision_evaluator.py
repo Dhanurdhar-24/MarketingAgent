@@ -4,16 +4,14 @@ from __future__ import annotations
 
 import json
 from dataclasses import dataclass
-from typing import Any, Optional
+from typing import Optional
 
 from agent.budget_allocator import BudgetAllocator
-from analysis.comparison_engine import ComparisonEngine
 from analysis.metric_analyzer import MetricAnalyzer
 from analysis.uncertainty_analyzer import UncertaintyAnalyzer
 from ingestion.data_loader import DatasetCorpus
 from ingestion.schema_validator import MarketingRequest
 from retrieval.brief_retriever import BriefRetriever
-from retrieval.creative_retriever import CreativeRetriever
 from retrieval.performance_retriever import PerformanceRetriever
 
 
@@ -35,10 +33,8 @@ class DecisionEvaluator:
         self._corpus = corpus
         self._brief_retriever = BriefRetriever(corpus)
         self._perf_retriever = PerformanceRetriever(corpus)
-        self._creative_retriever = CreativeRetriever(corpus)
         self._metric_analyzer = MetricAnalyzer()
         self._uncertainty_analyzer = UncertaintyAnalyzer()
-        self._comparison_engine = ComparisonEngine(self._metric_analyzer)
         self._allocator = BudgetAllocator()
 
     def evaluate(

@@ -16,7 +16,7 @@ if str(CODE_DIR) not in sys.path:
 from agent.budget_allocator import BudgetAllocator
 from agent.decision_engine import DecisionEngine, LLMCallResult, LLMClientProtocol
 from agent.orchestrator import AgentOrchestrator
-from agent.recommendation_generator import OUTPUT_CSV_COLUMNS, RecommendationGenerator
+from agent.recommendation_generator import OUTPUT_CSV_COLUMNS
 from analysis.metric_analyzer import MetricAnalyzer
 from analysis.uncertainty_analyzer import UncertaintyAnalyzer
 from config import AppConfig
