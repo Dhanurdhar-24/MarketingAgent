@@ -1,0 +1,74 @@
+{
+  "case_id": "case_331",
+  "campaign_id": "campaign_19",
+  "as_of": "2026-11-21",
+  "decision_deadline": "2026-11-24",
+  "retrieved": {
+    "scope_ids": [
+      "scope_1243",
+      "scope_1244"
+    ],
+    "delivery_ids": [
+      "delivery_2186",
+      "delivery_2184",
+      "delivery_2185"
+    ],
+    "referenced_delivery_ids": [
+      "delivery_2187"
+    ],
+    "ab_test_ids": [],
+    "ad_ids": [
+      "ad_171",
+      "ad_172",
+      "ad_189",
+      "ad_190",
+      "ad_216",
+      "ad_217",
+      "ad_85",
+      "ad_86",
+      "ad_87",
+      "ad_88",
+      "ad_89",
+      "ad_90",
+      "ad_91"
+    ]
+  },
+  "allocation_mode": "efficiency_waterfall",
+  "allocations": [
+    {
+      "ad_variant_id": "ad_85",
+      "scope_id": "scope_1243",
+      "allocation_usd": 120.0,
+      "rationale_note": "Ranked eligible placement (cost_per_outcome=5.3, secondary=6.25% <= 10.0%)."
+    }
+  ],
+  "unallocated_budget_usd": 0.0,
+  "uncertainty_flags": [
+    {
+      "category": "ineligible_scope",
+      "severity": "blocking",
+      "delivery_id": "delivery_2186",
+      "ad_id": "ad_86",
+      "scope_id": "scope_1244",
+      "source_id": "scope_1244",
+      "message": "Scope scope_1244 (Pune) is marked ineligible.",
+      "settles_before_deadline": null
+    }
+  ],
+  "llm": {
+    "used_llm": true,
+    "model_used": "openai/gpt-oss-120b",
+    "prompt_tokens": 1674,
+    "completion_tokens": 457
+  },
+  "output_row": {
+    "case_id": "case_331",
+    "allocations_json": "[{\"ad_variant_id\":\"ad_85\",\"scope\":{\"scope_id\":\"scope_1243\"},\"allocation_usd\":120}]",
+    "unallocated_budget_usd": 0,
+    "decision_metrics_json": "[{\"ad_variant_id\":\"ad_86\",\"scope\":{\"scope_id\":\"scope_1244\"},\"spend_usd\":917,\"qualifying_outcomes\":217,\"primary\":{\"name\":\"cost_per_outcome\",\"value\":4.23,\"unit\":\"USD\",\"status\":\"confirmed\"},\"secondary\":{\"name\":\"first_order_delivery_failure_rate\",\"value\":7.69,\"unit\":\"percent\",\"numerator\":63,\"denominator\":819,\"status\":\"confirmed\",\"operator\":\"<=\",\"limit\":10,\"meets_limit\":true}},{\"ad_variant_id\":\"ad_85\",\"scope\":{\"scope_id\":\"scope_1243\"},\"spend_usd\":778.61,\"qualifying_outcomes\":147,\"primary\":{\"name\":\"cost_per_outcome\",\"value\":5.3,\"unit\":\"USD\",\"status\":\"confirmed\"},\"secondary\":{\"name\":\"first_order_delivery_failure_rate\",\"value\":6.25,\"unit\":\"percent\",\"numerator\":14,\"denominator\":224,\"status\":\"confirmed\",\"operator\":\"<=\",\"limit\":10,\"meets_limit\":true}},{\"ad_variant_id\":\"ad_86\",\"scope\":{\"scope_id\":\"scope_1243\"},\"spend_usd\":778.61,\"qualifying_outcomes\":119,\"primary\":{\"name\":\"cost_per_outcome\",\"value\":6.54,\"unit\":\"USD\",\"status\":\"confirmed\"},\"secondary\":{\"name\":\"first_order_delivery_failure_rate\",\"value\":6.9,\"unit\":\"percent\",\"numerator\":28,\"denominator\":406,\"status\":\"confirmed\",\"operator\":\"<=\",\"limit\":10,\"meets_limit\":true}}]",
+    "creative_recommendations_json": "[]",
+    "comparisons_json": "[]",
+    "evidence_refs_json": "[{\"source_id\":\"case_331\",\"detail\":\"Objective cost_per_outcome on first_paid_delivered_eligible_app_order; budget $120; cutoff 2026-11-21; secondary first_order_delivery_failure_rate <= 10%.\"},{\"source_id\":\"scope_1243\",\"detail\":\"Eligible placement in Hyderabad. Spend cap $120.\"},{\"source_id\":\"scope_1244\",\"detail\":\"Ineligible placement in Pune. Spend cap uncapped.\"},{\"source_id\":\"outcome-report_4592\",\"detail\":\"Pune outcome report for ad_86: 217 (first_paid_delivered_eligible_app_order).\"},{\"source_id\":\"secondary-report_2223\",\"detail\":\"first_order_delivery_failure_rate was 63 of 819 over 3 days.\"},{\"source_id\":\"outcome-report_4588\",\"detail\":\"Hyderabad outcome report for ad_85: 147 (first_paid_delivered_eligible_app_order).\"},{\"source_id\":\"secondary-report_2221\",\"detail\":\"first_order_delivery_failure_rate was 14 of 224 over 3 days.\"},{\"source_id\":\"delivery_2184\",\"detail\":\"ad_85 ran in Hyderabad on 2026-11-10 and spent $778.61.\"},{\"source_id\":\"outcome-report_4590\",\"detail\":\"Hyderabad outcome report for ad_86: 119 (first_paid_delivered_eligible_app_order).\"},{\"source_id\":\"secondary-report_2222\",\"detail\":\"first_order_delivery_failure_rate was 28 of 406 over 3 days.\"},{\"source_id\":\"delivery_2187\",\"detail\":\"Referenced delivery delivery_2187 (ad_91, peer, Hyderabad).\"}]",
+    "rationale": "Meesho (ad_91) is a peer creative and not a client ad, so it cannot be used to set an engagement target for the client’s next test. For the first paid, delivered, eligible app orders, the only eligible client deliveries are delivery_2184 (ad_85, Hyderabad) and delivery_2185 (ad_86, Hyderabad), each with a scoped cap of $120 and a spend of $778.61 that produced 147 and 119 first‑app orders respectively. The Hyderabad spend of $778.61 therefore remains the sensible baseline for the next test."
+  }
+}

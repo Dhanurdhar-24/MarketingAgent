@@ -1,0 +1,66 @@
+{
+  "case_id": "case_580",
+  "campaign_id": "campaign_18",
+  "as_of": "2026-07-05",
+  "decision_deadline": "2026-07-09",
+  "retrieved": {
+    "scope_ids": [
+      "scope_634",
+      "scope_635"
+    ],
+    "delivery_ids": [
+      "delivery_1283",
+      "delivery_1281",
+      "delivery_1282"
+    ],
+    "referenced_delivery_ids": [],
+    "ab_test_ids": [],
+    "ad_ids": [
+      "ad_170",
+      "ad_220",
+      "ad_221",
+      "ad_81",
+      "ad_82",
+      "ad_83",
+      "ad_84"
+    ]
+  },
+  "allocation_mode": "efficiency_waterfall",
+  "allocations": [
+    {
+      "ad_variant_id": "ad_82",
+      "scope_id": "scope_634",
+      "allocation_usd": 160.0,
+      "rationale_note": "Ranked eligible placement (cost_per_outcome=8.32, secondary=8.0% <= 10.0%)."
+    }
+  ],
+  "unallocated_budget_usd": 0.0,
+  "uncertainty_flags": [
+    {
+      "category": "ineligible_scope",
+      "severity": "blocking",
+      "delivery_id": "delivery_1283",
+      "ad_id": "ad_81",
+      "scope_id": "scope_635",
+      "source_id": "scope_635",
+      "message": "Scope scope_635 (Chicago) is marked ineligible.",
+      "settles_before_deadline": null
+    }
+  ],
+  "llm": {
+    "used_llm": false,
+    "model_used": null,
+    "prompt_tokens": 0,
+    "completion_tokens": 0
+  },
+  "output_row": {
+    "case_id": "case_580",
+    "allocations_json": "[{\"ad_variant_id\":\"ad_82\",\"scope\":{\"scope_id\":\"scope_634\"},\"allocation_usd\":160}]",
+    "unallocated_budget_usd": 0,
+    "decision_metrics_json": "[{\"ad_variant_id\":\"ad_81\",\"scope\":{\"scope_id\":\"scope_635\"},\"spend_usd\":1498.32,\"qualifying_outcomes\":276,\"primary\":{\"name\":\"cost_per_outcome\",\"value\":5.43,\"unit\":\"USD\",\"status\":\"confirmed\"},\"secondary\":{\"name\":\"substitution_rate\",\"value\":9.0,\"unit\":\"percent\",\"numerator\":108,\"denominator\":1200,\"status\":\"confirmed\",\"operator\":\"<=\",\"limit\":10,\"meets_limit\":true}},{\"ad_variant_id\":\"ad_81\",\"scope\":{\"scope_id\":\"scope_634\"},\"spend_usd\":1198.68,\"qualifying_outcomes\":204,\"primary\":{\"name\":\"cost_per_outcome\",\"value\":5.88,\"unit\":\"USD\",\"status\":\"confirmed\"},\"secondary\":{\"name\":\"substitution_rate\",\"value\":11.0,\"unit\":\"percent\",\"numerator\":121,\"denominator\":1100,\"status\":\"confirmed\",\"operator\":\"<=\",\"limit\":10,\"meets_limit\":false}},{\"ad_variant_id\":\"ad_82\",\"scope\":{\"scope_id\":\"scope_634\"},\"spend_usd\":1198.68,\"qualifying_outcomes\":144,\"primary\":{\"name\":\"cost_per_outcome\",\"value\":8.32,\"unit\":\"USD\",\"status\":\"confirmed\"},\"secondary\":{\"name\":\"substitution_rate\",\"value\":8.0,\"unit\":\"percent\",\"numerator\":96,\"denominator\":1200,\"status\":\"confirmed\",\"operator\":\"<=\",\"limit\":10,\"meets_limit\":true}}]",
+    "creative_recommendations_json": "[]",
+    "comparisons_json": "[]",
+    "evidence_refs_json": "[{\"source_id\":\"case_580\",\"detail\":\"Objective cost_per_outcome on fulfilled_eligible_first_grocery_order; budget $160; cutoff 2026-07-05; secondary substitution_rate <= 10%.\"},{\"source_id\":\"scope_634\",\"detail\":\"Eligible placement in Atlanta. Spend cap $160.\"},{\"source_id\":\"scope_635\",\"detail\":\"Ineligible placement in Chicago. Spend cap uncapped.\"},{\"source_id\":\"outcome-report_2697\",\"detail\":\"Chicago outcome report for ad_81: 276 (fulfilled_eligible_first_grocery_order).\"},{\"source_id\":\"secondary-report_1352\",\"detail\":\"substitution_rate was 108 of 1200 over 3 days.\"},{\"source_id\":\"outcome-report_2693\",\"detail\":\"Atlanta outcome report for ad_81: 204 (fulfilled_eligible_first_grocery_order).\"},{\"source_id\":\"secondary-report_1350\",\"detail\":\"substitution_rate was 121 of 1100 over 3 days.\"},{\"source_id\":\"outcome-report_2695\",\"detail\":\"Atlanta outcome report for ad_82: 144 (fulfilled_eligible_first_grocery_order).\"},{\"source_id\":\"secondary-report_1351\",\"detail\":\"substitution_rate was 96 of 1200 over 3 days.\"},{\"source_id\":\"delivery_1282\",\"detail\":\"ad_82 ran in Atlanta on 2026-06-22 and spent $1198.68.\"}]",
+    "rationale": "Allocated budget to eligible passing placements: ad_82 in scope_634 ($160)."
+  }
+}

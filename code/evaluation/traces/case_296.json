@@ -1,0 +1,51 @@
+{
+  "case_id": "case_296",
+  "campaign_id": "campaign_26",
+  "as_of": "2026-06-17",
+  "decision_deadline": "2026-06-20",
+  "retrieved": {
+    "scope_ids": [
+      "scope_1402"
+    ],
+    "delivery_ids": [
+      "delivery_2402",
+      "delivery_2403"
+    ],
+    "referenced_delivery_ids": [],
+    "ab_test_ids": [],
+    "ad_ids": [
+      "ad_123",
+      "ad_124",
+      "ad_125",
+      "ad_126",
+      "ad_182"
+    ]
+  },
+  "allocation_mode": "efficiency_waterfall",
+  "allocations": [
+    {
+      "ad_variant_id": "ad_124",
+      "scope_id": "scope_1402",
+      "allocation_usd": 155.0,
+      "rationale_note": "Ranked eligible placement (net_value=3709.92, secondary=4.17% <= 8.0%)."
+    }
+  ],
+  "unallocated_budget_usd": 0.0,
+  "uncertainty_flags": [],
+  "llm": {
+    "used_llm": true,
+    "model_used": "openai/gpt-oss-20b",
+    "prompt_tokens": 701,
+    "completion_tokens": 323
+  },
+  "output_row": {
+    "case_id": "case_296",
+    "allocations_json": "[{\"ad_variant_id\":\"ad_124\",\"scope\":{\"scope_id\":\"scope_1402\"},\"allocation_usd\":155}]",
+    "unallocated_budget_usd": 0,
+    "decision_metrics_json": "[{\"ad_variant_id\":\"ad_123\",\"scope\":{\"scope_id\":\"scope_1402\"},\"spend_usd\":1090.08,\"qualifying_outcomes\":240,\"primary\":{\"name\":\"net_value\",\"value\":3229.92,\"unit\":\"USD\",\"status\":\"confirmed\"},\"secondary\":{\"name\":\"coastal_collection_return_rate\",\"value\":5.13,\"unit\":\"percent\",\"numerator\":48,\"denominator\":936,\"status\":\"confirmed\",\"operator\":\"<=\",\"limit\":8,\"meets_limit\":true}},{\"ad_variant_id\":\"ad_124\",\"scope\":{\"scope_id\":\"scope_1402\"},\"spend_usd\":1090.08,\"qualifying_outcomes\":192,\"primary\":{\"name\":\"net_value\",\"value\":3709.92,\"unit\":\"USD\",\"status\":\"confirmed\"},\"secondary\":{\"name\":\"coastal_collection_return_rate\",\"value\":4.17,\"unit\":\"percent\",\"numerator\":28,\"denominator\":672,\"status\":\"confirmed\",\"operator\":\"<=\",\"limit\":8,\"meets_limit\":true}}]",
+    "creative_recommendations_json": "[]",
+    "comparisons_json": "[]",
+    "evidence_refs_json": "[{\"source_id\":\"case_296\",\"detail\":\"Objective net_value on retained_eligible_coastal_collection_order; budget $155; cutoff 2026-06-17; secondary coastal_collection_return_rate <= 8%.\"},{\"source_id\":\"scope_1402\",\"detail\":\"Eligible placement in New York. Spend cap $155.\"},{\"source_id\":\"outcome-report_5040\",\"detail\":\"New York outcome report for ad_123: 240 (retained_eligible_coastal_collection_order).\"},{\"source_id\":\"secondary-report_2413\",\"detail\":\"coastal_collection_return_rate was 48 of 936 over 7 days.\"},{\"source_id\":\"outcome-report_5042\",\"detail\":\"New York outcome report for ad_124: 192 (retained_eligible_coastal_collection_order).\"},{\"source_id\":\"secondary-report_2414\",\"detail\":\"coastal_collection_return_rate was 28 of 672 over 7 days.\"},{\"source_id\":\"delivery_2403\",\"detail\":\"ad_124 ran in New York on 2026-06-05 and spent $1090.08.\"}]",
+    "rationale": "The $155 block is already allocated to ad_124. Calculating net value with the signed contribution terms shows ad_124 generates $4,800 versus $4,320 for ad_123, so ad_124 should lead. No additional evidence or tests are required under the current constraints."
+  }
+}

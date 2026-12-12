@@ -1,0 +1,96 @@
+{
+  "case_id": "case_273",
+  "campaign_id": "campaign_11",
+  "as_of": "2026-12-20",
+  "decision_deadline": "2026-12-23",
+  "retrieved": {
+    "scope_ids": [
+      "scope_1198",
+      "scope_1199",
+      "scope_1200"
+    ],
+    "delivery_ids": [
+      "delivery_2127",
+      "delivery_2128",
+      "delivery_2125",
+      "delivery_2126"
+    ],
+    "referenced_delivery_ids": [],
+    "ab_test_ids": [],
+    "ad_ids": [
+      "ad_159",
+      "ad_50",
+      "ad_51",
+      "ad_52",
+      "ad_53"
+    ]
+  },
+  "allocation_mode": "efficiency_waterfall",
+  "allocations": [
+    {
+      "ad_variant_id": "ad_50",
+      "scope_id": "scope_1199",
+      "allocation_usd": 125.0,
+      "rationale_note": "Ranked eligible placement (net_value=5450.88, secondary=4.44% <= 8.0%)."
+    }
+  ],
+  "unallocated_budget_usd": 0.0,
+  "uncertainty_flags": [
+    {
+      "category": "ineligible_scope",
+      "severity": "blocking",
+      "delivery_id": "delivery_2127",
+      "ad_id": "ad_51",
+      "scope_id": "scope_1200",
+      "source_id": "scope_1200",
+      "message": "Scope scope_1200 (Midwest) is marked ineligible.",
+      "settles_before_deadline": null
+    },
+    {
+      "category": "ineligible_scope",
+      "severity": "blocking",
+      "delivery_id": "delivery_2128",
+      "ad_id": "ad_50",
+      "scope_id": "scope_1198",
+      "source_id": "scope_1198",
+      "message": "Scope scope_1198 (Northeast) is marked ineligible.",
+      "settles_before_deadline": null
+    },
+    {
+      "category": "unavailable_metric",
+      "severity": "blocking",
+      "delivery_id": "delivery_2128",
+      "ad_id": "ad_50",
+      "scope_id": "scope_1198",
+      "source_id": "delivery_2128",
+      "message": "Primary metric is unavailable for ad_50 in scope_1198.",
+      "settles_before_deadline": null
+    },
+    {
+      "category": "unavailable_metric",
+      "severity": "blocking",
+      "delivery_id": "delivery_2128",
+      "ad_id": "ad_50",
+      "scope_id": "scope_1198",
+      "source_id": "delivery_2128",
+      "message": "Secondary metric late_gift_delivery_rate is unavailable for ad_50.",
+      "settles_before_deadline": null
+    }
+  ],
+  "llm": {
+    "used_llm": true,
+    "model_used": "openai/gpt-oss-120b",
+    "prompt_tokens": 722,
+    "completion_tokens": 221
+  },
+  "output_row": {
+    "case_id": "case_273",
+    "allocations_json": "[{\"ad_variant_id\":\"ad_50\",\"scope\":{\"scope_id\":\"scope_1199\"},\"allocation_usd\":125}]",
+    "unallocated_budget_usd": 0,
+    "decision_metrics_json": "[{\"ad_variant_id\":\"ad_51\",\"scope\":{\"scope_id\":\"scope_1200\"},\"spend_usd\":2399.2,\"qualifying_outcomes\":448,\"primary\":{\"name\":\"net_value\",\"value\":9248.8,\"unit\":\"USD\",\"status\":\"confirmed\"},\"secondary\":{\"name\":\"late_gift_delivery_rate\",\"value\":5.51,\"unit\":\"percent\",\"numerator\":112,\"denominator\":2032,\"status\":\"confirmed\",\"operator\":\"<=\",\"limit\":8,\"meets_limit\":true}},{\"ad_variant_id\":\"ad_50\",\"scope\":{\"scope_id\":\"scope_1198\"},\"spend_usd\":1924,\"qualifying_outcomes\":null,\"primary\":{\"name\":\"net_value\",\"value\":null,\"unit\":\"USD\",\"status\":\"unavailable\"},\"secondary\":{\"name\":\"late_gift_delivery_rate\",\"value\":null,\"unit\":\"percent\",\"numerator\":null,\"denominator\":0,\"status\":\"unavailable\",\"operator\":\"<=\",\"limit\":8,\"meets_limit\":null}},{\"ad_variant_id\":\"ad_50\",\"scope\":{\"scope_id\":\"scope_1199\"},\"spend_usd\":2037.12,\"qualifying_outcomes\":288,\"primary\":{\"name\":\"net_value\",\"value\":5450.88,\"unit\":\"USD\",\"status\":\"confirmed\"},\"secondary\":{\"name\":\"late_gift_delivery_rate\",\"value\":4.44,\"unit\":\"percent\",\"numerator\":32,\"denominator\":720,\"status\":\"confirmed\",\"operator\":\"<=\",\"limit\":8,\"meets_limit\":true}},{\"ad_variant_id\":\"ad_51\",\"scope\":{\"scope_id\":\"scope_1199\"},\"spend_usd\":2037.12,\"qualifying_outcomes\":224,\"primary\":{\"name\":\"net_value\",\"value\":3786.88,\"unit\":\"USD\",\"status\":\"confirmed\"},\"secondary\":{\"name\":\"late_gift_delivery_rate\",\"value\":6.52,\"unit\":\"percent\",\"numerator\":48,\"denominator\":736,\"status\":\"confirmed\",\"operator\":\"<=\",\"limit\":8,\"meets_limit\":true}}]",
+    "creative_recommendations_json": "[]",
+    "comparisons_json": "[]",
+    "evidence_refs_json": "[{\"source_id\":\"case_273\",\"detail\":\"Objective net_value on retained_eligible_playset_order; budget $125; cutoff 2026-12-20; secondary late_gift_delivery_rate <= 8%.\"},{\"source_id\":\"scope_1198\",\"detail\":\"Ineligible placement in Northeast. Spend cap uncapped.\"},{\"source_id\":\"scope_1199\",\"detail\":\"Eligible placement in Northeast. Spend cap $125.\"},{\"source_id\":\"scope_1200\",\"detail\":\"Ineligible placement in Midwest. Spend cap uncapped.\"},{\"source_id\":\"outcome-report_4467\",\"detail\":\"Midwest outcome report for ad_51: 448 (retained_eligible_playset_order).\"},{\"source_id\":\"secondary-report_2175\",\"detail\":\"late_gift_delivery_rate was 112 of 2032 over 3 days.\"},{\"source_id\":\"outcome-report_4463\",\"detail\":\"Northeast outcome report for ad_50: 288 (retained_eligible_playset_order).\"},{\"source_id\":\"secondary-report_2173\",\"detail\":\"late_gift_delivery_rate was 32 of 720 over 3 days.\"},{\"source_id\":\"delivery_2125\",\"detail\":\"ad_50 ran in Northeast on 2026-12-09 and spent $2037.12.\"},{\"source_id\":\"outcome-report_4465\",\"detail\":\"Northeast outcome report for ad_51: 224 (retained_eligible_playset_order).\"},{\"source_id\":\"secondary-report_2174\",\"detail\":\"late_gift_delivery_rate was 48 of 736 over 3 days.\"}]",
+    "rationale": "The only eligible deliveries are delivery_2125 and delivery_2126, both with ad_50 and ad_51 in the Northeast and confirmed spend. Their paid orders (p) are 5,450.88 and 3,786.88 respectively, and fulfilled orders (out) are 288 and 224. Summing gives 9,237.76 paid orders and 512 fulfilled orders for eligible playsets that customers keep through the return window. This provides a usable benchmark: net contribution per $125 allocated is roughly $9,237.76 in paid value, well above the budget, indicating the benchmark is strong. No additional tests are required; allocate the full $125 to the Northeast scope where eligibility is confirmed."
+  }
+}

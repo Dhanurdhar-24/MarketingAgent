@@ -1,0 +1,75 @@
+{
+  "case_id": "case_562",
+  "campaign_id": "campaign_12",
+  "as_of": "2026-01-17",
+  "decision_deadline": "2026-01-21",
+  "retrieved": {
+    "scope_ids": [
+      "scope_623",
+      "scope_624"
+    ],
+    "delivery_ids": [
+      "delivery_1266",
+      "delivery_1264",
+      "delivery_1265"
+    ],
+    "referenced_delivery_ids": [],
+    "ab_test_ids": [],
+    "ad_ids": [
+      "ad_160",
+      "ad_161",
+      "ad_54",
+      "ad_55",
+      "ad_56",
+      "ad_57"
+    ]
+  },
+  "allocation_mode": "efficiency_waterfall",
+  "allocations": [
+    {
+      "ad_variant_id": "ad_54",
+      "scope_id": "scope_623",
+      "allocation_usd": 130.0,
+      "rationale_note": "Ranked eligible placement (cost_per_outcome=4.27, secondary=20.0% <= 20.0%)."
+    }
+  ],
+  "unallocated_budget_usd": 0.0,
+  "uncertainty_flags": [
+    {
+      "category": "ineligible_scope",
+      "severity": "blocking",
+      "delivery_id": "delivery_1266",
+      "ad_id": "ad_54",
+      "scope_id": "scope_624",
+      "source_id": "scope_624",
+      "message": "Scope scope_624 (West Coast) is marked ineligible.",
+      "settles_before_deadline": null
+    },
+    {
+      "category": "near_limit",
+      "severity": "info",
+      "delivery_id": "delivery_1264",
+      "ad_id": "ad_54",
+      "scope_id": "scope_623",
+      "source_id": "secondary-report_1333",
+      "message": "ad_54 in scope_623 passes at 20.0% (78/390), but a 1-event shift moves it to 20.26% (breaches 20.0%).",
+      "settles_before_deadline": null
+    }
+  ],
+  "llm": {
+    "used_llm": false,
+    "model_used": null,
+    "prompt_tokens": 0,
+    "completion_tokens": 0
+  },
+  "output_row": {
+    "case_id": "case_562",
+    "allocations_json": "[{\"ad_variant_id\":\"ad_54\",\"scope\":{\"scope_id\":\"scope_623\"},\"allocation_usd\":130}]",
+    "unallocated_budget_usd": 0,
+    "decision_metrics_json": "[{\"ad_variant_id\":\"ad_54\",\"scope\":{\"scope_id\":\"scope_624\"},\"spend_usd\":405.96,\"qualifying_outcomes\":100,\"primary\":{\"name\":\"cost_per_outcome\",\"value\":4.06,\"unit\":\"USD\",\"status\":\"confirmed\"},\"secondary\":{\"name\":\"qualified_demo_no_show_rate\",\"value\":19.0,\"unit\":\"percent\",\"numerator\":19,\"denominator\":100,\"status\":\"confirmed\",\"operator\":\"<=\",\"limit\":20,\"meets_limit\":true}},{\"ad_variant_id\":\"ad_54\",\"scope\":{\"scope_id\":\"scope_623\"},\"spend_usd\":324.76,\"qualifying_outcomes\":76,\"primary\":{\"name\":\"cost_per_outcome\",\"value\":4.27,\"unit\":\"USD\",\"status\":\"confirmed\"},\"secondary\":{\"name\":\"qualified_demo_no_show_rate\",\"value\":20.0,\"unit\":\"percent\",\"numerator\":78,\"denominator\":390,\"status\":\"confirmed\",\"operator\":\"<=\",\"limit\":20,\"meets_limit\":true}},{\"ad_variant_id\":\"ad_55\",\"scope\":{\"scope_id\":\"scope_623\"},\"spend_usd\":324.76,\"qualifying_outcomes\":56,\"primary\":{\"name\":\"cost_per_outcome\",\"value\":5.8,\"unit\":\"USD\",\"status\":\"confirmed\"},\"secondary\":{\"name\":\"qualified_demo_no_show_rate\",\"value\":18.0,\"unit\":\"percent\",\"numerator\":18,\"denominator\":100,\"status\":\"confirmed\",\"operator\":\"<=\",\"limit\":20,\"meets_limit\":true}}]",
+    "creative_recommendations_json": "[]",
+    "comparisons_json": "[]",
+    "evidence_refs_json": "[{\"source_id\":\"case_562\",\"detail\":\"Objective cost_per_outcome on attended_qualified_token_spend_demo; budget $130; cutoff 2026-01-17; secondary qualified_demo_no_show_rate <= 20%.\"},{\"source_id\":\"scope_623\",\"detail\":\"Eligible placement in Northeast. Spend cap $130.\"},{\"source_id\":\"scope_624\",\"detail\":\"Ineligible placement in West Coast. Spend cap uncapped.\"},{\"source_id\":\"outcome-report_2658\",\"detail\":\"West Coast outcome report for ad_54: 100 (attended_qualified_token_spend_demo).\"},{\"source_id\":\"secondary-report_1335\",\"detail\":\"qualified_demo_no_show_rate was 19 of 100 over 3 days.\"},{\"source_id\":\"outcome-report_2654\",\"detail\":\"Northeast outcome report for ad_54: 76 (attended_qualified_token_spend_demo).\"},{\"source_id\":\"secondary-report_1333\",\"detail\":\"qualified_demo_no_show_rate was 78 of 390 over 3 days.\"},{\"source_id\":\"delivery_1264\",\"detail\":\"ad_54 ran in Northeast on 2025-12-16 and spent $324.76.\"},{\"source_id\":\"outcome-report_2656\",\"detail\":\"Northeast outcome report for ad_55: 56 (attended_qualified_token_spend_demo).\"},{\"source_id\":\"secondary-report_1334\",\"detail\":\"qualified_demo_no_show_rate was 18 of 100 over 3 days.\"}]",
+    "rationale": "Allocated budget to eligible passing placements: ad_54 in scope_623 ($130)."
+  }
+}

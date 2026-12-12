@@ -1,0 +1,67 @@
+{
+  "case_id": "case_471",
+  "campaign_id": "campaign_07",
+  "as_of": "2026-05-16",
+  "decision_deadline": "2026-05-18",
+  "retrieved": {
+    "scope_ids": [
+      "scope_152",
+      "scope_153"
+    ],
+    "delivery_ids": [
+      "delivery_561",
+      "delivery_562",
+      "delivery_563"
+    ],
+    "referenced_delivery_ids": [],
+    "ab_test_ids": [
+      "ab-test_471"
+    ],
+    "ad_ids": [
+      "ad_153",
+      "ad_32",
+      "ad_33",
+      "ad_34",
+      "ad_35",
+      "ad_36"
+    ]
+  },
+  "allocation_mode": "efficiency_waterfall",
+  "allocations": [
+    {
+      "ad_variant_id": "ad_153",
+      "scope_id": "scope_152",
+      "allocation_usd": 150.0,
+      "rationale_note": "Ranked eligible placement (cost_per_outcome=5.33, secondary=9.2% <= 10.0%)."
+    }
+  ],
+  "unallocated_budget_usd": 0.0,
+  "uncertainty_flags": [
+    {
+      "category": "ineligible_scope",
+      "severity": "blocking",
+      "delivery_id": "delivery_563",
+      "ad_id": "ad_34",
+      "scope_id": "scope_153",
+      "source_id": "scope_153",
+      "message": "Scope scope_153 (Delhi NCR) is marked ineligible.",
+      "settles_before_deadline": null
+    }
+  ],
+  "llm": {
+    "used_llm": false,
+    "model_used": null,
+    "prompt_tokens": 0,
+    "completion_tokens": 0
+  },
+  "output_row": {
+    "case_id": "case_471",
+    "allocations_json": "[{\"ad_variant_id\":\"ad_153\",\"scope\":{\"scope_id\":\"scope_152\"},\"allocation_usd\":150}]",
+    "unallocated_budget_usd": 0,
+    "decision_metrics_json": "[{\"ad_variant_id\":\"ad_33\",\"scope\":{\"scope_id\":\"scope_152\"},\"spend_usd\":981.6,\"qualifying_outcomes\":112,\"primary\":{\"name\":\"cost_per_outcome\",\"value\":8.76,\"unit\":\"USD\",\"status\":\"confirmed\"},\"secondary\":{\"name\":\"eligible_case_return_rate\",\"value\":8.74,\"unit\":\"percent\",\"numerator\":72,\"denominator\":824,\"status\":\"confirmed\",\"operator\":\"<=\",\"limit\":10,\"meets_limit\":true}},{\"ad_variant_id\":\"ad_153\",\"scope\":{\"scope_id\":\"scope_152\"},\"spend_usd\":981.6,\"qualifying_outcomes\":184,\"primary\":{\"name\":\"cost_per_outcome\",\"value\":5.33,\"unit\":\"USD\",\"status\":\"confirmed\"},\"secondary\":{\"name\":\"eligible_case_return_rate\",\"value\":9.2,\"unit\":\"percent\",\"numerator\":64,\"denominator\":696,\"status\":\"confirmed\",\"operator\":\"<=\",\"limit\":10,\"meets_limit\":true}},{\"ad_variant_id\":\"ad_34\",\"scope\":{\"scope_id\":\"scope_153\"},\"spend_usd\":834.4,\"qualifying_outcomes\":224,\"primary\":{\"name\":\"cost_per_outcome\",\"value\":3.73,\"unit\":\"USD\",\"status\":\"confirmed\"},\"secondary\":{\"name\":\"eligible_case_return_rate\",\"value\":9.32,\"unit\":\"percent\",\"numerator\":88,\"denominator\":944,\"status\":\"confirmed\",\"operator\":\"<=\",\"limit\":10,\"meets_limit\":true}}]",
+    "creative_recommendations_json": "[]",
+    "comparisons_json": "[{\"status\":\"analyzed\",\"comparison_id\":\"ab-test_471\",\"arms\":[\"arm_01\",\"arm_02\"],\"varied\":[\"This is the DailyObjects control in Mumbai. Arm B contains the change. Added an opening line to the existing ad copy. The caption opens with “Find the Stack Leatherette case for your phone model and pick the colour that suits you.” The ad has no CTA label.\",\"This is the DailyObjects treatment in Mumbai. Added an opening line to the existing ad copy. The caption opens with “Check your iPhone model before choosing a Stack Leatherette color.” The ad has no CTA label.\"],\"held_fixed\":[\"Both arms shared audience eligibility, platform and placement, delivery dates, media asset, offer, original body copy, CTA label, and total arm spend. The DailyObjects control ran on Instagram feed in Mumbai on 2025-12-14.\",\"Both arms shared audience eligibility, platform and placement, delivery dates, media asset, offer, original body copy, CTA label, and total arm spend. The DailyObjects treatment ran on Instagram feed in Mumbai on 2025-12-14.\"],\"finding\":\"arm_01 ($982, outcomes=112, primary=8.76, secondary=8.74% (72/824), meets_limit=True); arm_02 ($982, outcomes=184, primary=5.33, secondary=9.2% (64/696), meets_limit=True).\"}]",
+    "evidence_refs_json": "[{\"source_id\":\"case_471\",\"detail\":\"Objective cost_per_outcome on retained_eligible_stack_case_order; budget $150; cutoff 2026-05-16; secondary eligible_case_return_rate <= 10%.\"},{\"source_id\":\"scope_152\",\"detail\":\"Eligible placement in Mumbai. Spend cap $150.\"},{\"source_id\":\"scope_153\",\"detail\":\"Ineligible placement in Delhi NCR. Spend cap uncapped.\"},{\"source_id\":\"outcome-report_1178\",\"detail\":\"Mumbai outcome report for ad_33: 112 (retained_eligible_stack_case_order).\"},{\"source_id\":\"secondary-report_651\",\"detail\":\"eligible_case_return_rate was 72 of 824 over 7 days.\"},{\"source_id\":\"outcome-report_1180\",\"detail\":\"Mumbai outcome report for ad_153: 184 (retained_eligible_stack_case_order).\"},{\"source_id\":\"secondary-report_652\",\"detail\":\"eligible_case_return_rate was 64 of 696 over 7 days.\"},{\"source_id\":\"delivery_562\",\"detail\":\"ad_153 ran in Mumbai on 2025-12-14 and spent $981.6.\"},{\"source_id\":\"outcome-report_1182\",\"detail\":\"Delhi NCR outcome report for ad_34: 224 (retained_eligible_stack_case_order).\"},{\"source_id\":\"secondary-report_653\",\"detail\":\"eligible_case_return_rate was 88 of 944 over 7 days.\"},{\"source_id\":\"ab-test_471\",\"detail\":\"Completed comparison ab-test_471 retrieved at cutoff 2026-05-16.\"}]",
+    "rationale": "Allocated budget to eligible passing placements: ad_153 in scope_152 ($150)."
+  }
+}

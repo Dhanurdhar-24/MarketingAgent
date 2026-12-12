@@ -1,0 +1,65 @@
+{
+  "case_id": "case_462",
+  "campaign_id": "campaign_02",
+  "as_of": "2026-12-17",
+  "decision_deadline": "2026-12-20",
+  "retrieved": {
+    "scope_ids": [
+      "scope_938",
+      "scope_939"
+    ],
+    "delivery_ids": [
+      "delivery_1751",
+      "delivery_1752"
+    ],
+    "referenced_delivery_ids": [],
+    "ab_test_ids": [],
+    "ad_ids": [
+      "ad_06",
+      "ad_07",
+      "ad_08",
+      "ad_09",
+      "ad_10",
+      "ad_11",
+      "ad_145"
+    ]
+  },
+  "allocation_mode": "efficiency_waterfall",
+  "allocations": [
+    {
+      "ad_variant_id": "ad_11",
+      "scope_id": "scope_939",
+      "allocation_usd": 62.0,
+      "rationale_note": "Ranked eligible placement (max_confirmed_outcomes=110.0, secondary=2.53% <= 6.0%)."
+    }
+  ],
+  "unallocated_budget_usd": 63.0,
+  "uncertainty_flags": [
+    {
+      "category": "zero_cap",
+      "severity": "blocking",
+      "delivery_id": "delivery_1751",
+      "ad_id": "ad_09",
+      "scope_id": "scope_938",
+      "source_id": "ad-limit_355",
+      "message": "Ad ad_09 in scope_938 has $0 cap: Updated operations approval for eligible SKU units with a holiday pickup promise. Availability is local and cannot be transferred.",
+      "settles_before_deadline": null
+    }
+  ],
+  "llm": {
+    "used_llm": false,
+    "model_used": null,
+    "prompt_tokens": 0,
+    "completion_tokens": 0
+  },
+  "output_row": {
+    "case_id": "case_462",
+    "allocations_json": "[{\"ad_variant_id\":\"ad_11\",\"scope\":{\"scope_id\":\"scope_939\"},\"allocation_usd\":62}]",
+    "unallocated_budget_usd": 63,
+    "decision_metrics_json": "[{\"ad_variant_id\":\"ad_09\",\"scope\":{\"scope_id\":\"scope_938\"},\"spend_usd\":994.18,\"qualifying_outcomes\":176,\"primary\":{\"name\":\"max_confirmed_outcomes\",\"value\":176.0,\"unit\":\"count\",\"status\":\"confirmed\"},\"secondary\":{\"name\":\"late_gift_fulfillment_rate\",\"value\":1.96,\"unit\":\"percent\",\"numerator\":11,\"denominator\":561,\"status\":\"confirmed\",\"operator\":\"<=\",\"limit\":6,\"meets_limit\":true}},{\"ad_variant_id\":\"ad_11\",\"scope\":{\"scope_id\":\"scope_939\"},\"spend_usd\":994.18,\"qualifying_outcomes\":110,\"primary\":{\"name\":\"max_confirmed_outcomes\",\"value\":110.0,\"unit\":\"count\",\"status\":\"confirmed\"},\"secondary\":{\"name\":\"late_gift_fulfillment_rate\",\"value\":2.53,\"unit\":\"percent\",\"numerator\":18,\"denominator\":711,\"status\":\"confirmed\",\"operator\":\"<=\",\"limit\":6,\"meets_limit\":true}}]",
+    "creative_recommendations_json": "[]",
+    "comparisons_json": "[]",
+    "evidence_refs_json": "[{\"source_id\":\"case_462\",\"detail\":\"Objective max_confirmed_outcomes on net_fulfilled_featured_apple_unit; budget $125; cutoff 2026-12-17; secondary late_gift_fulfillment_rate <= 6%.\"},{\"source_id\":\"scope_938\",\"detail\":\"Eligible placement in Twin Cities. Spend cap $10.\"},{\"source_id\":\"scope_939\",\"detail\":\"Eligible placement in Chicago. Spend cap uncapped.\"},{\"source_id\":\"outcome-report_3680\",\"detail\":\"Twin Cities outcome report for ad_09: 176 (net_fulfilled_featured_apple_unit).\"},{\"source_id\":\"secondary-report_1820\",\"detail\":\"late_gift_fulfillment_rate was 11 of 561 over 3 days.\"},{\"source_id\":\"ad-limit_355\",\"detail\":\"Ad limit $0: Updated operations approval for eligible SKU units with a holiday pickup promise. Availability is local and cannot be transferred.\"},{\"source_id\":\"outcome-report_3682\",\"detail\":\"Chicago outcome report for ad_11: 110 (net_fulfilled_featured_apple_unit).\"},{\"source_id\":\"secondary-report_1821\",\"detail\":\"late_gift_fulfillment_rate was 18 of 711 over 3 days.\"},{\"source_id\":\"ad-limit_357\",\"detail\":\"Ad limit $62: Approved local backup capacity.\"},{\"source_id\":\"delivery_1752\",\"detail\":\"ad_11 ran in Chicago on 2026-12-06 and spent $994.18.\"}]",
+    "rationale": "Allocated budget to eligible passing placements: ad_11 in scope_939 ($62). Left $63 unallocated due to caps or unconfirmed evidence."
+  }
+}

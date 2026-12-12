@@ -1,0 +1,68 @@
+{
+  "case_id": "case_550",
+  "campaign_id": "campaign_02",
+  "as_of": "2026-12-19",
+  "decision_deadline": "2026-12-22",
+  "retrieved": {
+    "scope_ids": [
+      "scope_131",
+      "scope_132"
+    ],
+    "delivery_ids": [
+      "delivery_529",
+      "delivery_530",
+      "delivery_531"
+    ],
+    "referenced_delivery_ids": [],
+    "ab_test_ids": [
+      "ab-test_550"
+    ],
+    "ad_ids": [
+      "ad_06",
+      "ad_07",
+      "ad_08",
+      "ad_09",
+      "ad_10",
+      "ad_11",
+      "ad_145"
+    ]
+  },
+  "allocation_mode": "efficiency_waterfall",
+  "allocations": [
+    {
+      "ad_variant_id": "ad_145",
+      "scope_id": "scope_131",
+      "allocation_usd": 125.0,
+      "rationale_note": "Ranked eligible placement (max_confirmed_outcomes=154.0, secondary=5.36% <= 6.0%)."
+    }
+  ],
+  "unallocated_budget_usd": 0.0,
+  "uncertainty_flags": [
+    {
+      "category": "ineligible_scope",
+      "severity": "blocking",
+      "delivery_id": "delivery_531",
+      "ad_id": "ad_11",
+      "scope_id": "scope_132",
+      "source_id": "scope_132",
+      "message": "Scope scope_132 (Chicago) is marked ineligible.",
+      "settles_before_deadline": null
+    }
+  ],
+  "llm": {
+    "used_llm": false,
+    "model_used": null,
+    "prompt_tokens": 0,
+    "completion_tokens": 0
+  },
+  "output_row": {
+    "case_id": "case_550",
+    "allocations_json": "[{\"ad_variant_id\":\"ad_145\",\"scope\":{\"scope_id\":\"scope_131\"},\"allocation_usd\":125}]",
+    "unallocated_budget_usd": 0,
+    "decision_metrics_json": "[{\"ad_variant_id\":\"ad_09\",\"scope\":{\"scope_id\":\"scope_131\"},\"spend_usd\":864.64,\"qualifying_outcomes\":91,\"primary\":{\"name\":\"max_confirmed_outcomes\",\"value\":91.0,\"unit\":\"count\",\"status\":\"confirmed\"},\"secondary\":{\"name\":\"late_gift_fulfillment_rate\",\"value\":5.49,\"unit\":\"percent\",\"numerator\":35,\"denominator\":637,\"status\":\"confirmed\",\"operator\":\"<=\",\"limit\":6,\"meets_limit\":true}},{\"ad_variant_id\":\"ad_145\",\"scope\":{\"scope_id\":\"scope_131\"},\"spend_usd\":864.64,\"qualifying_outcomes\":154,\"primary\":{\"name\":\"max_confirmed_outcomes\",\"value\":154.0,\"unit\":\"count\",\"status\":\"confirmed\"},\"secondary\":{\"name\":\"late_gift_fulfillment_rate\",\"value\":5.36,\"unit\":\"percent\",\"numerator\":42,\"denominator\":784,\"status\":\"confirmed\",\"operator\":\"<=\",\"limit\":6,\"meets_limit\":true}},{\"ad_variant_id\":\"ad_11\",\"scope\":{\"scope_id\":\"scope_132\"},\"spend_usd\":735,\"qualifying_outcomes\":189,\"primary\":{\"name\":\"max_confirmed_outcomes\",\"value\":189.0,\"unit\":\"count\",\"status\":\"confirmed\"},\"secondary\":{\"name\":\"late_gift_fulfillment_rate\",\"value\":4.84,\"unit\":\"percent\",\"numerator\":39,\"denominator\":806,\"status\":\"confirmed\",\"operator\":\"<=\",\"limit\":6,\"meets_limit\":true}}]",
+    "creative_recommendations_json": "[]",
+    "comparisons_json": "[{\"status\":\"analyzed\",\"comparison_id\":\"ab-test_550\",\"arms\":[\"arm_01\",\"arm_02\"],\"varied\":[\"This is the Target control in Twin Cities. Arm B contains the change. Added an opening line to the existing ad copy. The caption opens with “Apple Watch Series 12. Buy now & save 5% with Target Circle Card. Restrictions apply. See…” The button reads “Shop Now”.\",\"This is the Target treatment in Twin Cities. Added an opening line to the existing ad copy. The caption opens with “Check holiday pickup availability for this Apple Watch before you order.” The button reads “Shop Now”.\"],\"held_fixed\":[\"Both arms shared audience eligibility, platform and placement, delivery dates, media asset, offer, original body copy, CTA label, and total arm spend. The Target control ran on Facebook feed in Twin Cities on 2026-12-07.\",\"Both arms shared audience eligibility, platform and placement, delivery dates, media asset, offer, original body copy, CTA label, and total arm spend. The Target treatment ran on Facebook feed in Twin Cities on 2026-12-07.\"],\"finding\":\"arm_01 ($865, outcomes=91, primary=91.0, secondary=5.49% (35/637), meets_limit=True); arm_02 ($865, outcomes=154, primary=154.0, secondary=5.36% (42/784), meets_limit=True).\"}]",
+    "evidence_refs_json": "[{\"source_id\":\"case_550\",\"detail\":\"Objective max_confirmed_outcomes on net_fulfilled_featured_apple_unit; budget $125; cutoff 2026-12-19; secondary late_gift_fulfillment_rate <= 6%.\"},{\"source_id\":\"scope_131\",\"detail\":\"Eligible placement in Twin Cities. Spend cap $125.\"},{\"source_id\":\"scope_132\",\"detail\":\"Ineligible placement in Chicago. Spend cap uncapped.\"},{\"source_id\":\"outcome-report_1114\",\"detail\":\"Twin Cities outcome report for ad_09: 91 (net_fulfilled_featured_apple_unit).\"},{\"source_id\":\"secondary-report_618\",\"detail\":\"late_gift_fulfillment_rate was 35 of 637 over 3 days.\"},{\"source_id\":\"outcome-report_1116\",\"detail\":\"Twin Cities outcome report for ad_145: 154 (net_fulfilled_featured_apple_unit).\"},{\"source_id\":\"secondary-report_619\",\"detail\":\"late_gift_fulfillment_rate was 42 of 784 over 3 days.\"},{\"source_id\":\"delivery_530\",\"detail\":\"ad_145 ran in Twin Cities on 2026-12-07 and spent $864.64.\"},{\"source_id\":\"outcome-report_1118\",\"detail\":\"Chicago outcome report for ad_11: 189 (net_fulfilled_featured_apple_unit).\"},{\"source_id\":\"secondary-report_620\",\"detail\":\"late_gift_fulfillment_rate was 39 of 806 over 3 days.\"},{\"source_id\":\"ab-test_550\",\"detail\":\"Completed comparison ab-test_550 retrieved at cutoff 2026-12-19.\"}]",
+    "rationale": "Allocated budget to eligible passing placements: ad_145 in scope_131 ($125)."
+  }
+}

@@ -1,0 +1,65 @@
+{
+  "case_id": "case_290",
+  "campaign_id": "campaign_27",
+  "as_of": "2026-05-06",
+  "decision_deadline": "2026-05-10",
+  "retrieved": {
+    "scope_ids": [
+      "scope_824",
+      "scope_825"
+    ],
+    "delivery_ids": [
+      "delivery_1582",
+      "delivery_1583"
+    ],
+    "referenced_delivery_ids": [],
+    "ab_test_ids": [],
+    "ad_ids": [
+      "ad_127",
+      "ad_128",
+      "ad_129",
+      "ad_130",
+      "ad_183",
+      "ad_208",
+      "ad_209"
+    ]
+  },
+  "allocation_mode": "efficiency_waterfall",
+  "allocations": [
+    {
+      "ad_variant_id": "ad_128",
+      "scope_id": "scope_825",
+      "allocation_usd": 80.0,
+      "rationale_note": "Ranked eligible placement (cost_per_outcome=7.21, secondary=7.59% <= 10.0%)."
+    }
+  ],
+  "unallocated_budget_usd": 80.0,
+  "uncertainty_flags": [
+    {
+      "category": "zero_cap",
+      "severity": "blocking",
+      "delivery_id": "delivery_1582",
+      "ad_id": "ad_127",
+      "scope_id": "scope_824",
+      "source_id": "ad-limit_253",
+      "message": "Ad ad_127 in scope_824 has $0 cap: Updated operations approval for participating retailer stock for featured flavors. Availability is local and cannot be transferred.",
+      "settles_before_deadline": null
+    }
+  ],
+  "llm": {
+    "used_llm": true,
+    "model_used": "openai/gpt-oss-120b",
+    "prompt_tokens": 747,
+    "completion_tokens": 200
+  },
+  "output_row": {
+    "case_id": "case_290",
+    "allocations_json": "[{\"ad_variant_id\":\"ad_128\",\"scope\":{\"scope_id\":\"scope_825\"},\"allocation_usd\":80}]",
+    "unallocated_budget_usd": 80,
+    "decision_metrics_json": "[{\"ad_variant_id\":\"ad_127\",\"scope\":{\"scope_id\":\"scope_824\"},\"spend_usd\":1167.48,\"qualifying_outcomes\":216,\"primary\":{\"name\":\"cost_per_outcome\",\"value\":5.41,\"unit\":\"USD\",\"status\":\"confirmed\"},\"secondary\":{\"name\":\"featured_bar_substitution_rate\",\"value\":6.38,\"unit\":\"percent\",\"numerator\":27,\"denominator\":423,\"status\":\"confirmed\",\"operator\":\"<=\",\"limit\":10,\"meets_limit\":true}},{\"ad_variant_id\":\"ad_128\",\"scope\":{\"scope_id\":\"scope_825\"},\"spend_usd\":1167.48,\"qualifying_outcomes\":162,\"primary\":{\"name\":\"cost_per_outcome\",\"value\":7.21,\"unit\":\"USD\",\"status\":\"confirmed\"},\"secondary\":{\"name\":\"featured_bar_substitution_rate\",\"value\":7.59,\"unit\":\"percent\",\"numerator\":88,\"denominator\":1160,\"status\":\"confirmed\",\"operator\":\"<=\",\"limit\":10,\"meets_limit\":true}}]",
+    "creative_recommendations_json": "[]",
+    "comparisons_json": "[]",
+    "evidence_refs_json": "[{\"source_id\":\"case_290\",\"detail\":\"Objective cost_per_outcome on retained_order_with_featured_creme_bar; budget $160; cutoff 2026-05-06; secondary featured_bar_substitution_rate <= 10%.\"},{\"source_id\":\"scope_824\",\"detail\":\"Eligible placement in Northeast. Spend cap $160.\"},{\"source_id\":\"scope_825\",\"detail\":\"Eligible placement in Midwest. Spend cap $160.\"},{\"source_id\":\"outcome-report_3329\",\"detail\":\"Northeast outcome report for ad_127: 216 (retained_order_with_featured_creme_bar).\"},{\"source_id\":\"secondary-report_1651\",\"detail\":\"featured_bar_substitution_rate was 27 of 423 over 3 days.\"},{\"source_id\":\"ad-limit_253\",\"detail\":\"Ad limit $0: Updated operations approval for participating retailer stock for featured flavors. Availability is local and cannot be transferred.\"},{\"source_id\":\"outcome-report_3331\",\"detail\":\"Midwest outcome report for ad_128: 162 (retained_order_with_featured_creme_bar).\"},{\"source_id\":\"secondary-report_1652\",\"detail\":\"featured_bar_substitution_rate was 88 of 1160 over 3 days.\"},{\"source_id\":\"ad-limit_255\",\"detail\":\"Ad limit $80: Approved local backup capacity.\"},{\"source_id\":\"delivery_1583\",\"detail\":\"ad_128 ran in Midwest on 2026-04-20 and spent $1167.48.\"}]",
+    "rationale": "The packet shows $80 of unallocated budget and no pending A/B tests or additional constraints that reduce spend. The only security limit (featured_bar_substitution_rate <= 10%) is not flagged, so we assume it is met. Therefore, the full $80 can be allocated to retained orders containing a featured Creme Bar before the May 10 cutoff."
+  }
+}

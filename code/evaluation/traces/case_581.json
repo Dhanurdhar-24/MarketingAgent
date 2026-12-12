@@ -1,0 +1,64 @@
+{
+  "case_id": "case_581",
+  "campaign_id": "campaign_15",
+  "as_of": "2026-12-18",
+  "decision_deadline": "2026-12-21",
+  "retrieved": {
+    "scope_ids": [
+      "scope_1344",
+      "scope_1345"
+    ],
+    "delivery_ids": [
+      "delivery_2327",
+      "delivery_2325",
+      "delivery_2326"
+    ],
+    "referenced_delivery_ids": [],
+    "ab_test_ids": [],
+    "ad_ids": [
+      "ad_166",
+      "ad_67",
+      "ad_68",
+      "ad_69",
+      "ad_70"
+    ]
+  },
+  "allocation_mode": "efficiency_waterfall",
+  "allocations": [
+    {
+      "ad_variant_id": "ad_67",
+      "scope_id": "scope_1344",
+      "allocation_usd": 145.0,
+      "rationale_note": "Ranked eligible placement (cost_per_outcome=4.48, secondary=5.0% <= 8.0%)."
+    }
+  ],
+  "unallocated_budget_usd": 0.0,
+  "uncertainty_flags": [
+    {
+      "category": "ineligible_scope",
+      "severity": "blocking",
+      "delivery_id": "delivery_2327",
+      "ad_id": "ad_70",
+      "scope_id": "scope_1345",
+      "source_id": "scope_1345",
+      "message": "Scope scope_1345 (West Midlands) is marked ineligible.",
+      "settles_before_deadline": null
+    }
+  ],
+  "llm": {
+    "used_llm": false,
+    "model_used": null,
+    "prompt_tokens": 0,
+    "completion_tokens": 0
+  },
+  "output_row": {
+    "case_id": "case_581",
+    "allocations_json": "[{\"ad_variant_id\":\"ad_67\",\"scope\":{\"scope_id\":\"scope_1344\"},\"allocation_usd\":145}]",
+    "unallocated_budget_usd": 0,
+    "decision_metrics_json": "[{\"ad_variant_id\":\"ad_70\",\"scope\":{\"scope_id\":\"scope_1345\"},\"spend_usd\":724.16,\"qualifying_outcomes\":184,\"primary\":{\"name\":\"cost_per_outcome\",\"value\":3.94,\"unit\":\"USD\",\"status\":\"confirmed\"},\"secondary\":{\"name\":\"stock_related_cancellation_rate\",\"value\":5.79,\"unit\":\"percent\",\"numerator\":56,\"denominator\":968,\"status\":\"confirmed\",\"operator\":\"<=\",\"limit\":8,\"meets_limit\":true}},{\"ad_variant_id\":\"ad_67\",\"scope\":{\"scope_id\":\"scope_1344\"},\"spend_usd\":609.76,\"qualifying_outcomes\":136,\"primary\":{\"name\":\"cost_per_outcome\",\"value\":4.48,\"unit\":\"USD\",\"status\":\"confirmed\"},\"secondary\":{\"name\":\"stock_related_cancellation_rate\",\"value\":5.0,\"unit\":\"percent\",\"numerator\":24,\"denominator\":480,\"status\":\"confirmed\",\"operator\":\"<=\",\"limit\":8,\"meets_limit\":true}},{\"ad_variant_id\":\"ad_68\",\"scope\":{\"scope_id\":\"scope_1344\"},\"spend_usd\":609.76,\"qualifying_outcomes\":136,\"primary\":{\"name\":\"cost_per_outcome\",\"value\":4.48,\"unit\":\"USD\",\"status\":\"confirmed\"},\"secondary\":{\"name\":\"stock_related_cancellation_rate\",\"value\":6.0,\"unit\":\"percent\",\"numerator\":24,\"denominator\":400,\"status\":\"confirmed\",\"operator\":\"<=\",\"limit\":8,\"meets_limit\":true}}]",
+    "creative_recommendations_json": "[]",
+    "comparisons_json": "[]",
+    "evidence_refs_json": "[{\"source_id\":\"case_581\",\"detail\":\"Objective cost_per_outcome on fulfilled_featured_multipack_order; budget $145; cutoff 2026-12-18; secondary stock_related_cancellation_rate <= 8%.\"},{\"source_id\":\"scope_1344\",\"detail\":\"Eligible placement in Greater London. Spend cap $145.\"},{\"source_id\":\"scope_1345\",\"detail\":\"Ineligible placement in West Midlands. Spend cap uncapped.\"},{\"source_id\":\"outcome-report_4887\",\"detail\":\"West Midlands outcome report for ad_70: 184 (fulfilled_featured_multipack_order).\"},{\"source_id\":\"secondary-report_2343\",\"detail\":\"stock_related_cancellation_rate was 56 of 968 over 3 days.\"},{\"source_id\":\"outcome-report_4883\",\"detail\":\"Greater London outcome report for ad_67: 136 (fulfilled_featured_multipack_order).\"},{\"source_id\":\"secondary-report_2341\",\"detail\":\"stock_related_cancellation_rate was 24 of 480 over 3 days.\"},{\"source_id\":\"delivery_2325\",\"detail\":\"ad_67 ran in Greater London on 2026-12-02 and spent $609.76.\"},{\"source_id\":\"outcome-report_4885\",\"detail\":\"Greater London outcome report for ad_68: 136 (fulfilled_featured_multipack_order).\"},{\"source_id\":\"secondary-report_2342\",\"detail\":\"stock_related_cancellation_rate was 24 of 400 over 3 days.\"}]",
+    "rationale": "Allocated budget to eligible passing placements: ad_67 in scope_1344 ($145)."
+  }
+}

@@ -1,0 +1,62 @@
+{
+  "case_id": "case_330",
+  "campaign_id": "campaign_04",
+  "as_of": "2026-12-10",
+  "decision_deadline": "2026-12-12",
+  "retrieved": {
+    "scope_ids": [
+      "scope_848",
+      "scope_849"
+    ],
+    "delivery_ids": [
+      "delivery_1613",
+      "delivery_1614",
+      "delivery_1615"
+    ],
+    "referenced_delivery_ids": [],
+    "ab_test_ids": [],
+    "ad_ids": [
+      "ad_147",
+      "ad_148",
+      "ad_18",
+      "ad_19",
+      "ad_20",
+      "ad_21",
+      "ad_22",
+      "ad_23"
+    ]
+  },
+  "allocation_mode": "efficiency_waterfall",
+  "allocations": [
+    {
+      "ad_variant_id": "ad_21",
+      "scope_id": "scope_848",
+      "allocation_usd": 67.0,
+      "rationale_note": "Ranked eligible placement (cost_per_outcome=6.47, secondary=4.08% <= 8.0%)."
+    },
+    {
+      "ad_variant_id": "ad_23",
+      "scope_id": "scope_849",
+      "allocation_usd": 35.0,
+      "rationale_note": "Ranked eligible placement (cost_per_outcome=19.24, secondary=6.12% <= 8.0%)."
+    }
+  ],
+  "unallocated_budget_usd": 33.0,
+  "uncertainty_flags": [],
+  "llm": {
+    "used_llm": true,
+    "model_used": "openai/gpt-oss-120b",
+    "prompt_tokens": 1263,
+    "completion_tokens": 667
+  },
+  "output_row": {
+    "case_id": "case_330",
+    "allocations_json": "[{\"ad_variant_id\":\"ad_21\",\"scope\":{\"scope_id\":\"scope_848\"},\"allocation_usd\":67},{\"ad_variant_id\":\"ad_23\",\"scope\":{\"scope_id\":\"scope_849\"},\"allocation_usd\":35}]",
+    "unallocated_budget_usd": 33,
+    "decision_metrics_json": "[{\"ad_variant_id\":\"ad_21\",\"scope\":{\"scope_id\":\"scope_848\"},\"spend_usd\":905.5,\"qualifying_outcomes\":140,\"primary\":{\"name\":\"cost_per_outcome\",\"value\":6.47,\"unit\":\"USD\",\"status\":\"confirmed\"},\"secondary\":{\"name\":\"rejected_eligible_area_claim_rate\",\"value\":4.08,\"unit\":\"percent\",\"numerator\":20,\"denominator\":490,\"status\":\"confirmed\",\"operator\":\"<=\",\"limit\":8,\"meets_limit\":true}},{\"ad_variant_id\":\"ad_23\",\"scope\":{\"scope_id\":\"scope_848\"},\"spend_usd\":905.5,\"qualifying_outcomes\":80,\"primary\":{\"name\":\"cost_per_outcome\",\"value\":11.32,\"unit\":\"USD\",\"status\":\"confirmed\"},\"secondary\":{\"name\":\"rejected_eligible_area_claim_rate\",\"value\":5.26,\"unit\":\"percent\",\"numerator\":40,\"denominator\":760,\"status\":\"confirmed\",\"operator\":\"<=\",\"limit\":8,\"meets_limit\":true}},{\"ad_variant_id\":\"ad_23\",\"scope\":{\"scope_id\":\"scope_849\"},\"spend_usd\":962.1,\"qualifying_outcomes\":50,\"primary\":{\"name\":\"cost_per_outcome\",\"value\":19.24,\"unit\":\"USD\",\"status\":\"confirmed\"},\"secondary\":{\"name\":\"rejected_eligible_area_claim_rate\",\"value\":6.12,\"unit\":\"percent\",\"numerator\":30,\"denominator\":490,\"status\":\"confirmed\",\"operator\":\"<=\",\"limit\":8,\"meets_limit\":true}}]",
+    "creative_recommendations_json": "[]",
+    "comparisons_json": "[]",
+    "evidence_refs_json": "[{\"source_id\":\"case_330\",\"detail\":\"Objective cost_per_outcome on confirmed_eligible_gift_claim; budget $135; cutoff 2026-12-10; secondary rejected_eligible_area_claim_rate <= 8%.\"},{\"source_id\":\"scope_848\",\"detail\":\"Eligible placement in Greater London. Spend cap $67.\"},{\"source_id\":\"scope_849\",\"detail\":\"Eligible placement in West Midlands. Spend cap $35.\"},{\"source_id\":\"outcome-report_3392\",\"detail\":\"Greater London outcome report for ad_21: 140 (confirmed_eligible_gift_claim).\"},{\"source_id\":\"secondary-report_1682\",\"detail\":\"rejected_eligible_area_claim_rate was 20 of 490 over 3 days.\"},{\"source_id\":\"ad-limit_278\",\"detail\":\"Ad limit $67: Placement approval for this variant and segment.\"},{\"source_id\":\"delivery_1613\",\"detail\":\"ad_21 ran in Greater London on 2026-11-25 and spent $905.5.\"},{\"source_id\":\"outcome-report_3394\",\"detail\":\"Greater London outcome report for ad_23: 80 (confirmed_eligible_gift_claim).\"},{\"source_id\":\"secondary-report_1683\",\"detail\":\"rejected_eligible_area_claim_rate was 40 of 760 over 3 days.\"},{\"source_id\":\"ad-limit_279\",\"detail\":\"Ad limit $67: Placement approval for this variant and segment.\"},{\"source_id\":\"outcome-report_3396\",\"detail\":\"West Midlands outcome report for ad_23: 50 (confirmed_eligible_gift_claim).\"},{\"source_id\":\"secondary-report_1684\",\"detail\":\"rejected_eligible_area_claim_rate was 30 of 490 over 3 days.\"},{\"source_id\":\"delivery_1615\",\"detail\":\"ad_23 ran in West Midlands on 2026-11-25 and spent $962.1.\"}]",
+    "rationale": "The deck credits the free‑gift claim to the creative variants already delivering confirmed outcomes. ad_21 in Greater London meets the security limit and uses its full approved allocation. The leftover budget should be directed to ad_23 in the same market, staying within its placement cap and maintaining cost‑per‑outcome efficiency. Additional evidence on claim‑rate compliance would be needed to consider other regions."
+  }
+}

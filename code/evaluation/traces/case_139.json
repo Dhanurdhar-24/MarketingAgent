@@ -1,0 +1,85 @@
+{
+  "case_id": "case_139",
+  "campaign_id": "campaign_09",
+  "as_of": "2026-03-24",
+  "decision_deadline": "2026-03-27",
+  "retrieved": {
+    "scope_ids": [
+      "scope_386"
+    ],
+    "delivery_ids": [
+      "delivery_901",
+      "delivery_902"
+    ],
+    "referenced_delivery_ids": [],
+    "ab_test_ids": [],
+    "ad_ids": [
+      "ad_156",
+      "ad_194",
+      "ad_195",
+      "ad_41",
+      "ad_42",
+      "ad_43",
+      "ad_44",
+      "ad_45"
+    ]
+  },
+  "allocation_mode": "efficiency_waterfall",
+  "allocations": [
+    {
+      "ad_variant_id": "ad_42",
+      "scope_id": "scope_386",
+      "allocation_usd": 80.0,
+      "rationale_note": "Ranked eligible placement (cost_per_outcome=6.62, secondary=7.41% <= 10.0%)."
+    }
+  ],
+  "unallocated_budget_usd": 80.0,
+  "uncertainty_flags": [
+    {
+      "category": "pending_outcome",
+      "severity": "blocking",
+      "delivery_id": "delivery_901",
+      "ad_id": "ad_41",
+      "scope_id": "scope_386",
+      "source_id": "outcome-report_1832",
+      "message": "Primary outcome for ad_41 in scope_386 is pending (expected 2026-03-28).",
+      "settles_before_deadline": false
+    },
+    {
+      "category": "near_limit",
+      "severity": "info",
+      "delivery_id": "delivery_901",
+      "ad_id": "ad_41",
+      "scope_id": "scope_386",
+      "source_id": "secondary-report_970",
+      "message": "ad_41 in scope_386 passes at 7.14% (2/28), but a 1-event shift moves it to 10.71% (breaches 10.0%).",
+      "settles_before_deadline": null
+    },
+    {
+      "category": "near_limit",
+      "severity": "info",
+      "delivery_id": "delivery_902",
+      "ad_id": "ad_42",
+      "scope_id": "scope_386",
+      "source_id": "secondary-report_971",
+      "message": "ad_42 in scope_386 passes at 7.41% (2/27), but a 1-event shift moves it to 11.11% (breaches 10.0%).",
+      "settles_before_deadline": null
+    }
+  ],
+  "llm": {
+    "used_llm": true,
+    "model_used": "openai/gpt-oss-20b",
+    "prompt_tokens": 831,
+    "completion_tokens": 273
+  },
+  "output_row": {
+    "case_id": "case_139",
+    "allocations_json": "[{\"ad_variant_id\":\"ad_42\",\"scope\":{\"scope_id\":\"scope_386\"},\"allocation_usd\":80}]",
+    "unallocated_budget_usd": 80,
+    "decision_metrics_json": "[{\"ad_variant_id\":\"ad_41\",\"scope\":{\"scope_id\":\"scope_386\"},\"spend_usd\":72.82,\"qualifying_outcomes\":null,\"primary\":{\"name\":\"cost_per_outcome\",\"value\":null,\"unit\":\"USD\",\"status\":\"pending\"},\"secondary\":{\"name\":\"eligible_fold8_return_rate\",\"value\":7.14,\"unit\":\"percent\",\"numerator\":2,\"denominator\":28,\"status\":\"confirmed\",\"operator\":\"<=\",\"limit\":10,\"meets_limit\":true}},{\"ad_variant_id\":\"ad_42\",\"scope\":{\"scope_id\":\"scope_386\"},\"spend_usd\":72.82,\"qualifying_outcomes\":11,\"primary\":{\"name\":\"cost_per_outcome\",\"value\":6.62,\"unit\":\"USD\",\"status\":\"confirmed\"},\"secondary\":{\"name\":\"eligible_fold8_return_rate\",\"value\":7.41,\"unit\":\"percent\",\"numerator\":2,\"denominator\":27,\"status\":\"confirmed\",\"operator\":\"<=\",\"limit\":10,\"meets_limit\":true}}]",
+    "creative_recommendations_json": "[]",
+    "comparisons_json": "[]",
+    "evidence_refs_json": "[{\"source_id\":\"case_139\",\"detail\":\"Objective cost_per_outcome on retained_eligible_fold8_switcher_order; budget $160; cutoff 2026-03-24; secondary eligible_fold8_return_rate <= 10%.\"},{\"source_id\":\"scope_386\",\"detail\":\"Eligible placement in California. Spend cap $160.\"},{\"source_id\":\"outcome-report_1832\",\"detail\":\"California outcome report for ad_41: pending (retained_eligible_fold8_switcher_order).\"},{\"source_id\":\"secondary-report_970\",\"detail\":\"eligible_fold8_return_rate was 2 of 28 over 7 days.\"},{\"source_id\":\"outcome-report_1831\",\"detail\":\"California outcome report for ad_42: 11 (retained_eligible_fold8_switcher_order).\"},{\"source_id\":\"secondary-report_971\",\"detail\":\"eligible_fold8_return_rate was 2 of 27 over 7 days.\"},{\"source_id\":\"ad-limit_85\",\"detail\":\"Ad limit $80: Current approved ceiling for this delivery line.\"},{\"source_id\":\"delivery_902\",\"detail\":\"ad_42 ran in California on 2026-03-13 and spent $72.82.\"}]",
+    "rationale": "Ad_42 already achieved 11 confirmed outcomes, meeting the 9‑outcome threshold and staying within the 10.0% return‑rate limit. Ad_41’s primary outcome is pending and its near‑limit status makes it risky to fund today. Therefore, commit the $80 already allocated to ad_42 and keep the remaining $80 unallocated until ad_41’s outcome is confirmed and the return‑rate constraint is satisfied."
+  }
+}

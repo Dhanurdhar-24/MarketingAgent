@@ -1,0 +1,59 @@
+{
+  "case_id": "case_224",
+  "campaign_id": "campaign_21",
+  "as_of": "2026-10-14",
+  "decision_deadline": "2026-10-18",
+  "retrieved": {
+    "scope_ids": [
+      "scope_1398",
+      "scope_1399"
+    ],
+    "delivery_ids": [
+      "delivery_2397",
+      "delivery_2398",
+      "delivery_2399"
+    ],
+    "referenced_delivery_ids": [],
+    "ab_test_ids": [],
+    "ad_ids": [
+      "ad_100",
+      "ad_174",
+      "ad_97",
+      "ad_98",
+      "ad_99"
+    ]
+  },
+  "allocation_mode": "efficiency_waterfall",
+  "allocations": [
+    {
+      "ad_variant_id": "ad_97",
+      "scope_id": "scope_1398",
+      "allocation_usd": 45.0,
+      "rationale_note": "Ranked eligible placement (cost_per_outcome=5.5, secondary=7.69% <= 10.0%)."
+    },
+    {
+      "ad_variant_id": "ad_98",
+      "scope_id": "scope_1399",
+      "allocation_usd": 75.0,
+      "rationale_note": "Ranked eligible placement (cost_per_outcome=8.47, secondary=6.76% <= 10.0%)."
+    }
+  ],
+  "unallocated_budget_usd": 10.0,
+  "uncertainty_flags": [],
+  "llm": {
+    "used_llm": true,
+    "model_used": "openai/gpt-oss-120b",
+    "prompt_tokens": 1359,
+    "completion_tokens": 339
+  },
+  "output_row": {
+    "case_id": "case_224",
+    "allocations_json": "[{\"ad_variant_id\":\"ad_97\",\"scope\":{\"scope_id\":\"scope_1398\"},\"allocation_usd\":45},{\"ad_variant_id\":\"ad_98\",\"scope\":{\"scope_id\":\"scope_1399\"},\"allocation_usd\":75}]",
+    "unallocated_budget_usd": 10,
+    "decision_metrics_json": "[{\"ad_variant_id\":\"ad_97\",\"scope\":{\"scope_id\":\"scope_1398\"},\"spend_usd\":880.64,\"qualifying_outcomes\":160,\"primary\":{\"name\":\"cost_per_outcome\",\"value\":5.5,\"unit\":\"USD\",\"status\":\"confirmed\"},\"secondary\":{\"name\":\"seven_day_uninstall_rate\",\"value\":7.69,\"unit\":\"percent\",\"numerator\":24,\"denominator\":312,\"status\":\"confirmed\",\"operator\":\"<=\",\"limit\":10,\"meets_limit\":true}},{\"ad_variant_id\":\"ad_98\",\"scope\":{\"scope_id\":\"scope_1399\"},\"spend_usd\":880.64,\"qualifying_outcomes\":104,\"primary\":{\"name\":\"cost_per_outcome\",\"value\":8.47,\"unit\":\"USD\",\"status\":\"confirmed\"},\"secondary\":{\"name\":\"seven_day_uninstall_rate\",\"value\":6.76,\"unit\":\"percent\",\"numerator\":35,\"denominator\":518,\"status\":\"confirmed\",\"operator\":\"<=\",\"limit\":10,\"meets_limit\":true}},{\"ad_variant_id\":\"ad_99\",\"scope\":{\"scope_id\":\"scope_1398\"},\"spend_usd\":880.64,\"qualifying_outcomes\":224,\"primary\":{\"name\":\"cost_per_outcome\",\"value\":3.93,\"unit\":\"USD\",\"status\":\"confirmed\"},\"secondary\":{\"name\":\"seven_day_uninstall_rate\",\"value\":15.0,\"unit\":\"percent\",\"numerator\":48,\"denominator\":320,\"status\":\"confirmed\",\"operator\":\"<=\",\"limit\":10,\"meets_limit\":false}}]",
+    "creative_recommendations_json": "[]",
+    "comparisons_json": "[]",
+    "evidence_refs_json": "[{\"source_id\":\"case_224\",\"detail\":\"Objective cost_per_outcome on fulfilled_first_app_order_from_new_install; budget $130; cutoff 2026-10-14; secondary seven_day_uninstall_rate <= 10%.\"},{\"source_id\":\"scope_1398\",\"detail\":\"Eligible placement in Colorado. Spend cap uncapped.\"},{\"source_id\":\"scope_1399\",\"detail\":\"Eligible placement in Texas. Spend cap $110.\"},{\"source_id\":\"outcome-report_5030\",\"detail\":\"Colorado outcome report for ad_97: 160 (fulfilled_first_app_order_from_new_install).\"},{\"source_id\":\"secondary-report_2408\",\"detail\":\"seven_day_uninstall_rate was 24 of 312 over 7 days.\"},{\"source_id\":\"ad-limit_522\",\"detail\":\"Ad limit $45: Current signed spend clearance for this placement.\"},{\"source_id\":\"delivery_2397\",\"detail\":\"ad_97 ran in Colorado on 2026-10-03 and spent $880.64.\"},{\"source_id\":\"outcome-report_5032\",\"detail\":\"Texas outcome report for ad_98: 104 (fulfilled_first_app_order_from_new_install).\"},{\"source_id\":\"secondary-report_2409\",\"detail\":\"seven_day_uninstall_rate was 35 of 518 over 7 days.\"},{\"source_id\":\"ad-limit_523\",\"detail\":\"Ad limit $75: Current signed spend clearance for this placement.\"},{\"source_id\":\"delivery_2398\",\"detail\":\"ad_98 ran in Texas on 2026-10-03 and spent $880.64.\"},{\"source_id\":\"outcome-report_5034\",\"detail\":\"Colorado outcome report for ad_99: 224 (fulfilled_first_app_order_from_new_install).\"},{\"source_id\":\"secondary-report_2410\",\"detail\":\"seven_day_uninstall_rate was 48 of 320 over 7 days.\"}]",
+    "rationale": "The $130 budget should be allocated as currently approved: $45 to Colorado (ad_97) and $75 to Texas (ad_98) with $10 remaining unallocated. The proposed creative A/B test on moving the first‑order cue earlier is still awaiting approval, so it should not alter today’s spend. Evidence would change if the test were approved and a cost estimate were provided, allowing a reallocation decision."
+  }
+}

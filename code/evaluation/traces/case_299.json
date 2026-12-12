@@ -1,0 +1,77 @@
+{
+  "case_id": "case_299",
+  "campaign_id": "campaign_29",
+  "as_of": "2026-10-10",
+  "decision_deadline": "2026-10-13",
+  "retrieved": {
+    "scope_ids": [
+      "scope_478",
+      "scope_479"
+    ],
+    "delivery_ids": [
+      "delivery_1044",
+      "delivery_1042",
+      "delivery_1043"
+    ],
+    "referenced_delivery_ids": [],
+    "ab_test_ids": [],
+    "ad_ids": [
+      "ad_135",
+      "ad_136",
+      "ad_137",
+      "ad_138",
+      "ad_185",
+      "ad_186",
+      "ad_206",
+      "ad_207"
+    ]
+  },
+  "allocation_mode": "efficiency_waterfall",
+  "allocations": [
+    {
+      "ad_variant_id": "ad_135",
+      "scope_id": "scope_478",
+      "allocation_usd": 125.0,
+      "rationale_note": "Ranked eligible placement (cost_per_outcome=4.47, secondary=12.0% <= 12.0%)."
+    }
+  ],
+  "unallocated_budget_usd": 0.0,
+  "uncertainty_flags": [
+    {
+      "category": "ineligible_scope",
+      "severity": "blocking",
+      "delivery_id": "delivery_1044",
+      "ad_id": "ad_135",
+      "scope_id": "scope_479",
+      "source_id": "scope_479",
+      "message": "Scope scope_479 (West Coast) is marked ineligible.",
+      "settles_before_deadline": null
+    },
+    {
+      "category": "near_limit",
+      "severity": "info",
+      "delivery_id": "delivery_1042",
+      "ad_id": "ad_135",
+      "scope_id": "scope_478",
+      "source_id": "secondary-report_1111",
+      "message": "ad_135 in scope_478 passes at 12.0% (54/450), but a 1-event shift moves it to 12.22% (breaches 12.0%).",
+      "settles_before_deadline": null
+    }
+  ],
+  "llm": {
+    "used_llm": true,
+    "model_used": "openai/gpt-oss-120b",
+    "prompt_tokens": 844,
+    "completion_tokens": 383
+  },
+  "output_row": {
+    "case_id": "case_299",
+    "allocations_json": "[{\"ad_variant_id\":\"ad_135\",\"scope\":{\"scope_id\":\"scope_478\"},\"allocation_usd\":125}]",
+    "unallocated_budget_usd": 0,
+    "decision_metrics_json": "[{\"ad_variant_id\":\"ad_135\",\"scope\":{\"scope_id\":\"scope_479\"},\"spend_usd\":860.3,\"qualifying_outcomes\":196,\"primary\":{\"name\":\"cost_per_outcome\",\"value\":4.39,\"unit\":\"USD\",\"status\":\"confirmed\"},\"secondary\":{\"name\":\"first_exercise_test_failure_rate\",\"value\":11.0,\"unit\":\"percent\",\"numerator\":77,\"denominator\":700,\"status\":\"confirmed\",\"operator\":\"<=\",\"limit\":12,\"meets_limit\":true}},{\"ad_variant_id\":\"ad_135\",\"scope\":{\"scope_id\":\"scope_478\"},\"spend_usd\":688.24,\"qualifying_outcomes\":154,\"primary\":{\"name\":\"cost_per_outcome\",\"value\":4.47,\"unit\":\"USD\",\"status\":\"confirmed\"},\"secondary\":{\"name\":\"first_exercise_test_failure_rate\",\"value\":12.0,\"unit\":\"percent\",\"numerator\":54,\"denominator\":450,\"status\":\"confirmed\",\"operator\":\"<=\",\"limit\":12,\"meets_limit\":true}},{\"ad_variant_id\":\"ad_136\",\"scope\":{\"scope_id\":\"scope_478\"},\"spend_usd\":688.24,\"qualifying_outcomes\":119,\"primary\":{\"name\":\"cost_per_outcome\",\"value\":5.78,\"unit\":\"USD\",\"status\":\"confirmed\"},\"secondary\":{\"name\":\"first_exercise_test_failure_rate\",\"value\":10.0,\"unit\":\"percent\",\"numerator\":49,\"denominator\":490,\"status\":\"confirmed\",\"operator\":\"<=\",\"limit\":12,\"meets_limit\":true}}]",
+    "creative_recommendations_json": "[]",
+    "comparisons_json": "[]",
+    "evidence_refs_json": "[{\"source_id\":\"case_299\",\"detail\":\"Objective cost_per_outcome on first_submitted_review_of_passing_agent_change; budget $125; cutoff 2026-10-10; secondary first_exercise_test_failure_rate <= 12%.\"},{\"source_id\":\"scope_478\",\"detail\":\"Eligible placement in Northeast. Spend cap $125.\"},{\"source_id\":\"scope_479\",\"detail\":\"Ineligible placement in West Coast. Spend cap uncapped.\"},{\"source_id\":\"outcome-report_2159\",\"detail\":\"West Coast outcome report for ad_135: 196 (first_submitted_review_of_passing_agent_change).\"},{\"source_id\":\"secondary-report_1113\",\"detail\":\"first_exercise_test_failure_rate was 77 of 700 over 3 days.\"},{\"source_id\":\"outcome-report_2155\",\"detail\":\"Northeast outcome report for ad_135: 154 (first_submitted_review_of_passing_agent_change).\"},{\"source_id\":\"secondary-report_1111\",\"detail\":\"first_exercise_test_failure_rate was 54 of 450 over 3 days.\"},{\"source_id\":\"delivery_1042\",\"detail\":\"ad_135 ran in Northeast on 2026-09-23 and spent $688.24.\"},{\"source_id\":\"outcome-report_2157\",\"detail\":\"Northeast outcome report for ad_136: 119 (first_submitted_review_of_passing_agent_change).\"},{\"source_id\":\"secondary-report_1112\",\"detail\":\"first_exercise_test_failure_rate was 49 of 490 over 3 days.\"}]",
+    "rationale": "All allocated spend for ad_135 in scope_478 is already at its $125 cap and sits exactly at the 12% failure-rate limit. The flagged near‑limit warning indicates any additional spend could push the failure rate above the allowed threshold, so no further $125 can be safely assigned to any creative while meeting the constraint."
+  }
+}

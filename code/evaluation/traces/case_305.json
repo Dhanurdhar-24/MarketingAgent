@@ -1,0 +1,70 @@
+{
+  "case_id": "case_305",
+  "campaign_id": "campaign_01",
+  "as_of": "2026-01-29",
+  "decision_deadline": "2026-02-01",
+  "retrieved": {
+    "scope_ids": [
+      "scope_1229",
+      "scope_1230"
+    ],
+    "delivery_ids": [
+      "delivery_2168",
+      "delivery_2166",
+      "delivery_2167"
+    ],
+    "referenced_delivery_ids": [],
+    "ab_test_ids": [
+      "ab-test_305"
+    ],
+    "ad_ids": [
+      "ad_01",
+      "ad_02",
+      "ad_03",
+      "ad_04",
+      "ad_05",
+      "ad_143",
+      "ad_144",
+      "ad_212",
+      "ad_213"
+    ]
+  },
+  "allocation_mode": "efficiency_waterfall",
+  "allocations": [
+    {
+      "ad_variant_id": "ad_213",
+      "scope_id": "scope_1229",
+      "allocation_usd": 120.0,
+      "rationale_note": "Ranked eligible placement (cost_per_outcome=14.07, secondary=8.82% <= 12.0%)."
+    }
+  ],
+  "unallocated_budget_usd": 0.0,
+  "uncertainty_flags": [
+    {
+      "category": "ineligible_scope",
+      "severity": "blocking",
+      "delivery_id": "delivery_2168",
+      "ad_id": "ad_02",
+      "scope_id": "scope_1230",
+      "source_id": "scope_1230",
+      "message": "Scope scope_1230 (Chicago) is marked ineligible.",
+      "settles_before_deadline": null
+    }
+  ],
+  "llm": {
+    "used_llm": true,
+    "model_used": "openai/gpt-oss-20b",
+    "prompt_tokens": 1660,
+    "completion_tokens": 843
+  },
+  "output_row": {
+    "case_id": "case_305",
+    "allocations_json": "[{\"ad_variant_id\":\"ad_213\",\"scope\":{\"scope_id\":\"scope_1229\"},\"allocation_usd\":120}]",
+    "unallocated_budget_usd": 0,
+    "decision_metrics_json": "[{\"ad_variant_id\":\"ad_02\",\"scope\":{\"scope_id\":\"scope_1230\"},\"spend_usd\":818.65,\"qualifying_outcomes\":161,\"primary\":{\"name\":\"cost_per_outcome\",\"value\":5.08,\"unit\":\"USD\",\"status\":\"confirmed\"},\"secondary\":{\"name\":\"kit_eligibility_rejection_rate\",\"value\":10.1,\"unit\":\"percent\",\"numerator\":70,\"denominator\":693,\"status\":\"confirmed\",\"operator\":\"<=\",\"limit\":12,\"meets_limit\":true}},{\"ad_variant_id\":\"ad_213\",\"scope\":{\"scope_id\":\"scope_1229\"},\"spend_usd\":689.43,\"qualifying_outcomes\":49,\"primary\":{\"name\":\"cost_per_outcome\",\"value\":14.07,\"unit\":\"USD\",\"status\":\"confirmed\"},\"secondary\":{\"name\":\"kit_eligibility_rejection_rate\",\"value\":8.82,\"unit\":\"percent\",\"numerator\":42,\"denominator\":476,\"status\":\"confirmed\",\"operator\":\"<=\",\"limit\":12,\"meets_limit\":true}},{\"ad_variant_id\":\"ad_212\",\"scope\":{\"scope_id\":\"scope_1229\"},\"spend_usd\":689.43,\"qualifying_outcomes\":36,\"primary\":{\"name\":\"cost_per_outcome\",\"value\":19.15,\"unit\":\"USD\",\"status\":\"confirmed\"},\"secondary\":{\"name\":\"kit_eligibility_rejection_rate\",\"value\":9.8,\"unit\":\"percent\",\"numerator\":35,\"denominator\":357,\"status\":\"confirmed\",\"operator\":\"<=\",\"limit\":12,\"meets_limit\":true}}]",
+    "creative_recommendations_json": "[]",
+    "comparisons_json": "[{\"status\":\"analyzed\",\"comparison_id\":\"ab-test_305\",\"arms\":[\"arm_01\",\"arm_02\"],\"varied\":[\"presentation\"],\"held_fixed\":[\"audience, placement, dates, offer, destination, CTA\"],\"finding\":\"arm_01 ($689, outcomes=49, primary=14.07, secondary=8.82% (42/476), meets_limit=True); arm_02 ($689, outcomes=36, primary=19.15, secondary=9.8% (35/357), meets_limit=True).\"}]",
+    "evidence_refs_json": "[{\"source_id\":\"case_305\",\"detail\":\"Objective cost_per_outcome on confirmed_eligible_kit_request; budget $120; cutoff 2026-01-29; secondary kit_eligibility_rejection_rate <= 12%.\"},{\"source_id\":\"scope_1229\",\"detail\":\"Eligible placement in New York City. Spend cap $120.\"},{\"source_id\":\"scope_1230\",\"detail\":\"Ineligible placement in Chicago. Spend cap uncapped.\"},{\"source_id\":\"outcome-report_4554\",\"detail\":\"Chicago outcome report for ad_02: 161 (confirmed_eligible_kit_request).\"},{\"source_id\":\"secondary-report_2208\",\"detail\":\"kit_eligibility_rejection_rate was 70 of 693 over 3 days.\"},{\"source_id\":\"outcome-report_5258\",\"detail\":\"New York City outcome report for ad_213: 49 (confirmed_eligible_kit_request).\"},{\"source_id\":\"secondary-report_2206\",\"detail\":\"kit_eligibility_rejection_rate was 42 of 476 over 3 days.\"},{\"source_id\":\"ad-limit_891\",\"detail\":\"Ad limit $120: Signed trafficking handoff for both trial variants in this placement. The model-check education slot needs the written anchoring safety headline and model-check caption. Do not ship the demonstration-only tilt visual in this slot. The approved package uses the delivered ad and its associated asset, caption, and CTA. Check the media as served. A preview master is available for production reference.\"},{\"source_id\":\"delivery_2166\",\"detail\":\"ad_213 ran in New York City on 2026-01-02 and spent $689.43.\"},{\"source_id\":\"outcome-report_5259\",\"detail\":\"New York City outcome report for ad_212: 36 (confirmed_eligible_kit_request).\"},{\"source_id\":\"secondary-report_2207\",\"detail\":\"kit_eligibility_rejection_rate was 35 of 357 over 3 days.\"},{\"source_id\":\"ad-limit_892\",\"detail\":\"Ad limit $120: Signed trafficking handoff for both trial variants in this placement. The model-check education slot needs the written anchoring safety headline and model-check caption. Do not ship the demonstration-only tilt visual in this slot. The approved package uses the delivered ad and its associated asset, caption, and CTA. Check the media as served. A preview master is available for production reference.\"},{\"source_id\":\"ab-test_305\",\"detail\":\"Completed comparison ab-test_305 retrieved at cutoff 2026-01-29.\"}]",
+    "rationale": "The existing comparison shows ad_213 with the safety headline outperforms ad_212. A next edit is to lock the headline into the creative and test it against the current copy. The proposed A/B test will run within the 120 USD budget, meets the 12 % kit‑eligibility rejection rate constraint, and can launch before the 2026‑02‑01 deadline. If the headline test yields a statistically significant lower cost per outcome, it will replace the current copy for all future placements."
+  }
+}

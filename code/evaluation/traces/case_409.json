@@ -1,0 +1,70 @@
+{
+  "case_id": "case_409",
+  "campaign_id": "campaign_01",
+  "as_of": "2026-01-29",
+  "decision_deadline": "2026-02-01",
+  "retrieved": {
+    "scope_ids": [
+      "scope_1281",
+      "scope_1282"
+    ],
+    "delivery_ids": [
+      "delivery_2240",
+      "delivery_2238",
+      "delivery_2239"
+    ],
+    "referenced_delivery_ids": [],
+    "ab_test_ids": [
+      "ab-test_409"
+    ],
+    "ad_ids": [
+      "ad_01",
+      "ad_02",
+      "ad_03",
+      "ad_04",
+      "ad_05",
+      "ad_143",
+      "ad_144",
+      "ad_212",
+      "ad_213"
+    ]
+  },
+  "allocation_mode": "efficiency_waterfall",
+  "allocations": [
+    {
+      "ad_variant_id": "ad_213",
+      "scope_id": "scope_1281",
+      "allocation_usd": 120.0,
+      "rationale_note": "Ranked eligible placement (cost_per_outcome=14.07, secondary=8.82% <= 12.0%)."
+    }
+  ],
+  "unallocated_budget_usd": 0.0,
+  "uncertainty_flags": [
+    {
+      "category": "ineligible_scope",
+      "severity": "blocking",
+      "delivery_id": "delivery_2240",
+      "ad_id": "ad_02",
+      "scope_id": "scope_1282",
+      "source_id": "scope_1282",
+      "message": "Scope scope_1282 (Chicago) is marked ineligible.",
+      "settles_before_deadline": null
+    }
+  ],
+  "llm": {
+    "used_llm": false,
+    "model_used": null,
+    "prompt_tokens": 0,
+    "completion_tokens": 0
+  },
+  "output_row": {
+    "case_id": "case_409",
+    "allocations_json": "[{\"ad_variant_id\":\"ad_213\",\"scope\":{\"scope_id\":\"scope_1281\"},\"allocation_usd\":120}]",
+    "unallocated_budget_usd": 0,
+    "decision_metrics_json": "[{\"ad_variant_id\":\"ad_02\",\"scope\":{\"scope_id\":\"scope_1282\"},\"spend_usd\":301.59,\"qualifying_outcomes\":69,\"primary\":{\"name\":\"cost_per_outcome\",\"value\":4.37,\"unit\":\"USD\",\"status\":\"confirmed\"},\"secondary\":{\"name\":\"kit_eligibility_rejection_rate\",\"value\":10.1,\"unit\":\"percent\",\"numerator\":30,\"denominator\":297,\"status\":\"confirmed\",\"operator\":\"<=\",\"limit\":12,\"meets_limit\":true}},{\"ad_variant_id\":\"ad_213\",\"scope\":{\"scope_id\":\"scope_1281\"},\"spend_usd\":689.43,\"qualifying_outcomes\":49,\"primary\":{\"name\":\"cost_per_outcome\",\"value\":14.07,\"unit\":\"USD\",\"status\":\"confirmed\"},\"secondary\":{\"name\":\"kit_eligibility_rejection_rate\",\"value\":8.82,\"unit\":\"percent\",\"numerator\":42,\"denominator\":476,\"status\":\"confirmed\",\"operator\":\"<=\",\"limit\":12,\"meets_limit\":true}},{\"ad_variant_id\":\"ad_212\",\"scope\":{\"scope_id\":\"scope_1281\"},\"spend_usd\":689.43,\"qualifying_outcomes\":36,\"primary\":{\"name\":\"cost_per_outcome\",\"value\":19.15,\"unit\":\"USD\",\"status\":\"confirmed\"},\"secondary\":{\"name\":\"kit_eligibility_rejection_rate\",\"value\":9.8,\"unit\":\"percent\",\"numerator\":35,\"denominator\":357,\"status\":\"confirmed\",\"operator\":\"<=\",\"limit\":12,\"meets_limit\":true}}]",
+    "creative_recommendations_json": "[]",
+    "comparisons_json": "[{\"status\":\"analyzed\",\"comparison_id\":\"ab-test_409\",\"arms\":[\"arm_01\",\"arm_02\"],\"varied\":[\"The planned comparison changed the presentation. Use the served ad catalog and export to verify the treatment.\"],\"held_fixed\":[\"Same eligible randomized audience, placement, delivery dates and qualifying cohort. Offer and destination held fixed.\"],\"finding\":\"arm_01 ($689, outcomes=49, primary=14.07, secondary=8.82% (42/476), meets_limit=True); arm_02 ($689, outcomes=36, primary=19.15, secondary=9.8% (35/357), meets_limit=True).\"}]",
+    "evidence_refs_json": "[{\"source_id\":\"case_409\",\"detail\":\"Objective cost_per_outcome on confirmed_eligible_kit_request; budget $120; cutoff 2026-01-29; secondary kit_eligibility_rejection_rate <= 12%.\"},{\"source_id\":\"scope_1281\",\"detail\":\"Eligible placement in New York City. Spend cap $120.\"},{\"source_id\":\"scope_1282\",\"detail\":\"Ineligible placement in Chicago. Spend cap uncapped.\"},{\"source_id\":\"outcome-report_4707\",\"detail\":\"Chicago outcome report for ad_02: 69 (confirmed_eligible_kit_request).\"},{\"source_id\":\"secondary-report_2268\",\"detail\":\"kit_eligibility_rejection_rate was 30 of 297 over 3 days.\"},{\"source_id\":\"outcome-report_5260\",\"detail\":\"New York City outcome report for ad_213: 49 (confirmed_eligible_kit_request).\"},{\"source_id\":\"secondary-report_2266\",\"detail\":\"kit_eligibility_rejection_rate was 42 of 476 over 3 days.\"},{\"source_id\":\"ad-limit_897\",\"detail\":\"Ad limit $120: Signed trafficking handoff for both trial variants in this placement. Demonstration inventory is available if the actual image shows the tilted dresser and open drawers. The headline-only comparison asset is outside this slot. The approved package uses the delivered ad and its associated asset, caption, and CTA. Check the media as served. A preview master is available for production reference.\"},{\"source_id\":\"delivery_2238\",\"detail\":\"ad_213 ran in New York City on 2026-01-02 and spent $689.43.\"},{\"source_id\":\"outcome-report_5261\",\"detail\":\"New York City outcome report for ad_212: 36 (confirmed_eligible_kit_request).\"},{\"source_id\":\"secondary-report_2267\",\"detail\":\"kit_eligibility_rejection_rate was 35 of 357 over 3 days.\"},{\"source_id\":\"ad-limit_898\",\"detail\":\"Ad limit $120: Signed trafficking handoff for both trial variants in this placement. Demonstration inventory is available if the actual image shows the tilted dresser and open drawers. The headline-only comparison asset is outside this slot. The approved package uses the delivered ad and its associated asset, caption, and CTA. Check the media as served. A preview master is available for production reference.\"},{\"source_id\":\"ab-test_409\",\"detail\":\"Completed comparison ab-test_409 retrieved at cutoff 2026-01-29.\"}]",
+    "rationale": "Allocated budget to eligible passing placements: ad_213 in scope_1281 ($120)."
+  }
+}

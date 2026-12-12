@@ -1,0 +1,69 @@
+{
+  "case_id": "case_613",
+  "campaign_id": "campaign_24",
+  "as_of": "2026-02-07",
+  "decision_deadline": "2026-02-10",
+  "retrieved": {
+    "scope_ids": [
+      "scope_225",
+      "scope_226"
+    ],
+    "delivery_ids": [
+      "delivery_672",
+      "delivery_673",
+      "delivery_674"
+    ],
+    "referenced_delivery_ids": [],
+    "ab_test_ids": [
+      "ab-test_613"
+    ],
+    "ad_ids": [
+      "ad_113",
+      "ad_114",
+      "ad_115",
+      "ad_116",
+      "ad_179",
+      "ad_180",
+      "ad_198",
+      "ad_199"
+    ]
+  },
+  "allocation_mode": "efficiency_waterfall",
+  "allocations": [
+    {
+      "ad_variant_id": "ad_180",
+      "scope_id": "scope_225",
+      "allocation_usd": 145.0,
+      "rationale_note": "Ranked eligible placement (cost_per_outcome=4.48, secondary=9.38% <= 10.0%)."
+    }
+  ],
+  "unallocated_budget_usd": 0.0,
+  "uncertainty_flags": [
+    {
+      "category": "ineligible_scope",
+      "severity": "blocking",
+      "delivery_id": "delivery_674",
+      "ad_id": "ad_114",
+      "scope_id": "scope_226",
+      "source_id": "scope_226",
+      "message": "Scope scope_226 (West Coast) is marked ineligible.",
+      "settles_before_deadline": null
+    }
+  ],
+  "llm": {
+    "used_llm": false,
+    "model_used": null,
+    "prompt_tokens": 0,
+    "completion_tokens": 0
+  },
+  "output_row": {
+    "case_id": "case_613",
+    "allocations_json": "[{\"ad_variant_id\":\"ad_180\",\"scope\":{\"scope_id\":\"scope_225\"},\"allocation_usd\":145}]",
+    "unallocated_budget_usd": 0,
+    "decision_metrics_json": "[{\"ad_variant_id\":\"ad_113\",\"scope\":{\"scope_id\":\"scope_225\"},\"spend_usd\":783.37,\"qualifying_outcomes\":77,\"primary\":{\"name\":\"cost_per_outcome\",\"value\":10.17,\"unit\":\"USD\",\"status\":\"confirmed\"},\"secondary\":{\"name\":\"post_publish_verification_failure_rate\",\"value\":8.8,\"unit\":\"percent\",\"numerator\":77,\"denominator\":875,\"status\":\"confirmed\",\"operator\":\"<=\",\"limit\":10,\"meets_limit\":true}},{\"ad_variant_id\":\"ad_180\",\"scope\":{\"scope_id\":\"scope_225\"},\"spend_usd\":783.37,\"qualifying_outcomes\":175,\"primary\":{\"name\":\"cost_per_outcome\",\"value\":4.48,\"unit\":\"USD\",\"status\":\"confirmed\"},\"secondary\":{\"name\":\"post_publish_verification_failure_rate\",\"value\":9.38,\"unit\":\"percent\",\"numerator\":84,\"denominator\":896,\"status\":\"confirmed\",\"operator\":\"<=\",\"limit\":10,\"meets_limit\":true}},{\"ad_variant_id\":\"ad_114\",\"scope\":{\"scope_id\":\"scope_226\"},\"spend_usd\":665.84,\"qualifying_outcomes\":210,\"primary\":{\"name\":\"cost_per_outcome\",\"value\":3.17,\"unit\":\"USD\",\"status\":\"confirmed\"},\"secondary\":{\"name\":\"post_publish_verification_failure_rate\",\"value\":8.62,\"unit\":\"percent\",\"numerator\":70,\"denominator\":812,\"status\":\"confirmed\",\"operator\":\"<=\",\"limit\":10,\"meets_limit\":true}}]",
+    "creative_recommendations_json": "[]",
+    "comparisons_json": "[{\"status\":\"analyzed\",\"comparison_id\":\"ab-test_613\",\"arms\":[\"arm_01\",\"arm_02\"],\"varied\":[\"This is the Lovable control in Northeast. The caption opens with “Ready to share your first Lovable project? Verify that the required workflow works, then publish it and…” The ad has no CTA label. Arm B contains the change. Added an opening line to the existing ad copy. The CTA changed from no label to “Learn More”.\",\"This is the Lovable treatment in Northeast. The caption opens with “Run the required workflow before publishing your first project.” The button reads “Learn More”. Added an opening line to the existing ad copy. The CTA changed from no label to “Learn More”.\"],\"held_fixed\":[\"Both arms shared audience eligibility, platform and placement, delivery dates, media asset, offer, original body copy, and total arm spend. The Lovable control ran on YouTube in feed in Northeast on 2025-12-11.\",\"Both arms shared audience eligibility, platform and placement, delivery dates, media asset, offer, original body copy, and total arm spend. The Lovable treatment ran on YouTube in feed in Northeast on 2025-12-11.\"],\"finding\":\"arm_01 ($783, outcomes=77, primary=10.17, secondary=8.8% (77/875), meets_limit=True); arm_02 ($783, outcomes=175, primary=4.48, secondary=9.38% (84/896), meets_limit=True).\"}]",
+    "evidence_refs_json": "[{\"source_id\":\"case_613\",\"detail\":\"Objective cost_per_outcome on verified_first_published_working_project; budget $145; cutoff 2026-02-07; secondary post_publish_verification_failure_rate <= 10%.\"},{\"source_id\":\"scope_225\",\"detail\":\"Eligible placement in Northeast. Spend cap $145.\"},{\"source_id\":\"scope_226\",\"detail\":\"Ineligible placement in West Coast. Spend cap uncapped.\"},{\"source_id\":\"outcome-report_1400\",\"detail\":\"Northeast outcome report for ad_113: 77 (verified_first_published_working_project).\"},{\"source_id\":\"secondary-report_767\",\"detail\":\"post_publish_verification_failure_rate was 77 of 875 over 3 days.\"},{\"source_id\":\"outcome-report_1402\",\"detail\":\"Northeast outcome report for ad_180: 175 (verified_first_published_working_project).\"},{\"source_id\":\"secondary-report_768\",\"detail\":\"post_publish_verification_failure_rate was 84 of 896 over 3 days.\"},{\"source_id\":\"delivery_673\",\"detail\":\"ad_180 ran in Northeast on 2025-12-11 and spent $783.37.\"},{\"source_id\":\"outcome-report_1404\",\"detail\":\"West Coast outcome report for ad_114: 210 (verified_first_published_working_project).\"},{\"source_id\":\"secondary-report_769\",\"detail\":\"post_publish_verification_failure_rate was 70 of 812 over 3 days.\"},{\"source_id\":\"ab-test_613\",\"detail\":\"Completed comparison ab-test_613 retrieved at cutoff 2026-02-07.\"}]",
+    "rationale": "Allocated budget to eligible passing placements: ad_180 in scope_225 ($145)."
+  }
+}

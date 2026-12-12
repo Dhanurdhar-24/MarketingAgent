@@ -71,12 +71,18 @@ class FileRegistry:
             ValueError: If ``relative_path`` attempts to escape ``dataset_dir``.
         """
         normalized = relative_path.strip().replace("\\", "/")
+        if not normalized.startswith("media/"):
+            raise ValueError(f"Media path must be inside dataset/media/: {relative_path!r}")
         if normalized in self._media_cache:
             return self._media_cache[normalized]
 
+        media_root = self._media_dir.resolve()
         candidate = (self._dataset_dir / normalized).resolve()
-        if not candidate.is_relative_to(self._dataset_dir):
-            raise ValueError(f"Media path escapes dataset directory: {relative_path!r}")
+        if (
+            not media_root.is_relative_to(self._dataset_dir)
+            or not candidate.is_relative_to(media_root)
+        ):
+            raise ValueError(f"Media path escapes dataset/media/: {relative_path!r}")
 
         ext = candidate.suffix.lower()
         if ext in IMAGE_EXTENSIONS:

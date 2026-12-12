@@ -1,0 +1,51 @@
+{
+  "case_id": "case_238",
+  "campaign_id": "campaign_21",
+  "as_of": "2026-10-14",
+  "decision_deadline": "2026-10-18",
+  "retrieved": {
+    "scope_ids": [
+      "scope_444"
+    ],
+    "delivery_ids": [
+      "delivery_989",
+      "delivery_990"
+    ],
+    "referenced_delivery_ids": [],
+    "ab_test_ids": [],
+    "ad_ids": [
+      "ad_100",
+      "ad_174",
+      "ad_97",
+      "ad_98",
+      "ad_99"
+    ]
+  },
+  "allocation_mode": "efficiency_waterfall",
+  "allocations": [
+    {
+      "ad_variant_id": "ad_97",
+      "scope_id": "scope_444",
+      "allocation_usd": 130.0,
+      "rationale_note": "Ranked eligible placement (cost_per_outcome=6.01, secondary=7.25% <= 10.0%)."
+    }
+  ],
+  "unallocated_budget_usd": 0.0,
+  "uncertainty_flags": [],
+  "llm": {
+    "used_llm": true,
+    "model_used": "openai/gpt-oss-120b",
+    "prompt_tokens": 696,
+    "completion_tokens": 368
+  },
+  "output_row": {
+    "case_id": "case_238",
+    "allocations_json": "[{\"ad_variant_id\":\"ad_97\",\"scope\":{\"scope_id\":\"scope_444\"},\"allocation_usd\":130}]",
+    "unallocated_budget_usd": 0,
+    "decision_metrics_json": "[{\"ad_variant_id\":\"ad_97\",\"scope\":{\"scope_id\":\"scope_444\"},\"spend_usd\":120.13,\"qualifying_outcomes\":20,\"primary\":{\"name\":\"cost_per_outcome\",\"value\":6.01,\"unit\":\"USD\",\"status\":\"confirmed\"},\"secondary\":{\"name\":\"seven_day_uninstall_rate\",\"value\":7.25,\"unit\":\"percent\",\"numerator\":5,\"denominator\":69,\"status\":\"confirmed\",\"operator\":\"<=\",\"limit\":10,\"meets_limit\":true}},{\"ad_variant_id\":\"ad_98\",\"scope\":{\"scope_id\":\"scope_444\"},\"spend_usd\":120.13,\"qualifying_outcomes\":11,\"primary\":{\"name\":\"cost_per_outcome\",\"value\":10.92,\"unit\":\"USD\",\"status\":\"confirmed\"},\"secondary\":{\"name\":\"seven_day_uninstall_rate\",\"value\":7.95,\"unit\":\"percent\",\"numerator\":7,\"denominator\":88,\"status\":\"confirmed\",\"operator\":\"<=\",\"limit\":10,\"meets_limit\":true}}]",
+    "creative_recommendations_json": "[]",
+    "comparisons_json": "[]",
+    "evidence_refs_json": "[{\"source_id\":\"case_238\",\"detail\":\"Objective cost_per_outcome on fulfilled_first_app_order_from_new_install; budget $130; cutoff 2026-10-14; secondary seven_day_uninstall_rate <= 10%.\"},{\"source_id\":\"scope_444\",\"detail\":\"Eligible placement in Colorado. Spend cap $130.\"},{\"source_id\":\"outcome-report_2035\",\"detail\":\"Colorado outcome report for ad_97: 20 (fulfilled_first_app_order_from_new_install).\"},{\"source_id\":\"secondary-report_1058\",\"detail\":\"seven_day_uninstall_rate was 5 of 69 over 7 days.\"},{\"source_id\":\"delivery_989\",\"detail\":\"ad_97 ran in Colorado on 2026-10-03 and spent $120.13.\"},{\"source_id\":\"outcome-report_2033\",\"detail\":\"Colorado outcome report for ad_98: 11 (fulfilled_first_app_order_from_new_install).\"},{\"source_id\":\"secondary-report_1059\",\"detail\":\"seven_day_uninstall_rate was 7 of 88 over 7 days.\"},{\"source_id\":\"ad-limit_95\",\"detail\":\"Ad limit $65: Current approved ceiling for this delivery line.\"}]",
+    "rationale": "The packet shows 31 confirmed outcomes (20 + 11), satisfying the requirement of at least 9 outcomes before funding an unproven option. However, the total allocated budget is $130 and $120.13 has already been spent on delivery_989, leaving only $9.87 unspent. Therefore we cannot commit the remaining $130 today; only the residual $9.87 can be allocated. Additional budget would be needed to meet the client’s request."
+  }
+}

@@ -1,0 +1,70 @@
+{
+  "case_id": "case_359",
+  "campaign_id": "campaign_25",
+  "as_of": "2026-07-18",
+  "decision_deadline": "2026-07-21",
+  "retrieved": {
+    "scope_ids": [
+      "scope_1255",
+      "scope_1256"
+    ],
+    "delivery_ids": [
+      "delivery_2202",
+      "delivery_2200",
+      "delivery_2201"
+    ],
+    "referenced_delivery_ids": [
+      "delivery_2203"
+    ],
+    "ab_test_ids": [],
+    "ad_ids": [
+      "ad_117",
+      "ad_118",
+      "ad_119",
+      "ad_120",
+      "ad_121",
+      "ad_122",
+      "ad_181",
+      "ad_200",
+      "ad_201"
+    ]
+  },
+  "allocation_mode": "efficiency_waterfall",
+  "allocations": [
+    {
+      "ad_variant_id": "ad_117",
+      "scope_id": "scope_1255",
+      "allocation_usd": 150.0,
+      "rationale_note": "Ranked eligible placement (cost_per_outcome=4.72, secondary=8.33% <= 10.0%)."
+    }
+  ],
+  "unallocated_budget_usd": 0.0,
+  "uncertainty_flags": [
+    {
+      "category": "ineligible_scope",
+      "severity": "blocking",
+      "delivery_id": "delivery_2202",
+      "ad_id": "ad_118",
+      "scope_id": "scope_1256",
+      "source_id": "scope_1256",
+      "message": "Scope scope_1256 (Florida) is marked ineligible.",
+      "settles_before_deadline": null
+    }
+  ],
+  "llm": {
+    "used_llm": true,
+    "model_used": "openai/gpt-oss-120b",
+    "prompt_tokens": 1408,
+    "completion_tokens": 519
+  },
+  "output_row": {
+    "case_id": "case_359",
+    "allocations_json": "[{\"ad_variant_id\":\"ad_117\",\"scope\":{\"scope_id\":\"scope_1255\"},\"allocation_usd\":150}]",
+    "unallocated_budget_usd": 0,
+    "decision_metrics_json": "[{\"ad_variant_id\":\"ad_118\",\"scope\":{\"scope_id\":\"scope_1256\"},\"spend_usd\":917.62,\"qualifying_outcomes\":275,\"primary\":{\"name\":\"cost_per_outcome\",\"value\":3.34,\"unit\":\"USD\",\"status\":\"confirmed\"},\"secondary\":{\"name\":\"eligible_soundgear_clips_return_rate\",\"value\":7.61,\"unit\":\"percent\",\"numerator\":77,\"denominator\":1012,\"status\":\"confirmed\",\"operator\":\"<=\",\"limit\":10,\"meets_limit\":true}},{\"ad_variant_id\":\"ad_117\",\"scope\":{\"scope_id\":\"scope_1255\"},\"spend_usd\":779.13,\"qualifying_outcomes\":165,\"primary\":{\"name\":\"cost_per_outcome\",\"value\":4.72,\"unit\":\"USD\",\"status\":\"confirmed\"},\"secondary\":{\"name\":\"eligible_soundgear_clips_return_rate\",\"value\":8.33,\"unit\":\"percent\",\"numerator\":33,\"denominator\":396,\"status\":\"confirmed\",\"operator\":\"<=\",\"limit\":10,\"meets_limit\":true}},{\"ad_variant_id\":\"ad_118\",\"scope\":{\"scope_id\":\"scope_1255\"},\"spend_usd\":779.13,\"qualifying_outcomes\":121,\"primary\":{\"name\":\"cost_per_outcome\",\"value\":6.44,\"unit\":\"USD\",\"status\":\"confirmed\"},\"secondary\":{\"name\":\"eligible_soundgear_clips_return_rate\",\"value\":7.14,\"unit\":\"percent\",\"numerator\":30,\"denominator\":420,\"status\":\"confirmed\",\"operator\":\"<=\",\"limit\":10,\"meets_limit\":true}}]",
+    "creative_recommendations_json": "[]",
+    "comparisons_json": "[]",
+    "evidence_refs_json": "[{\"source_id\":\"case_359\",\"detail\":\"Objective cost_per_outcome on retained_eligible_soundgear_clips_order; budget $150; cutoff 2026-07-18; secondary eligible_soundgear_clips_return_rate <= 10%.\"},{\"source_id\":\"scope_1255\",\"detail\":\"Eligible placement in California. Spend cap $150.\"},{\"source_id\":\"scope_1256\",\"detail\":\"Ineligible placement in Florida. Spend cap uncapped.\"},{\"source_id\":\"outcome-report_4626\",\"detail\":\"Florida outcome report for ad_118: 275 (retained_eligible_soundgear_clips_order).\"},{\"source_id\":\"secondary-report_2235\",\"detail\":\"eligible_soundgear_clips_return_rate was 77 of 1012 over 7 days.\"},{\"source_id\":\"outcome-report_4622\",\"detail\":\"California outcome report for ad_117: 165 (retained_eligible_soundgear_clips_order).\"},{\"source_id\":\"secondary-report_2233\",\"detail\":\"eligible_soundgear_clips_return_rate was 33 of 396 over 7 days.\"},{\"source_id\":\"delivery_2200\",\"detail\":\"ad_117 ran in California on 2026-07-07 and spent $779.13.\"},{\"source_id\":\"outcome-report_4624\",\"detail\":\"California outcome report for ad_118: 121 (retained_eligible_soundgear_clips_order).\"},{\"source_id\":\"secondary-report_2234\",\"detail\":\"eligible_soundgear_clips_return_rate was 30 of 420 over 7 days.\"},{\"source_id\":\"delivery_2203\",\"detail\":\"Referenced delivery delivery_2203 (ad_122, peer, California).\"}]",
+    "rationale": "The eligible deliveries (2200 and 2201) show a combined 286 paid Soundgear Clips orders; with return rates of 7.61% and 7.14% respectively, about 264 orders are retained through the return window. Anker soundcore peer creative ad_119 provides a compelling visual hook for the next test. Additional A/B test data would be needed to set a precise engagement target."
+  }
+}

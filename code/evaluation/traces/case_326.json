@@ -1,0 +1,66 @@
+{
+  "case_id": "case_326",
+  "campaign_id": "campaign_13",
+  "as_of": "2026-04-09",
+  "decision_deadline": "2026-04-12",
+  "retrieved": {
+    "scope_ids": [
+      "scope_1240",
+      "scope_1241"
+    ],
+    "delivery_ids": [
+      "delivery_2183",
+      "delivery_2181",
+      "delivery_2182"
+    ],
+    "referenced_delivery_ids": [],
+    "ab_test_ids": [],
+    "ad_ids": [
+      "ad_162",
+      "ad_163",
+      "ad_58",
+      "ad_59",
+      "ad_60",
+      "ad_61",
+      "ad_62"
+    ]
+  },
+  "allocation_mode": "efficiency_waterfall",
+  "allocations": [
+    {
+      "ad_variant_id": "ad_61",
+      "scope_id": "scope_1240",
+      "allocation_usd": 135.0,
+      "rationale_note": "Ranked eligible placement (cost_per_outcome=4.81, secondary=8.2% <= 12.0%)."
+    }
+  ],
+  "unallocated_budget_usd": 0.0,
+  "uncertainty_flags": [
+    {
+      "category": "ineligible_scope",
+      "severity": "blocking",
+      "delivery_id": "delivery_2183",
+      "ad_id": "ad_59",
+      "scope_id": "scope_1241",
+      "source_id": "scope_1241",
+      "message": "Scope scope_1241 (US Pacific) is marked ineligible.",
+      "settles_before_deadline": null
+    }
+  ],
+  "llm": {
+    "used_llm": true,
+    "model_used": "openai/gpt-oss-20b",
+    "prompt_tokens": 807,
+    "completion_tokens": 197
+  },
+  "output_row": {
+    "case_id": "case_326",
+    "allocations_json": "[{\"ad_variant_id\":\"ad_61\",\"scope\":{\"scope_id\":\"scope_1240\"},\"allocation_usd\":135}]",
+    "unallocated_budget_usd": 0,
+    "decision_metrics_json": "[{\"ad_variant_id\":\"ad_59\",\"scope\":{\"scope_id\":\"scope_1241\"},\"spend_usd\":228.54,\"qualifying_outcomes\":63,\"primary\":{\"name\":\"cost_per_outcome\",\"value\":3.63,\"unit\":\"USD\",\"status\":\"confirmed\"},\"secondary\":{\"name\":\"two_channel_publication_failure_rate\",\"value\":10.19,\"unit\":\"percent\",\"numerator\":33,\"denominator\":324,\"status\":\"confirmed\",\"operator\":\"<=\",\"limit\":12,\"meets_limit\":true}},{\"ad_variant_id\":\"ad_58\",\"scope\":{\"scope_id\":\"scope_1240\"},\"spend_usd\":216.54,\"qualifying_outcomes\":45,\"primary\":{\"name\":\"cost_per_outcome\",\"value\":4.81,\"unit\":\"USD\",\"status\":\"confirmed\"},\"secondary\":{\"name\":\"two_channel_publication_failure_rate\",\"value\":9.68,\"unit\":\"percent\",\"numerator\":18,\"denominator\":186,\"status\":\"confirmed\",\"operator\":\"<=\",\"limit\":12,\"meets_limit\":true}},{\"ad_variant_id\":\"ad_61\",\"scope\":{\"scope_id\":\"scope_1240\"},\"spend_usd\":216.54,\"qualifying_outcomes\":45,\"primary\":{\"name\":\"cost_per_outcome\",\"value\":4.81,\"unit\":\"USD\",\"status\":\"confirmed\"},\"secondary\":{\"name\":\"two_channel_publication_failure_rate\",\"value\":8.2,\"unit\":\"percent\",\"numerator\":15,\"denominator\":183,\"status\":\"confirmed\",\"operator\":\"<=\",\"limit\":12,\"meets_limit\":true}}]",
+    "creative_recommendations_json": "[]",
+    "comparisons_json": "[]",
+    "evidence_refs_json": "[{\"source_id\":\"case_326\",\"detail\":\"Objective cost_per_outcome on first_confirmed_two_channel_cross_post; budget $135; cutoff 2026-04-09; secondary two_channel_publication_failure_rate <= 12%.\"},{\"source_id\":\"scope_1240\",\"detail\":\"Eligible placement in US Eastern. Spend cap $135.\"},{\"source_id\":\"scope_1241\",\"detail\":\"Ineligible placement in US Pacific. Spend cap uncapped.\"},{\"source_id\":\"outcome-report_4586\",\"detail\":\"US Pacific outcome report for ad_59: 63 (first_confirmed_two_channel_cross_post).\"},{\"source_id\":\"secondary-report_2220\",\"detail\":\"two_channel_publication_failure_rate was 33 of 324 over 3 days.\"},{\"source_id\":\"outcome-report_4582\",\"detail\":\"US Eastern outcome report for ad_58: 45 (first_confirmed_two_channel_cross_post).\"},{\"source_id\":\"secondary-report_2218\",\"detail\":\"two_channel_publication_failure_rate was 18 of 186 over 3 days.\"},{\"source_id\":\"outcome-report_4584\",\"detail\":\"US Eastern outcome report for ad_61: 45 (first_confirmed_two_channel_cross_post).\"},{\"source_id\":\"secondary-report_2219\",\"detail\":\"two_channel_publication_failure_rate was 15 of 183 over 3 days.\"},{\"source_id\":\"delivery_2182\",\"detail\":\"ad_61 ran in US Eastern on 2026-02-11 and spent $216.54.\"}]",
+    "rationale": "Ad_61 is the only ad allocated to the budget and meets the placement review criteria. The instruction should reference the scheduled‑post preview wording and display both publishing statuses to satisfy the checklist requirement. No additional evidence or tests are needed at this time."
+  }
+}

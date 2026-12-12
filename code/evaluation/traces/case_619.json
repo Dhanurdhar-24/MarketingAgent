@@ -1,0 +1,64 @@
+{
+  "case_id": "case_619",
+  "campaign_id": "campaign_18",
+  "as_of": "2026-07-01",
+  "decision_deadline": "2026-07-05",
+  "retrieved": {
+    "scope_ids": [
+      "scope_647"
+    ],
+    "delivery_ids": [
+      "delivery_1300",
+      "delivery_1301"
+    ],
+    "referenced_delivery_ids": [],
+    "ab_test_ids": [],
+    "ad_ids": [
+      "ad_170",
+      "ad_220",
+      "ad_221",
+      "ad_81",
+      "ad_82",
+      "ad_83",
+      "ad_84"
+    ]
+  },
+  "allocation_mode": "efficiency_waterfall",
+  "allocations": [
+    {
+      "ad_variant_id": "ad_82",
+      "scope_id": "scope_647",
+      "allocation_usd": 80.0,
+      "rationale_note": "Ranked eligible placement (cost_per_outcome=8.91, secondary=7.53% <= 10.0%)."
+    }
+  ],
+  "unallocated_budget_usd": 80.0,
+  "uncertainty_flags": [
+    {
+      "category": "pending_outcome",
+      "severity": "blocking",
+      "delivery_id": "delivery_1300",
+      "ad_id": "ad_81",
+      "scope_id": "scope_647",
+      "source_id": "outcome-report_2737",
+      "message": "Primary outcome for ad_81 in scope_647 is pending (expected 2026-07-06).",
+      "settles_before_deadline": false
+    }
+  ],
+  "llm": {
+    "used_llm": false,
+    "model_used": null,
+    "prompt_tokens": 0,
+    "completion_tokens": 0
+  },
+  "output_row": {
+    "case_id": "case_619",
+    "allocations_json": "[{\"ad_variant_id\":\"ad_82\",\"scope\":{\"scope_id\":\"scope_647\"},\"allocation_usd\":80}]",
+    "unallocated_budget_usd": 80,
+    "decision_metrics_json": "[{\"ad_variant_id\":\"ad_81\",\"scope\":{\"scope_id\":\"scope_647\"},\"spend_usd\":106.89,\"qualifying_outcomes\":null,\"primary\":{\"name\":\"cost_per_outcome\",\"value\":null,\"unit\":\"USD\",\"status\":\"pending\"},\"secondary\":{\"name\":\"substitution_rate\",\"value\":7.89,\"unit\":\"percent\",\"numerator\":9,\"denominator\":114,\"status\":\"confirmed\",\"operator\":\"<=\",\"limit\":10,\"meets_limit\":true}},{\"ad_variant_id\":\"ad_82\",\"scope\":{\"scope_id\":\"scope_647\"},\"spend_usd\":106.89,\"qualifying_outcomes\":12,\"primary\":{\"name\":\"cost_per_outcome\",\"value\":8.91,\"unit\":\"USD\",\"status\":\"confirmed\"},\"secondary\":{\"name\":\"substitution_rate\",\"value\":7.53,\"unit\":\"percent\",\"numerator\":7,\"denominator\":93,\"status\":\"confirmed\",\"operator\":\"<=\",\"limit\":10,\"meets_limit\":true}}]",
+    "creative_recommendations_json": "[]",
+    "comparisons_json": "[]",
+    "evidence_refs_json": "[{\"source_id\":\"case_619\",\"detail\":\"Objective cost_per_outcome on fulfilled_eligible_first_grocery_order; budget $160; cutoff 2026-07-01; secondary substitution_rate <= 10%.\"},{\"source_id\":\"scope_647\",\"detail\":\"Eligible placement in Atlanta. Spend cap $160.\"},{\"source_id\":\"outcome-report_2737\",\"detail\":\"Atlanta outcome report for ad_81: pending (fulfilled_eligible_first_grocery_order).\"},{\"source_id\":\"secondary-report_1369\",\"detail\":\"substitution_rate was 9 of 114 over 3 days.\"},{\"source_id\":\"outcome-report_2736\",\"detail\":\"Atlanta outcome report for ad_82: 12 (fulfilled_eligible_first_grocery_order).\"},{\"source_id\":\"secondary-report_1370\",\"detail\":\"substitution_rate was 7 of 93 over 3 days.\"},{\"source_id\":\"ad-limit_127\",\"detail\":\"Ad limit $80: Current approved ceiling for this delivery line.\"},{\"source_id\":\"delivery_1301\",\"detail\":\"ad_82 ran in Atlanta on 2026-06-20 and spent $106.89.\"}]",
+    "rationale": "Allocated budget to eligible passing placements: ad_82 in scope_647 ($80). Left $80 unallocated due to caps or unconfirmed evidence. Pending evidence that could alter the plan: Primary outcome for ad_81 in scope_647 is pending (expected 2026-07-06)."
+  }
+}

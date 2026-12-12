@@ -1,0 +1,67 @@
+{
+  "case_id": "case_486",
+  "campaign_id": "campaign_14",
+  "as_of": "2026-09-18",
+  "decision_deadline": "2026-09-20",
+  "retrieved": {
+    "scope_ids": [
+      "scope_183",
+      "scope_184"
+    ],
+    "delivery_ids": [
+      "delivery_608",
+      "delivery_609",
+      "delivery_610"
+    ],
+    "referenced_delivery_ids": [],
+    "ab_test_ids": [
+      "ab-test_486"
+    ],
+    "ad_ids": [
+      "ad_164",
+      "ad_165",
+      "ad_63",
+      "ad_64",
+      "ad_65",
+      "ad_66"
+    ]
+  },
+  "allocation_mode": "efficiency_waterfall",
+  "allocations": [
+    {
+      "ad_variant_id": "ad_165",
+      "scope_id": "scope_183",
+      "allocation_usd": 140.0,
+      "rationale_note": "Ranked eligible placement (cost_per_outcome=3.25, secondary=4.35% <= 5.0%)."
+    }
+  ],
+  "unallocated_budget_usd": 0.0,
+  "uncertainty_flags": [
+    {
+      "category": "ineligible_scope",
+      "severity": "blocking",
+      "delivery_id": "delivery_610",
+      "ad_id": "ad_64",
+      "scope_id": "scope_184",
+      "source_id": "scope_184",
+      "message": "Scope scope_184 (designated area B) is marked ineligible.",
+      "settles_before_deadline": null
+    }
+  ],
+  "llm": {
+    "used_llm": false,
+    "model_used": null,
+    "prompt_tokens": 0,
+    "completion_tokens": 0
+  },
+  "output_row": {
+    "case_id": "case_486",
+    "allocations_json": "[{\"ad_variant_id\":\"ad_165\",\"scope\":{\"scope_id\":\"scope_183\"},\"allocation_usd\":140}]",
+    "unallocated_budget_usd": 0,
+    "decision_metrics_json": "[{\"ad_variant_id\":\"ad_63\",\"scope\":{\"scope_id\":\"scope_183\"},\"spend_usd\":614.18,\"qualifying_outcomes\":91,\"primary\":{\"name\":\"cost_per_outcome\",\"value\":6.75,\"unit\":\"USD\",\"status\":\"confirmed\"},\"secondary\":{\"name\":\"install_eligibility_rejection_rate\",\"value\":3.66,\"unit\":\"percent\",\"numerator\":15,\"denominator\":410,\"status\":\"confirmed\",\"operator\":\"<=\",\"limit\":5,\"meets_limit\":true}},{\"ad_variant_id\":\"ad_165\",\"scope\":{\"scope_id\":\"scope_183\"},\"spend_usd\":614.18,\"qualifying_outcomes\":189,\"primary\":{\"name\":\"cost_per_outcome\",\"value\":3.25,\"unit\":\"USD\",\"status\":\"confirmed\"},\"secondary\":{\"name\":\"install_eligibility_rejection_rate\",\"value\":4.35,\"unit\":\"percent\",\"numerator\":24,\"denominator\":552,\"status\":\"confirmed\",\"operator\":\"<=\",\"limit\":5,\"meets_limit\":true}},{\"ad_variant_id\":\"ad_64\",\"scope\":{\"scope_id\":\"scope_184\"},\"spend_usd\":522.06,\"qualifying_outcomes\":224,\"primary\":{\"name\":\"cost_per_outcome\",\"value\":2.33,\"unit\":\"USD\",\"status\":\"confirmed\"},\"secondary\":{\"name\":\"install_eligibility_rejection_rate\",\"value\":3.45,\"unit\":\"percent\",\"numerator\":21,\"denominator\":609,\"status\":\"confirmed\",\"operator\":\"<=\",\"limit\":5,\"meets_limit\":true}}]",
+    "creative_recommendations_json": "[]",
+    "comparisons_json": "[{\"status\":\"analyzed\",\"comparison_id\":\"ab-test_486\",\"arms\":[\"arm_01\",\"arm_02\"],\"varied\":[\"This is the DraftKings control in designated area A. The caption opens with “Want to see how Battle Royale works? Eligible adults can open the DraftKings fantasy app and explore the…” The button reads “Install Now”. Arm B contains the change. Added an opening line to the existing ad copy. The CTA changed from “Install Now” to “Learn More”.\",\"This is the DraftKings treatment in designated area A. The caption opens with “Eligible adults can open the fantasy app to see the Battle Royale format.” The button reads “Learn More”. Added an opening line to the existing ad copy. The CTA changed from “Install Now” to “Learn More”.\"],\"held_fixed\":[\"Both arms shared audience eligibility, platform and placement, delivery dates, media asset, offer, original body copy, and total arm spend. The DraftKings control ran on Facebook feed in designated area A on 2026-09-04.\",\"Both arms shared audience eligibility, platform and placement, delivery dates, media asset, offer, original body copy, and total arm spend. The DraftKings treatment ran on Facebook feed in designated area A on 2026-09-04.\"],\"finding\":\"arm_01 ($614, outcomes=91, primary=6.75, secondary=3.66% (15/410), meets_limit=True); arm_02 ($614, outcomes=189, primary=3.25, secondary=4.35% (24/552), meets_limit=True).\"}]",
+    "evidence_refs_json": "[{\"source_id\":\"case_486\",\"detail\":\"Objective cost_per_outcome on eligible_attributed_first_app_open; budget $140; cutoff 2026-09-18; secondary install_eligibility_rejection_rate <= 5%.\"},{\"source_id\":\"scope_183\",\"detail\":\"Eligible placement in designated area A. Spend cap $140.\"},{\"source_id\":\"scope_184\",\"detail\":\"Ineligible placement in designated area B. Spend cap uncapped.\"},{\"source_id\":\"outcome-report_1272\",\"detail\":\"designated area A outcome report for ad_63: 91 (eligible_attributed_first_app_open).\"},{\"source_id\":\"secondary-report_700\",\"detail\":\"install_eligibility_rejection_rate was 15 of 410 over 3 days.\"},{\"source_id\":\"outcome-report_1274\",\"detail\":\"designated area A outcome report for ad_165: 189 (eligible_attributed_first_app_open).\"},{\"source_id\":\"secondary-report_701\",\"detail\":\"install_eligibility_rejection_rate was 24 of 552 over 3 days.\"},{\"source_id\":\"delivery_609\",\"detail\":\"ad_165 ran in designated area A on 2026-09-04 and spent $614.18.\"},{\"source_id\":\"outcome-report_1276\",\"detail\":\"designated area B outcome report for ad_64: 224 (eligible_attributed_first_app_open).\"},{\"source_id\":\"secondary-report_702\",\"detail\":\"install_eligibility_rejection_rate was 21 of 609 over 3 days.\"},{\"source_id\":\"ab-test_486\",\"detail\":\"Completed comparison ab-test_486 retrieved at cutoff 2026-09-18.\"}]",
+    "rationale": "Allocated budget to eligible passing placements: ad_165 in scope_183 ($140)."
+  }
+}

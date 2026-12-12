@@ -1,0 +1,109 @@
+{
+  "case_id": "case_459",
+  "campaign_id": "campaign_05",
+  "as_of": "2026-02-22",
+  "decision_deadline": "2026-02-25",
+  "retrieved": {
+    "scope_ids": [
+      "scope_1305",
+      "scope_1306",
+      "scope_1307"
+    ],
+    "delivery_ids": [
+      "delivery_2273",
+      "delivery_2274",
+      "delivery_2271",
+      "delivery_2272"
+    ],
+    "referenced_delivery_ids": [],
+    "ab_test_ids": [],
+    "ad_ids": [
+      "ad_149",
+      "ad_150",
+      "ad_210",
+      "ad_211",
+      "ad_24",
+      "ad_25",
+      "ad_26",
+      "ad_27"
+    ]
+  },
+  "allocation_mode": "efficiency_waterfall",
+  "allocations": [
+    {
+      "ad_variant_id": "ad_24",
+      "scope_id": "scope_1306",
+      "allocation_usd": 110.0,
+      "rationale_note": "Ranked eligible placement (cost_per_outcome=5.29, secondary=4.65% <= 8.0%)."
+    }
+  ],
+  "unallocated_budget_usd": 30.0,
+  "uncertainty_flags": [
+    {
+      "category": "ineligible_scope",
+      "severity": "blocking",
+      "delivery_id": "delivery_2273",
+      "ad_id": "ad_25",
+      "scope_id": "scope_1307",
+      "source_id": "scope_1307",
+      "message": "Scope scope_1307 (Canada) is marked ineligible.",
+      "settles_before_deadline": null
+    },
+    {
+      "category": "ineligible_scope",
+      "severity": "blocking",
+      "delivery_id": "delivery_2274",
+      "ad_id": "ad_24",
+      "scope_id": "scope_1305",
+      "source_id": "scope_1305",
+      "message": "Scope scope_1305 (United States) is marked ineligible.",
+      "settles_before_deadline": null
+    },
+    {
+      "category": "unavailable_metric",
+      "severity": "blocking",
+      "delivery_id": "delivery_2274",
+      "ad_id": "ad_24",
+      "scope_id": "scope_1305",
+      "source_id": "delivery_2274",
+      "message": "Primary metric is unavailable for ad_24 in scope_1305.",
+      "settles_before_deadline": null
+    },
+    {
+      "category": "unavailable_metric",
+      "severity": "blocking",
+      "delivery_id": "delivery_2274",
+      "ad_id": "ad_24",
+      "scope_id": "scope_1305",
+      "source_id": "delivery_2274",
+      "message": "Secondary metric failed_guide_delivery_rate is unavailable for ad_24.",
+      "settles_before_deadline": null
+    },
+    {
+      "category": "near_limit",
+      "severity": "info",
+      "delivery_id": "delivery_2272",
+      "ad_id": "ad_25",
+      "scope_id": "scope_1306",
+      "source_id": "secondary-report_2297",
+      "message": "ad_25 in scope_1306 passes at 6.38% (3/47), but a 1-event shift moves it to 8.51% (breaches 8.0%).",
+      "settles_before_deadline": null
+    }
+  ],
+  "llm": {
+    "used_llm": false,
+    "model_used": null,
+    "prompt_tokens": 0,
+    "completion_tokens": 0
+  },
+  "output_row": {
+    "case_id": "case_459",
+    "allocations_json": "[{\"ad_variant_id\":\"ad_24\",\"scope\":{\"scope_id\":\"scope_1306\"},\"allocation_usd\":110}]",
+    "unallocated_budget_usd": 30,
+    "decision_metrics_json": "[{\"ad_variant_id\":\"ad_25\",\"scope\":{\"scope_id\":\"scope_1307\"},\"spend_usd\":87.21,\"qualifying_outcomes\":24,\"primary\":{\"name\":\"cost_per_outcome\",\"value\":3.63,\"unit\":\"USD\",\"status\":\"confirmed\"},\"secondary\":{\"name\":\"failed_guide_delivery_rate\",\"value\":5.26,\"unit\":\"percent\",\"numerator\":5,\"denominator\":95,\"status\":\"confirmed\",\"operator\":\"<=\",\"limit\":8,\"meets_limit\":true}},{\"ad_variant_id\":\"ad_24\",\"scope\":{\"scope_id\":\"scope_1305\"},\"spend_usd\":69.93,\"qualifying_outcomes\":null,\"primary\":{\"name\":\"cost_per_outcome\",\"value\":null,\"unit\":\"USD\",\"status\":\"unavailable\"},\"secondary\":{\"name\":\"failed_guide_delivery_rate\",\"value\":null,\"unit\":\"percent\",\"numerator\":null,\"denominator\":0,\"status\":\"unavailable\",\"operator\":\"<=\",\"limit\":8,\"meets_limit\":null}},{\"ad_variant_id\":\"ad_24\",\"scope\":{\"scope_id\":\"scope_1306\"},\"spend_usd\":74.04,\"qualifying_outcomes\":14,\"primary\":{\"name\":\"cost_per_outcome\",\"value\":5.29,\"unit\":\"USD\",\"status\":\"confirmed\"},\"secondary\":{\"name\":\"failed_guide_delivery_rate\",\"value\":4.65,\"unit\":\"percent\",\"numerator\":2,\"denominator\":43,\"status\":\"confirmed\",\"operator\":\"<=\",\"limit\":8,\"meets_limit\":true}},{\"ad_variant_id\":\"ad_25\",\"scope\":{\"scope_id\":\"scope_1306\"},\"spend_usd\":74.04,\"qualifying_outcomes\":10,\"primary\":{\"name\":\"cost_per_outcome\",\"value\":7.4,\"unit\":\"USD\",\"status\":\"confirmed\"},\"secondary\":{\"name\":\"failed_guide_delivery_rate\",\"value\":6.38,\"unit\":\"percent\",\"numerator\":3,\"denominator\":47,\"status\":\"confirmed\",\"operator\":\"<=\",\"limit\":8,\"meets_limit\":true}}]",
+    "creative_recommendations_json": "[]",
+    "comparisons_json": "[]",
+    "evidence_refs_json": "[{\"source_id\":\"case_459\",\"detail\":\"Objective cost_per_outcome on unique_confirmed_intended_guide_download; budget $140; cutoff 2026-02-22; secondary failed_guide_delivery_rate <= 8%.\"},{\"source_id\":\"scope_1305\",\"detail\":\"Ineligible placement in United States. Spend cap uncapped.\"},{\"source_id\":\"scope_1306\",\"detail\":\"Eligible placement in United States. Spend cap $110.\"},{\"source_id\":\"scope_1307\",\"detail\":\"Ineligible placement in Canada. Spend cap uncapped.\"},{\"source_id\":\"outcome-report_4775\",\"detail\":\"Canada outcome report for ad_25: 24 (unique_confirmed_intended_guide_download).\"},{\"source_id\":\"secondary-report_2298\",\"detail\":\"failed_guide_delivery_rate was 5 of 95 over 3 days.\"},{\"source_id\":\"outcome-report_4771\",\"detail\":\"United States outcome report for ad_24: 14 (unique_confirmed_intended_guide_download).\"},{\"source_id\":\"secondary-report_2296\",\"detail\":\"failed_guide_delivery_rate was 2 of 43 over 3 days.\"},{\"source_id\":\"ad-limit_701\",\"detail\":\"Ad limit $110: Both slots attach to this general PDF version and share the same US population rules. Start February 22 and allow two more days after delivery for confirmed download and failure reports. Standard costs $28 total, needs 24 assigned users per arm, has 30 available per arm in total, and delivers 12 per arm per day. Accelerated costs $22 total, needs 16 per arm, can deliver 16 per arm per day, and has 13 approved unique users per arm in total for the entire slot. The slots are mutually exclusive and the minimums apply to both arms. Compute the result date by adding full delivery days and then full review days to the start date. The start date is day zero.\"},{\"source_id\":\"delivery_2271\",\"detail\":\"ad_24 ran in United States on 2026-02-11 and spent $74.04.\"},{\"source_id\":\"outcome-report_4773\",\"detail\":\"United States outcome report for ad_25: 10 (unique_confirmed_intended_guide_download).\"},{\"source_id\":\"secondary-report_2297\",\"detail\":\"failed_guide_delivery_rate was 3 of 47 over 3 days.\"}]",
+    "rationale": "Allocated budget to eligible passing placements: ad_24 in scope_1306 ($110). Left $30 unallocated due to caps or unconfirmed evidence."
+  }
+}

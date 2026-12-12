@@ -75,3 +75,39 @@
 
 ### Next Phase (Pending User Approval)
 - **Phase 5: Evaluation Framework (`code/evaluation/`)** — `evidence_evaluator.py`, `constraint_evaluator.py`, `decision_evaluator.py`, `evaluator.py`, `evaluation/main.py`, and adversarial/edge-case tests.
+
+## Phase 5: Evaluation Framework (Completed)
+
+### Completed Components
+- [evaluation/evidence_evaluator.py](evaluation/evidence_evaluator.py): `EvidenceEvaluator` and `EvidenceCheckResult`. Audits retrieval accuracy against `as_of`, checks `traces/` for post-cutoff or cross-case leakage, validates `evidence_refs_json` citations against real case/campaign records, and checks `decision_metrics_json` scope/ad validity.
+- [evaluation/constraint_evaluator.py](evaluation/constraint_evaluator.py): `ConstraintEvaluator` and `ConstraintCheckResult`. Validates exact 8-column output schema, JSON array structure, budget conservation (`allocations + unallocated == budget_usd`), scope eligibility & caps, time-versioned `ad_limits`, indivisible block rules, and computes exact `unsupported_spend_usd`.
+- [evaluation/decision_evaluator.py](evaluation/decision_evaluator.py): `DecisionEvaluator` and `DecisionCheckResult`. Audits allocations against the deterministic optimal plan (and optional `sample_output.csv`), enforces presence of all completed cutoff A/B tests, validates `proposed` test budget feasibility, and checks creative recommendation grounding.
+- [evaluation/evaluator.py](evaluation/evaluator.py): `EvaluationRunner`, `CaseEvaluationVerdict`, `EvaluationSummary`, `write_evaluation_markdown()`, and `write_usage_report_markdown()` (with Groq per-1M token pricing for `llama-3.3-70b-versatile` and `meta-llama/llama-4-scout-17b-16e-instruct`).
+- [evaluation/main.py](evaluation/main.py): CLI entry point generating `evaluation/evaluation.md` and `evaluation/usage_report.md`.
+
+### Test Results
+- `code/tests/test_evaluation.py` + Phases 1–4 tests: **33/33 passed** in 3.971s (`python -m unittest discover -s hackerrank-orchestrate-december26-main/code/tests -p "test_*.py" -v`).
+  - Adversarial tests verified detection of temporal leakage (`secondary-report_05`), fabricated citations, trace leaks, pending-report unsupported spend, scope/ad cap breaches, budget mismatches, ineligible scope funding (`case_46`/`scope_1081`), omitted A/B tests, invalid creative `ad_variant_id`/`source_id`, and partial CSVs.
+  - End-to-end sample evaluation verified **37/37** sample cases pass with `$0.00` unsupported spend and valid Markdown reports.
+  - Verified `python code/evaluation/main.py --help`.
+
+### Next Phase (Pending User Approval)
+- **Phase 6: Live Full-Dataset Run (500 Scored Requests), Solution README, Evaluation Reports, & Submission Packaging** (`output.csv`, `code.zip`, `chat_transcript.zip`).
+
+## Phase 6: Full Scored Run, Evaluation Reports, Documentation & Packaging (Completed)
+
+### Executed Pipeline & Observations
+- **Live Groq Smoke Test (`sample_marketing_requests.csv`, `--limit 2 --inspect-media`):**
+  - Probed active Groq models (`openai/gpt-oss-120b`, `openai/gpt-oss-20b`, `qwen/qwen3.8-27b`) and rate limits (`8,000 TPM`, `1,000 RPD` per model).
+  - Fixed string-to-char splitting on `comparisons_json.varied` / `held_fixed`, enforced deterministic `ABTestAnalysis` arms/findings for `analyzed` comparisons, added `ffmpeg` image/keyframe downscaling (`512px`), added `reasoning_effort="low"` and model pooling (`openai/gpt-oss-120b`, `openai/gpt-oss-20b`), and added `--resume` trace checkpointing.
+- **Full 500-Request Scored Run (`marketing_requests.csv`):**
+  - Executed across `openai/gpt-oss-120b` (`107` calls, `161,893` tokens), `openai/gpt-oss-20b` (`105` calls, `150,165` tokens), and `qwen/qwen3.8-27b` Vision (`82` cache entries saved from prior warm-up + `2` resumed vision calls, `2,167` tokens) before daily TPD quotas (`200,000` TPD per model) triggered fast-fail deterministic grounded synthesis for remaining cases.
+  - Generated `output.csv` at repository root (`500` rows, UTF-8, LF line endings, compact single-line JSON arrays, `0` secrets).
+- **Full Evaluation (`code/evaluation/main.py`):**
+  - Audited all `500` scored cases and traces: **`PASS=500`, `WARN=0`, `FAIL=0`, `unsupported_spend=$0.00`**.
+  - Generated `code/evaluation/evaluation.md` and `code/evaluation/usage_report.md`.
+- **Documentation & Tests:**
+  - Created solution documentation in [README.md](README.md).
+  - Ran full test suite after all final edits: **34/34 tests passed in 7.168s (`OK`)**.
+- **Submission Packaging:**
+  - Packaged `code.zip` (excluding `.env`, `.cache/`, `__pycache__/`, dataset, and ZIPs), `output.csv`, and `chat_transcript.zip` (`log.txt` + redacted `agent-trace.zip`).

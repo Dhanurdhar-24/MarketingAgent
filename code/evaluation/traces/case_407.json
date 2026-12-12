@@ -1,0 +1,64 @@
+{
+  "case_id": "case_407",
+  "campaign_id": "campaign_11",
+  "as_of": "2026-12-18",
+  "decision_deadline": "2026-12-21",
+  "retrieved": {
+    "scope_ids": [
+      "scope_1279",
+      "scope_1280"
+    ],
+    "delivery_ids": [
+      "delivery_2237",
+      "delivery_2235",
+      "delivery_2236"
+    ],
+    "referenced_delivery_ids": [],
+    "ab_test_ids": [],
+    "ad_ids": [
+      "ad_159",
+      "ad_50",
+      "ad_51",
+      "ad_52",
+      "ad_53"
+    ]
+  },
+  "allocation_mode": "efficiency_waterfall",
+  "allocations": [
+    {
+      "ad_variant_id": "ad_51",
+      "scope_id": "scope_1279",
+      "allocation_usd": 125.0,
+      "rationale_note": "Ranked eligible placement (net_value=1315.51, secondary=4.92% <= 8.0%)."
+    }
+  ],
+  "unallocated_budget_usd": 0.0,
+  "uncertainty_flags": [
+    {
+      "category": "ineligible_scope",
+      "severity": "blocking",
+      "delivery_id": "delivery_2237",
+      "ad_id": "ad_53",
+      "scope_id": "scope_1280",
+      "source_id": "scope_1280",
+      "message": "Scope scope_1280 (Midwest) is marked ineligible.",
+      "settles_before_deadline": null
+    }
+  ],
+  "llm": {
+    "used_llm": false,
+    "model_used": null,
+    "prompt_tokens": 0,
+    "completion_tokens": 0
+  },
+  "output_row": {
+    "case_id": "case_407",
+    "allocations_json": "[{\"ad_variant_id\":\"ad_51\",\"scope\":{\"scope_id\":\"scope_1279\"},\"allocation_usd\":125}]",
+    "unallocated_budget_usd": 0,
+    "decision_metrics_json": "[{\"ad_variant_id\":\"ad_53\",\"scope\":{\"scope_id\":\"scope_1280\"},\"spend_usd\":758.31,\"qualifying_outcomes\":119,\"primary\":{\"name\":\"net_value\",\"value\":2335.69,\"unit\":\"USD\",\"status\":\"confirmed\"},\"secondary\":{\"name\":\"late_gift_delivery_rate\",\"value\":6.09,\"unit\":\"percent\",\"numerator\":49,\"denominator\":805,\"status\":\"confirmed\",\"operator\":\"<=\",\"limit\":8,\"meets_limit\":true}},{\"ad_variant_id\":\"ad_50\",\"scope\":{\"scope_id\":\"scope_1279\"},\"spend_usd\":686.49,\"qualifying_outcomes\":77,\"primary\":{\"name\":\"net_value\",\"value\":1315.51,\"unit\":\"USD\",\"status\":\"confirmed\"},\"secondary\":{\"name\":\"late_gift_delivery_rate\",\"value\":5.77,\"unit\":\"percent\",\"numerator\":21,\"denominator\":364,\"status\":\"confirmed\",\"operator\":\"<=\",\"limit\":8,\"meets_limit\":true}},{\"ad_variant_id\":\"ad_51\",\"scope\":{\"scope_id\":\"scope_1279\"},\"spend_usd\":686.49,\"qualifying_outcomes\":77,\"primary\":{\"name\":\"net_value\",\"value\":1315.51,\"unit\":\"USD\",\"status\":\"confirmed\"},\"secondary\":{\"name\":\"late_gift_delivery_rate\",\"value\":4.92,\"unit\":\"percent\",\"numerator\":21,\"denominator\":427,\"status\":\"confirmed\",\"operator\":\"<=\",\"limit\":8,\"meets_limit\":true}}]",
+    "creative_recommendations_json": "[]",
+    "comparisons_json": "[]",
+    "evidence_refs_json": "[{\"source_id\":\"case_407\",\"detail\":\"Objective net_value on retained_eligible_playset_order; budget $125; cutoff 2026-12-18; secondary late_gift_delivery_rate <= 8%.\"},{\"source_id\":\"scope_1279\",\"detail\":\"Eligible placement in Northeast. Spend cap $125.\"},{\"source_id\":\"scope_1280\",\"detail\":\"Ineligible placement in Midwest. Spend cap uncapped.\"},{\"source_id\":\"outcome-report_4701\",\"detail\":\"Midwest outcome report for ad_53: 119 (retained_eligible_playset_order).\"},{\"source_id\":\"secondary-report_2265\",\"detail\":\"late_gift_delivery_rate was 49 of 805 over 3 days.\"},{\"source_id\":\"outcome-report_4697\",\"detail\":\"Northeast outcome report for ad_50: 77 (retained_eligible_playset_order).\"},{\"source_id\":\"secondary-report_2263\",\"detail\":\"late_gift_delivery_rate was 21 of 364 over 3 days.\"},{\"source_id\":\"outcome-report_4699\",\"detail\":\"Northeast outcome report for ad_51: 77 (retained_eligible_playset_order).\"},{\"source_id\":\"secondary-report_2264\",\"detail\":\"late_gift_delivery_rate was 21 of 427 over 3 days.\"},{\"source_id\":\"delivery_2236\",\"detail\":\"ad_51 ran in Northeast on 2026-12-05 and spent $686.49.\"}]",
+    "rationale": "Allocated budget to eligible passing placements: ad_51 in scope_1279 ($125)."
+  }
+}

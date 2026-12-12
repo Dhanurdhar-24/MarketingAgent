@@ -1,0 +1,70 @@
+{
+  "case_id": "case_107",
+  "campaign_id": "campaign_09",
+  "as_of": "2026-03-27",
+  "decision_deadline": "2026-03-30",
+  "retrieved": {
+    "scope_ids": [
+      "scope_160",
+      "scope_161"
+    ],
+    "delivery_ids": [
+      "delivery_573",
+      "delivery_574",
+      "delivery_575",
+      "delivery_576"
+    ],
+    "referenced_delivery_ids": [],
+    "ab_test_ids": [
+      "ab-test_107"
+    ],
+    "ad_ids": [
+      "ad_156",
+      "ad_194",
+      "ad_195",
+      "ad_41",
+      "ad_42",
+      "ad_43",
+      "ad_44",
+      "ad_45"
+    ]
+  },
+  "allocation_mode": "efficiency_waterfall",
+  "allocations": [
+    {
+      "ad_variant_id": "ad_156",
+      "scope_id": "scope_160",
+      "allocation_usd": 160.0,
+      "rationale_note": "Ranked eligible placement (cost_per_outcome=1.82, secondary=9.52% <= 10.0%)."
+    }
+  ],
+  "unallocated_budget_usd": 0.0,
+  "uncertainty_flags": [
+    {
+      "category": "ineligible_scope",
+      "severity": "blocking",
+      "delivery_id": "delivery_576",
+      "ad_id": "ad_42",
+      "scope_id": "scope_161",
+      "source_id": "scope_161",
+      "message": "Scope scope_161 (Texas) is marked ineligible.",
+      "settles_before_deadline": null
+    }
+  ],
+  "llm": {
+    "used_llm": false,
+    "model_used": null,
+    "prompt_tokens": 0,
+    "completion_tokens": 0
+  },
+  "output_row": {
+    "case_id": "case_107",
+    "allocations_json": "[{\"ad_variant_id\":\"ad_156\",\"scope\":{\"scope_id\":\"scope_160\"},\"allocation_usd\":160}]",
+    "unallocated_budget_usd": 0,
+    "decision_metrics_json": "[{\"ad_variant_id\":\"ad_41\",\"scope\":{\"scope_id\":\"scope_160\"},\"spend_usd\":582.48,\"qualifying_outcomes\":80,\"primary\":{\"name\":\"cost_per_outcome\",\"value\":7.28,\"unit\":\"USD\",\"status\":\"confirmed\"},\"secondary\":{\"name\":\"eligible_fold8_return_rate\",\"value\":8.7,\"unit\":\"percent\",\"numerator\":48,\"denominator\":552,\"status\":\"confirmed\",\"operator\":\"<=\",\"limit\":10,\"meets_limit\":true}},{\"ad_variant_id\":\"ad_156\",\"scope\":{\"scope_id\":\"scope_160\"},\"spend_usd\":349.44,\"qualifying_outcomes\":40,\"primary\":{\"name\":\"cost_per_outcome\",\"value\":8.74,\"unit\":\"USD\",\"status\":\"confirmed\"},\"secondary\":{\"name\":\"eligible_fold8_return_rate\",\"value\":8.0,\"unit\":\"percent\",\"numerator\":48,\"denominator\":600,\"status\":\"confirmed\",\"operator\":\"<=\",\"limit\":10,\"meets_limit\":true}},{\"ad_variant_id\":\"ad_156\",\"scope\":{\"scope_id\":\"scope_160\"},\"spend_usd\":233.04,\"qualifying_outcomes\":128,\"primary\":{\"name\":\"cost_per_outcome\",\"value\":1.82,\"unit\":\"USD\",\"status\":\"confirmed\"},\"secondary\":{\"name\":\"eligible_fold8_return_rate\",\"value\":9.52,\"unit\":\"percent\",\"numerator\":32,\"denominator\":336,\"status\":\"confirmed\",\"operator\":\"<=\",\"limit\":10,\"meets_limit\":true}},{\"ad_variant_id\":\"ad_42\",\"scope\":{\"scope_id\":\"scope_161\"},\"spend_usd\":312.72,\"qualifying_outcomes\":156,\"primary\":{\"name\":\"cost_per_outcome\",\"value\":2.0,\"unit\":\"USD\",\"status\":\"confirmed\"},\"secondary\":{\"name\":\"eligible_fold8_return_rate\",\"value\":8.6,\"unit\":\"percent\",\"numerator\":40,\"denominator\":465,\"status\":\"confirmed\",\"operator\":\"<=\",\"limit\":10,\"meets_limit\":true}}]",
+    "creative_recommendations_json": "[]",
+    "comparisons_json": "[{\"status\":\"analyzed\",\"comparison_id\":\"ab-test_107\",\"arms\":[\"arm_01\",\"arm_02\"],\"varied\":[\"The incumbent retains the original first sentence.\",\"The caption adds “See what happens to your group chats when you switch to the Fold8.” before the original first sentence.\"],\"held_fixed\":[\"Design controls and observed settings: offer and CTA, same media and original body copy, same market, channel and delivery dates, mutually exclusive assignment roster and matched audit window.\"],\"finding\":\"arm_01 ($582, outcomes=80, primary=7.28, secondary=8.7% (48/552), meets_limit=True); arm_02 ($582, outcomes=168, primary=3.47, secondary=8.55% (80/936), meets_limit=True).\"}]",
+    "evidence_refs_json": "[{\"source_id\":\"case_107\",\"detail\":\"Objective cost_per_outcome on retained_eligible_fold8_switcher_order; budget $160; cutoff 2026-03-27; secondary eligible_fold8_return_rate <= 10%.\"},{\"source_id\":\"scope_160\",\"detail\":\"Eligible placement in California. Spend cap $160.\"},{\"source_id\":\"scope_161\",\"detail\":\"Ineligible placement in Texas. Spend cap uncapped.\"},{\"source_id\":\"outcome-report_1202\",\"detail\":\"California outcome report for ad_41: 80 (retained_eligible_fold8_switcher_order).\"},{\"source_id\":\"secondary-report_664\",\"detail\":\"eligible_fold8_return_rate was 48 of 552 over 7 days.\"},{\"source_id\":\"outcome-report_1204\",\"detail\":\"California outcome report for ad_156: 40 (retained_eligible_fold8_switcher_order).\"},{\"source_id\":\"secondary-report_665\",\"detail\":\"eligible_fold8_return_rate was 48 of 600 over 7 days.\"},{\"source_id\":\"delivery_574\",\"detail\":\"ad_156 ran in California on 2026-03-13 and spent $349.44.\"},{\"source_id\":\"outcome-report_1206\",\"detail\":\"California outcome report for ad_156: 128 (retained_eligible_fold8_switcher_order).\"},{\"source_id\":\"secondary-report_666\",\"detail\":\"eligible_fold8_return_rate was 32 of 336 over 7 days.\"},{\"source_id\":\"delivery_575\",\"detail\":\"ad_156 ran in California on 2026-03-13 and spent $233.04.\"},{\"source_id\":\"outcome-report_1208\",\"detail\":\"Texas outcome report for ad_42: 156 (retained_eligible_fold8_switcher_order).\"},{\"source_id\":\"secondary-report_667\",\"detail\":\"eligible_fold8_return_rate was 40 of 465 over 7 days.\"},{\"source_id\":\"ab-test_107\",\"detail\":\"Completed comparison ab-test_107 retrieved at cutoff 2026-03-27.\"}]",
+    "rationale": "Allocated budget to eligible passing placements: ad_156 in scope_160 ($160)."
+  }
+}

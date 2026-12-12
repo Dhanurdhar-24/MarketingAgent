@@ -1,0 +1,67 @@
+{
+  "case_id": "case_367",
+  "campaign_id": "campaign_03",
+  "as_of": "2026-06-03",
+  "decision_deadline": "2026-06-05",
+  "retrieved": {
+    "scope_ids": [
+      "scope_879",
+      "scope_880"
+    ],
+    "delivery_ids": [
+      "delivery_1664",
+      "delivery_1665"
+    ],
+    "referenced_delivery_ids": [],
+    "ab_test_ids": [],
+    "ad_ids": [
+      "ad_12",
+      "ad_13",
+      "ad_14",
+      "ad_146",
+      "ad_15",
+      "ad_16",
+      "ad_17",
+      "ad_192",
+      "ad_193"
+    ]
+  },
+  "allocation_mode": "efficiency_waterfall",
+  "allocations": [
+    {
+      "ad_variant_id": "ad_12",
+      "scope_id": "scope_880",
+      "allocation_usd": 65.0,
+      "rationale_note": "Ranked eligible placement (cost_per_outcome=8.16, secondary=6.45% <= 10.0%)."
+    }
+  ],
+  "unallocated_budget_usd": 65.0,
+  "uncertainty_flags": [
+    {
+      "category": "zero_cap",
+      "severity": "blocking",
+      "delivery_id": "delivery_1664",
+      "ad_id": "ad_13",
+      "scope_id": "scope_879",
+      "source_id": "ad-limit_301",
+      "message": "Ad ad_13 in scope_879 has $0 cap: Updated operations approval for participating store pickup slots. Availability is local and cannot be transferred.",
+      "settles_before_deadline": null
+    }
+  ],
+  "llm": {
+    "used_llm": true,
+    "model_used": "openai/gpt-oss-120b",
+    "prompt_tokens": 757,
+    "completion_tokens": 187
+  },
+  "output_row": {
+    "case_id": "case_367",
+    "allocations_json": "[{\"ad_variant_id\":\"ad_12\",\"scope\":{\"scope_id\":\"scope_880\"},\"allocation_usd\":65}]",
+    "unallocated_budget_usd": 65,
+    "decision_metrics_json": "[{\"ad_variant_id\":\"ad_13\",\"scope\":{\"scope_id\":\"scope_879\"},\"spend_usd\":742.91,\"qualifying_outcomes\":133,\"primary\":{\"name\":\"cost_per_outcome\",\"value\":5.59,\"unit\":\"USD\",\"status\":\"confirmed\"},\"secondary\":{\"name\":\"seven_day_uninstall_rate\",\"value\":7.41,\"unit\":\"percent\",\"numerator\":42,\"denominator\":567,\"status\":\"confirmed\",\"operator\":\"<=\",\"limit\":10,\"meets_limit\":true}},{\"ad_variant_id\":\"ad_12\",\"scope\":{\"scope_id\":\"scope_880\"},\"spend_usd\":742.91,\"qualifying_outcomes\":91,\"primary\":{\"name\":\"cost_per_outcome\",\"value\":8.16,\"unit\":\"USD\",\"status\":\"confirmed\"},\"secondary\":{\"name\":\"seven_day_uninstall_rate\",\"value\":6.45,\"unit\":\"percent\",\"numerator\":14,\"denominator\":217,\"status\":\"confirmed\",\"operator\":\"<=\",\"limit\":10,\"meets_limit\":true}}]",
+    "creative_recommendations_json": "[]",
+    "comparisons_json": "[]",
+    "evidence_refs_json": "[{\"source_id\":\"case_367\",\"detail\":\"Objective cost_per_outcome on first_fulfilled_attributed_app_order; budget $130; cutoff 2026-06-03; secondary seven_day_uninstall_rate <= 10%.\"},{\"source_id\":\"scope_879\",\"detail\":\"Eligible placement in Seattle. Spend cap $130.\"},{\"source_id\":\"scope_880\",\"detail\":\"Eligible placement in Boston. Spend cap $130.\"},{\"source_id\":\"outcome-report_3499\",\"detail\":\"Seattle outcome report for ad_13: 133 (first_fulfilled_attributed_app_order).\"},{\"source_id\":\"secondary-report_1733\",\"detail\":\"seven_day_uninstall_rate was 42 of 567 over 7 days.\"},{\"source_id\":\"ad-limit_301\",\"detail\":\"Ad limit $0: Updated operations approval for participating store pickup slots. Availability is local and cannot be transferred.\"},{\"source_id\":\"outcome-report_3501\",\"detail\":\"Boston outcome report for ad_12: 91 (first_fulfilled_attributed_app_order).\"},{\"source_id\":\"secondary-report_1734\",\"detail\":\"seven_day_uninstall_rate was 14 of 217 over 7 days.\"},{\"source_id\":\"ad-limit_303\",\"detail\":\"Ad limit $65: Approved local backup capacity.\"},{\"source_id\":\"delivery_1665\",\"detail\":\"ad_12 ran in Boston on 2026-05-15 and spent $742.91.\"}]",
+    "rationale": "The case has $130 total budget, $65 already allocated, leaving $65 unallocated. No pending A/B tests or creative proposals are indicated, so the additional spend available for first fulfilled orders is the unallocated $65. Evidence would change if new ad limits or budget adjustments were introduced."
+  }
+}

@@ -1,0 +1,98 @@
+{
+  "case_id": "case_173",
+  "campaign_id": "campaign_15",
+  "as_of": "2026-12-19",
+  "decision_deadline": "2026-12-22",
+  "retrieved": {
+    "scope_ids": [
+      "scope_735",
+      "scope_736",
+      "scope_737"
+    ],
+    "delivery_ids": [
+      "delivery_1434",
+      "delivery_1435",
+      "delivery_1436",
+      "delivery_1437",
+      "delivery_1438",
+      "delivery_1439"
+    ],
+    "referenced_delivery_ids": [],
+    "ab_test_ids": [],
+    "ad_ids": [
+      "ad_166",
+      "ad_67",
+      "ad_68",
+      "ad_69",
+      "ad_70"
+    ]
+  },
+  "allocation_mode": "efficiency_waterfall",
+  "allocations": [
+    {
+      "ad_variant_id": "ad_68",
+      "scope_id": "scope_736",
+      "allocation_usd": 145.0,
+      "rationale_note": "Ranked eligible placement (cost_per_outcome=4.43, secondary=5.38% <= 8.0%)."
+    }
+  ],
+  "unallocated_budget_usd": 0.0,
+  "uncertainty_flags": [
+    {
+      "category": "ineligible_scope",
+      "severity": "blocking",
+      "delivery_id": "delivery_1434",
+      "ad_id": "ad_67",
+      "scope_id": "scope_735",
+      "source_id": "scope_735",
+      "message": "Scope scope_735 (Greater London) is marked ineligible.",
+      "settles_before_deadline": null
+    },
+    {
+      "category": "ineligible_scope",
+      "severity": "blocking",
+      "delivery_id": "delivery_1435",
+      "ad_id": "ad_68",
+      "scope_id": "scope_735",
+      "source_id": "scope_735",
+      "message": "Scope scope_735 (Greater London) is marked ineligible.",
+      "settles_before_deadline": null
+    },
+    {
+      "category": "ineligible_scope",
+      "severity": "blocking",
+      "delivery_id": "delivery_1438",
+      "ad_id": "ad_67",
+      "scope_id": "scope_737",
+      "source_id": "scope_737",
+      "message": "Scope scope_737 (West Midlands) is marked ineligible.",
+      "settles_before_deadline": null
+    },
+    {
+      "category": "ineligible_scope",
+      "severity": "blocking",
+      "delivery_id": "delivery_1439",
+      "ad_id": "ad_68",
+      "scope_id": "scope_737",
+      "source_id": "scope_737",
+      "message": "Scope scope_737 (West Midlands) is marked ineligible.",
+      "settles_before_deadline": null
+    }
+  ],
+  "llm": {
+    "used_llm": true,
+    "model_used": "openai/gpt-oss-20b",
+    "prompt_tokens": 749,
+    "completion_tokens": 180
+  },
+  "output_row": {
+    "case_id": "case_173",
+    "allocations_json": "[{\"ad_variant_id\":\"ad_68\",\"scope\":{\"scope_id\":\"scope_736\"},\"allocation_usd\":145}]",
+    "unallocated_budget_usd": 0,
+    "decision_metrics_json": "[{\"ad_variant_id\":\"ad_67\",\"scope\":{\"scope_id\":\"scope_735\"},\"spend_usd\":929.6,\"qualifying_outcomes\":170,\"primary\":{\"name\":\"cost_per_outcome\",\"value\":5.47,\"unit\":\"USD\",\"status\":\"confirmed\"},\"secondary\":{\"name\":\"stock_related_cancellation_rate\",\"value\":5.35,\"unit\":\"percent\",\"numerator\":70,\"denominator\":1309,\"status\":\"confirmed\",\"operator\":\"<=\",\"limit\":8,\"meets_limit\":true}},{\"ad_variant_id\":\"ad_68\",\"scope\":{\"scope_id\":\"scope_735\"},\"spend_usd\":929.6,\"qualifying_outcomes\":90,\"primary\":{\"name\":\"cost_per_outcome\",\"value\":10.33,\"unit\":\"USD\",\"status\":\"confirmed\"},\"secondary\":{\"name\":\"stock_related_cancellation_rate\",\"value\":5.33,\"unit\":\"percent\",\"numerator\":40,\"denominator\":750,\"status\":\"confirmed\",\"operator\":\"<=\",\"limit\":8,\"meets_limit\":true}},{\"ad_variant_id\":\"ad_67\",\"scope\":{\"scope_id\":\"scope_736\"},\"spend_usd\":929.6,\"qualifying_outcomes\":80,\"primary\":{\"name\":\"cost_per_outcome\",\"value\":11.62,\"unit\":\"USD\",\"status\":\"confirmed\"},\"secondary\":{\"name\":\"stock_related_cancellation_rate\",\"value\":5.56,\"unit\":\"percent\",\"numerator\":34,\"denominator\":612,\"status\":\"confirmed\",\"operator\":\"<=\",\"limit\":8,\"meets_limit\":true}},{\"ad_variant_id\":\"ad_68\",\"scope\":{\"scope_id\":\"scope_736\"},\"spend_usd\":929.6,\"qualifying_outcomes\":210,\"primary\":{\"name\":\"cost_per_outcome\",\"value\":4.43,\"unit\":\"USD\",\"status\":\"confirmed\"},\"secondary\":{\"name\":\"stock_related_cancellation_rate\",\"value\":5.38,\"unit\":\"percent\",\"numerator\":40,\"denominator\":744,\"status\":\"confirmed\",\"operator\":\"<=\",\"limit\":8,\"meets_limit\":true}},{\"ad_variant_id\":\"ad_67\",\"scope\":{\"scope_id\":\"scope_737\"},\"spend_usd\":2479,\"qualifying_outcomes\":200,\"primary\":{\"name\":\"cost_per_outcome\",\"value\":12.39,\"unit\":\"USD\",\"status\":\"confirmed\"},\"secondary\":{\"name\":\"stock_related_cancellation_rate\",\"value\":5.49,\"unit\":\"percent\",\"numerator\":50,\"denominator\":910,\"status\":\"confirmed\",\"operator\":\"<=\",\"limit\":8,\"meets_limit\":true}},{\"ad_variant_id\":\"ad_68\",\"scope\":{\"scope_id\":\"scope_737\"},\"spend_usd\":1756,\"qualifying_outcomes\":290,\"primary\":{\"name\":\"cost_per_outcome\",\"value\":6.06,\"unit\":\"USD\",\"status\":\"confirmed\"},\"secondary\":{\"name\":\"stock_related_cancellation_rate\",\"value\":5.8,\"unit\":\"percent\",\"numerator\":80,\"denominator\":1380,\"status\":\"confirmed\",\"operator\":\"<=\",\"limit\":8,\"meets_limit\":true}}]",
+    "creative_recommendations_json": "[]",
+    "comparisons_json": "[]",
+    "evidence_refs_json": "[{\"source_id\":\"case_173\",\"detail\":\"Objective cost_per_outcome on fulfilled_featured_multipack_order; budget $145; cutoff 2026-12-19; secondary stock_related_cancellation_rate <= 8%.\"},{\"source_id\":\"scope_735\",\"detail\":\"Ineligible placement in Greater London. Spend cap uncapped.\"},{\"source_id\":\"scope_736\",\"detail\":\"Eligible placement in Greater London. Spend cap $145.\"},{\"source_id\":\"scope_737\",\"detail\":\"Ineligible placement in West Midlands. Spend cap uncapped.\"},{\"source_id\":\"outcome-report_3019\",\"detail\":\"Greater London outcome report for ad_67: 170 (fulfilled_featured_multipack_order).\"},{\"source_id\":\"secondary-report_1503\",\"detail\":\"stock_related_cancellation_rate was 70 of 1309 over 3 days.\"},{\"source_id\":\"outcome-report_3021\",\"detail\":\"Greater London outcome report for ad_68: 90 (fulfilled_featured_multipack_order).\"},{\"source_id\":\"secondary-report_1504\",\"detail\":\"stock_related_cancellation_rate was 40 of 750 over 3 days.\"},{\"source_id\":\"outcome-report_3023\",\"detail\":\"Greater London outcome report for ad_67: 80 (fulfilled_featured_multipack_order).\"},{\"source_id\":\"secondary-report_1505\",\"detail\":\"stock_related_cancellation_rate was 34 of 612 over 3 days.\"},{\"source_id\":\"outcome-report_3025\",\"detail\":\"Greater London outcome report for ad_68: 210 (fulfilled_featured_multipack_order).\"},{\"source_id\":\"secondary-report_1506\",\"detail\":\"stock_related_cancellation_rate was 40 of 744 over 3 days.\"},{\"source_id\":\"delivery_1437\",\"detail\":\"ad_68 ran in Greater London on 2026-12-03 and spent $929.6.\"},{\"source_id\":\"outcome-report_3027\",\"detail\":\"West Midlands outcome report for ad_67: 200 (fulfilled_featured_multipack_order).\"},{\"source_id\":\"secondary-report_1507\",\"detail\":\"stock_related_cancellation_rate was 50 of 910 over 3 days.\"},{\"source_id\":\"outcome-report_3029\",\"detail\":\"West Midlands outcome report for ad_68: 290 (fulfilled_featured_multipack_order).\"},{\"source_id\":\"secondary-report_1508\",\"detail\":\"stock_related_cancellation_rate was 80 of 1380 over 3 days.\"}]",
+    "rationale": "The only eligible delivery for the allocated budget is delivery_1437 (ad_68, scope_736, Greater London). It yields 210 fulfilled featured multipack orders at a cost of 929.6 USD, giving a cost per order of 4.43 USD. This is the most efficient qualified delivery available under the stock‑related cancellation constraint. No other eligible deliveries exist, so the next spend should be directed to this delivery. If additional eligible deliveries become available, they should be evaluated by cost per order and cancellation rate before allocation."
+  }
+}

@@ -1,0 +1,98 @@
+{
+  "case_id": "case_211",
+  "campaign_id": "campaign_11",
+  "as_of": "2026-12-19",
+  "decision_deadline": "2026-12-22",
+  "retrieved": {
+    "scope_ids": [
+      "scope_769",
+      "scope_770",
+      "scope_771"
+    ],
+    "delivery_ids": [
+      "delivery_1490",
+      "delivery_1491",
+      "delivery_1492",
+      "delivery_1493",
+      "delivery_1494",
+      "delivery_1495"
+    ],
+    "referenced_delivery_ids": [],
+    "ab_test_ids": [],
+    "ad_ids": [
+      "ad_159",
+      "ad_50",
+      "ad_51",
+      "ad_52",
+      "ad_53"
+    ]
+  },
+  "allocation_mode": "efficiency_waterfall",
+  "allocations": [
+    {
+      "ad_variant_id": "ad_51",
+      "scope_id": "scope_770",
+      "allocation_usd": 125.0,
+      "rationale_note": "Ranked eligible placement (net_value=7893.62, secondary=4.55% <= 8.0%)."
+    }
+  ],
+  "unallocated_budget_usd": 0.0,
+  "uncertainty_flags": [
+    {
+      "category": "zero_cap",
+      "severity": "blocking",
+      "delivery_id": "delivery_1490",
+      "ad_id": "ad_50",
+      "scope_id": "scope_769",
+      "source_id": "scope_769",
+      "message": "Scope scope_769 has a $0 spend cap.",
+      "settles_before_deadline": null
+    },
+    {
+      "category": "zero_cap",
+      "severity": "blocking",
+      "delivery_id": "delivery_1491",
+      "ad_id": "ad_51",
+      "scope_id": "scope_769",
+      "source_id": "scope_769",
+      "message": "Scope scope_769 has a $0 spend cap.",
+      "settles_before_deadline": null
+    },
+    {
+      "category": "ineligible_scope",
+      "severity": "blocking",
+      "delivery_id": "delivery_1494",
+      "ad_id": "ad_50",
+      "scope_id": "scope_771",
+      "source_id": "scope_771",
+      "message": "Scope scope_771 (Midwest) is marked ineligible.",
+      "settles_before_deadline": null
+    },
+    {
+      "category": "ineligible_scope",
+      "severity": "blocking",
+      "delivery_id": "delivery_1495",
+      "ad_id": "ad_51",
+      "scope_id": "scope_771",
+      "source_id": "scope_771",
+      "message": "Scope scope_771 (Midwest) is marked ineligible.",
+      "settles_before_deadline": null
+    }
+  ],
+  "llm": {
+    "used_llm": true,
+    "model_used": "openai/gpt-oss-120b",
+    "prompt_tokens": 871,
+    "completion_tokens": 443
+  },
+  "output_row": {
+    "case_id": "case_211",
+    "allocations_json": "[{\"ad_variant_id\":\"ad_51\",\"scope\":{\"scope_id\":\"scope_770\"},\"allocation_usd\":125}]",
+    "unallocated_budget_usd": 0,
+    "decision_metrics_json": "[{\"ad_variant_id\":\"ad_50\",\"scope\":{\"scope_id\":\"scope_769\"},\"spend_usd\":1570.38,\"qualifying_outcomes\":308,\"primary\":{\"name\":\"net_value\",\"value\":6437.62,\"unit\":\"USD\",\"status\":\"confirmed\"},\"secondary\":{\"name\":\"late_gift_delivery_rate\",\"value\":3.57,\"unit\":\"percent\",\"numerator\":26,\"denominator\":728,\"status\":\"confirmed\",\"operator\":\"<=\",\"limit\":8,\"meets_limit\":true}},{\"ad_variant_id\":\"ad_51\",\"scope\":{\"scope_id\":\"scope_769\"},\"spend_usd\":1570.38,\"qualifying_outcomes\":196,\"primary\":{\"name\":\"net_value\",\"value\":3525.62,\"unit\":\"USD\",\"status\":\"confirmed\"},\"secondary\":{\"name\":\"late_gift_delivery_rate\",\"value\":5.88,\"unit\":\"percent\",\"numerator\":42,\"denominator\":714,\"status\":\"confirmed\",\"operator\":\"<=\",\"limit\":8,\"meets_limit\":true}},{\"ad_variant_id\":\"ad_50\",\"scope\":{\"scope_id\":\"scope_770\"},\"spend_usd\":1570.38,\"qualifying_outcomes\":182,\"primary\":{\"name\":\"net_value\",\"value\":3161.62,\"unit\":\"USD\",\"status\":\"confirmed\"},\"secondary\":{\"name\":\"late_gift_delivery_rate\",\"value\":6.02,\"unit\":\"percent\",\"numerator\":120,\"denominator\":1992,\"status\":\"confirmed\",\"operator\":\"<=\",\"limit\":8,\"meets_limit\":true}},{\"ad_variant_id\":\"ad_51\",\"scope\":{\"scope_id\":\"scope_770\"},\"spend_usd\":1570.38,\"qualifying_outcomes\":364,\"primary\":{\"name\":\"net_value\",\"value\":7893.62,\"unit\":\"USD\",\"status\":\"confirmed\"},\"secondary\":{\"name\":\"late_gift_delivery_rate\",\"value\":4.55,\"unit\":\"percent\",\"numerator\":42,\"denominator\":924,\"status\":\"confirmed\",\"operator\":\"<=\",\"limit\":8,\"meets_limit\":true}},{\"ad_variant_id\":\"ad_50\",\"scope\":{\"scope_id\":\"scope_771\"},\"spend_usd\":4187.54,\"qualifying_outcomes\":350,\"primary\":{\"name\":\"net_value\",\"value\":4912.46,\"unit\":\"USD\",\"status\":\"confirmed\"},\"secondary\":{\"name\":\"late_gift_delivery_rate\",\"value\":4.62,\"unit\":\"percent\",\"numerator\":42,\"denominator\":910,\"status\":\"confirmed\",\"operator\":\"<=\",\"limit\":8,\"meets_limit\":true}},{\"ad_variant_id\":\"ad_51\",\"scope\":{\"scope_id\":\"scope_771\"},\"spend_usd\":2966.18,\"qualifying_outcomes\":476,\"primary\":{\"name\":\"net_value\",\"value\":9409.82,\"unit\":\"USD\",\"status\":\"confirmed\"},\"secondary\":{\"name\":\"late_gift_delivery_rate\",\"value\":4.65,\"unit\":\"percent\",\"numerator\":28,\"denominator\":602,\"status\":\"confirmed\",\"operator\":\"<=\",\"limit\":8,\"meets_limit\":true}}]",
+    "creative_recommendations_json": "[]",
+    "comparisons_json": "[]",
+    "evidence_refs_json": "[{\"source_id\":\"case_211\",\"detail\":\"Objective net_value on retained_eligible_playset_order; budget $125; cutoff 2026-12-19; secondary late_gift_delivery_rate <= 8%.\"},{\"source_id\":\"scope_769\",\"detail\":\"Eligible placement in Northeast. Spend cap $0.\"},{\"source_id\":\"scope_770\",\"detail\":\"Eligible placement in Northeast. Spend cap $125.\"},{\"source_id\":\"scope_771\",\"detail\":\"Ineligible placement in Midwest. Spend cap uncapped.\"},{\"source_id\":\"outcome-report_3135\",\"detail\":\"Northeast outcome report for ad_50: 308 (retained_eligible_playset_order).\"},{\"source_id\":\"secondary-report_1559\",\"detail\":\"late_gift_delivery_rate was 26 of 728 over 3 days.\"},{\"source_id\":\"outcome-report_3137\",\"detail\":\"Northeast outcome report for ad_51: 196 (retained_eligible_playset_order).\"},{\"source_id\":\"secondary-report_1560\",\"detail\":\"late_gift_delivery_rate was 42 of 714 over 3 days.\"},{\"source_id\":\"outcome-report_3139\",\"detail\":\"Northeast outcome report for ad_50: 182 (retained_eligible_playset_order).\"},{\"source_id\":\"secondary-report_1561\",\"detail\":\"late_gift_delivery_rate was 120 of 1992 over 3 days.\"},{\"source_id\":\"outcome-report_3141\",\"detail\":\"Northeast outcome report for ad_51: 364 (retained_eligible_playset_order).\"},{\"source_id\":\"secondary-report_1562\",\"detail\":\"late_gift_delivery_rate was 42 of 924 over 3 days.\"},{\"source_id\":\"delivery_1493\",\"detail\":\"ad_51 ran in Northeast on 2026-12-04 and spent $1570.38.\"},{\"source_id\":\"outcome-report_3143\",\"detail\":\"Midwest outcome report for ad_50: 350 (retained_eligible_playset_order).\"},{\"source_id\":\"secondary-report_1563\",\"detail\":\"late_gift_delivery_rate was 42 of 910 over 3 days.\"},{\"source_id\":\"outcome-report_3145\",\"detail\":\"Midwest outcome report for ad_51: 476 (retained_eligible_playset_order).\"},{\"source_id\":\"secondary-report_1564\",\"detail\":\"late_gift_delivery_rate was 28 of 602 over 3 days.\"}]",
+    "rationale": "Delivery 1493 (ad_51, scope_770, Northeast) yields the highest net contribution per qualified order (≈$17.4 per order) while staying under the late‑gift‑delivery rate limit (4.55% ≤ 8%). Prioritizing spend on this delivery maximizes net value from retained eligible playsets; the key breakdown is net contribution per fulfilled order versus late delivery risk."
+  }
+}

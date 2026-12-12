@@ -1,0 +1,77 @@
+{
+  "case_id": "case_366",
+  "campaign_id": "campaign_06",
+  "as_of": "2026-03-11",
+  "decision_deadline": "2026-03-15",
+  "retrieved": {
+    "scope_ids": [
+      "scope_517",
+      "scope_518"
+    ],
+    "delivery_ids": [
+      "delivery_1103",
+      "delivery_1101",
+      "delivery_1102"
+    ],
+    "referenced_delivery_ids": [],
+    "ab_test_ids": [],
+    "ad_ids": [
+      "ad_151",
+      "ad_152",
+      "ad_196",
+      "ad_197",
+      "ad_28",
+      "ad_29",
+      "ad_30",
+      "ad_31"
+    ]
+  },
+  "allocation_mode": "efficiency_waterfall",
+  "allocations": [
+    {
+      "ad_variant_id": "ad_29",
+      "scope_id": "scope_517",
+      "allocation_usd": 72.0,
+      "rationale_note": "Ranked eligible placement (cost_per_outcome=10.26, secondary=7.55% <= 10.0%)."
+    }
+  ],
+  "unallocated_budget_usd": 73.0,
+  "uncertainty_flags": [
+    {
+      "category": "ineligible_scope",
+      "severity": "blocking",
+      "delivery_id": "delivery_1103",
+      "ad_id": "ad_28",
+      "scope_id": "scope_518",
+      "source_id": "scope_518",
+      "message": "Scope scope_518 (Houston) is marked ineligible.",
+      "settles_before_deadline": null
+    },
+    {
+      "category": "pending_outcome",
+      "severity": "blocking",
+      "delivery_id": "delivery_1101",
+      "ad_id": "ad_28",
+      "scope_id": "scope_517",
+      "source_id": "outcome-report_2291",
+      "message": "Primary outcome for ad_28 in scope_517 is pending (expected 2026-03-16).",
+      "settles_before_deadline": false
+    }
+  ],
+  "llm": {
+    "used_llm": true,
+    "model_used": "openai/gpt-oss-120b",
+    "prompt_tokens": 1152,
+    "completion_tokens": 520
+  },
+  "output_row": {
+    "case_id": "case_366",
+    "allocations_json": "[{\"ad_variant_id\":\"ad_29\",\"scope\":{\"scope_id\":\"scope_517\"},\"allocation_usd\":72}]",
+    "unallocated_budget_usd": 73,
+    "decision_metrics_json": "[{\"ad_variant_id\":\"ad_28\",\"scope\":{\"scope_id\":\"scope_518\"},\"spend_usd\":259.3,\"qualifying_outcomes\":10,\"primary\":{\"name\":\"cost_per_outcome\",\"value\":25.93,\"unit\":\"USD\",\"status\":\"confirmed\"},\"secondary\":{\"name\":\"number_transfer_failure_rate\",\"value\":8.22,\"unit\":\"percent\",\"numerator\":24,\"denominator\":292,\"status\":\"confirmed\",\"operator\":\"<=\",\"limit\":10,\"meets_limit\":true}},{\"ad_variant_id\":\"ad_28\",\"scope\":{\"scope_id\":\"scope_517\"},\"spend_usd\":518.6,\"qualifying_outcomes\":null,\"primary\":{\"name\":\"cost_per_outcome\",\"value\":null,\"unit\":\"USD\",\"status\":\"pending\"},\"secondary\":{\"name\":\"number_transfer_failure_rate\",\"value\":7.87,\"unit\":\"percent\",\"numerator\":50,\"denominator\":635,\"status\":\"confirmed\",\"operator\":\"<=\",\"limit\":10,\"meets_limit\":true}},{\"ad_variant_id\":\"ad_29\",\"scope\":{\"scope_id\":\"scope_517\"},\"spend_usd\":615.8,\"qualifying_outcomes\":60,\"primary\":{\"name\":\"cost_per_outcome\",\"value\":10.26,\"unit\":\"USD\",\"status\":\"confirmed\"},\"secondary\":{\"name\":\"number_transfer_failure_rate\",\"value\":7.55,\"unit\":\"percent\",\"numerator\":40,\"denominator\":530,\"status\":\"confirmed\",\"operator\":\"<=\",\"limit\":10,\"meets_limit\":true}}]",
+    "creative_recommendations_json": "[]",
+    "comparisons_json": "[{\"status\":\"proposed\",\"comparison_id\":null,\"arms\":[\"ad_28_new\"],\"varied\":[\"creative_copy\"],\"held_fixed\":[\"target_household\",\"four_active_lines\",\"transfer_completion_7d\"],\"decision_rule\":\"Launch follow‑up creative test only if the settled outcome count for ad_28 in scope_517 remains zero after the pending outcome report (2026‑03‑16).\",\"estimated_cost_usd\":70.0,\"available_for_test_usd\":73.0,\"fits_budget\":true,\"fits_deadline\":true}]",
+    "evidence_refs_json": "[{\"source_id\":\"case_366\",\"detail\":\"Objective cost_per_outcome on four_distinct_lines_active_and_ports_complete; budget $145; cutoff 2026-03-11; secondary number_transfer_failure_rate <= 10%.\"},{\"source_id\":\"scope_517\",\"detail\":\"Eligible placement in Dallas–Fort Worth. Spend cap uncapped.\"},{\"source_id\":\"scope_518\",\"detail\":\"Ineligible placement in Houston. Spend cap uncapped.\"},{\"source_id\":\"outcome-report_2294\",\"detail\":\"Houston outcome report for ad_28: 10 (four_distinct_lines_active_and_ports_complete).\"},{\"source_id\":\"secondary-report_1172\",\"detail\":\"number_transfer_failure_rate was 24 of 292 over 3 days.\"},{\"source_id\":\"outcome-report_2291\",\"detail\":\"Dallas–Fort Worth outcome report for ad_28: pending (four_distinct_lines_active_and_ports_complete).\"},{\"source_id\":\"secondary-report_1170\",\"detail\":\"number_transfer_failure_rate was 50 of 635 over 3 days.\"},{\"source_id\":\"outcome-report_2290\",\"detail\":\"Dallas–Fort Worth outcome report for ad_29: 60 (four_distinct_lines_active_and_ports_complete).\"},{\"source_id\":\"secondary-report_1171\",\"detail\":\"number_transfer_failure_rate was 40 of 530 over 3 days.\"},{\"source_id\":\"ad-limit_106\",\"detail\":\"Ad limit $72: Current approved ceiling for this delivery line.\"},{\"source_id\":\"delivery_1102\",\"detail\":\"ad_29 ran in Dallas–Fort Worth on 2026-02-25 and spent $615.8.\"}]",
+    "rationale": "We can commit now to credit one eligible household when four distinct lines are active and the required transfers complete within seven days of the ad click. Because the settled outcome count for ad_28 is currently zero, a follow‑up creative test for ad_28 should be scheduled pending the outcome report, using the remaining $73 budget."
+  }
+}

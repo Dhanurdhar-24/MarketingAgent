@@ -1,0 +1,74 @@
+{
+  "case_id": "case_442",
+  "campaign_id": "campaign_03",
+  "as_of": "2026-06-02",
+  "decision_deadline": "2026-06-04",
+  "retrieved": {
+    "scope_ids": [
+      "scope_293",
+      "scope_294"
+    ],
+    "delivery_ids": [
+      "delivery_759",
+      "delivery_760",
+      "delivery_761"
+    ],
+    "referenced_delivery_ids": [],
+    "ab_test_ids": [],
+    "ad_ids": [
+      "ad_12",
+      "ad_13",
+      "ad_14",
+      "ad_146",
+      "ad_15",
+      "ad_16",
+      "ad_17",
+      "ad_192",
+      "ad_193"
+    ]
+  },
+  "allocation_mode": "efficiency_waterfall",
+  "allocations": [
+    {
+      "ad_variant_id": "ad_13",
+      "scope_id": "scope_293",
+      "allocation_usd": 62.0,
+      "rationale_note": "Ranked eligible placement (max_confirmed_outcomes=23.0, secondary=8.0% <= 10.0%)."
+    },
+    {
+      "ad_variant_id": "ad_12",
+      "scope_id": "scope_294",
+      "allocation_usd": 58.0,
+      "rationale_note": "Ranked eligible placement (max_confirmed_outcomes=18.0, secondary=8.33% <= 10.0%)."
+    }
+  ],
+  "unallocated_budget_usd": 0.0,
+  "uncertainty_flags": [
+    {
+      "category": "near_limit",
+      "severity": "info",
+      "delivery_id": "delivery_760",
+      "ad_id": "ad_12",
+      "scope_id": "scope_294",
+      "source_id": "secondary-report_829",
+      "message": "ad_12 in scope_294 passes at 8.33% (4/48), but a 1-event shift moves it to 10.42% (breaches 10.0%).",
+      "settles_before_deadline": null
+    }
+  ],
+  "llm": {
+    "used_llm": false,
+    "model_used": null,
+    "prompt_tokens": 0,
+    "completion_tokens": 0
+  },
+  "output_row": {
+    "case_id": "case_442",
+    "allocations_json": "[{\"ad_variant_id\":\"ad_13\",\"scope\":{\"scope_id\":\"scope_293\"},\"allocation_usd\":62},{\"ad_variant_id\":\"ad_12\",\"scope\":{\"scope_id\":\"scope_294\"},\"allocation_usd\":58}]",
+    "unallocated_budget_usd": 0,
+    "decision_metrics_json": "[{\"ad_variant_id\":\"ad_13\",\"scope\":{\"scope_id\":\"scope_293\"},\"spend_usd\":105,\"qualifying_outcomes\":23,\"primary\":{\"name\":\"max_confirmed_outcomes\",\"value\":23.0,\"unit\":\"count\",\"status\":\"confirmed\"},\"secondary\":{\"name\":\"seven_day_uninstall_rate\",\"value\":8.0,\"unit\":\"percent\",\"numerator\":4,\"denominator\":50,\"status\":\"confirmed\",\"operator\":\"<=\",\"limit\":10,\"meets_limit\":true}},{\"ad_variant_id\":\"ad_12\",\"scope\":{\"scope_id\":\"scope_294\"},\"spend_usd\":105,\"qualifying_outcomes\":18,\"primary\":{\"name\":\"max_confirmed_outcomes\",\"value\":18.0,\"unit\":\"count\",\"status\":\"confirmed\"},\"secondary\":{\"name\":\"seven_day_uninstall_rate\",\"value\":8.33,\"unit\":\"percent\",\"numerator\":4,\"denominator\":48,\"status\":\"confirmed\",\"operator\":\"<=\",\"limit\":10,\"meets_limit\":true}},{\"ad_variant_id\":\"ad_12\",\"scope\":{\"scope_id\":\"scope_293\"},\"spend_usd\":105,\"qualifying_outcomes\":30,\"primary\":{\"name\":\"max_confirmed_outcomes\",\"value\":30.0,\"unit\":\"count\",\"status\":\"confirmed\"},\"secondary\":{\"name\":\"seven_day_uninstall_rate\",\"value\":12.07,\"unit\":\"percent\",\"numerator\":7,\"denominator\":58,\"status\":\"confirmed\",\"operator\":\"<=\",\"limit\":10,\"meets_limit\":false}}]",
+    "creative_recommendations_json": "[]",
+    "comparisons_json": "[]",
+    "evidence_refs_json": "[{\"source_id\":\"case_442\",\"detail\":\"Objective max_confirmed_outcomes on first_fulfilled_attributed_app_order; budget $120; cutoff 2026-06-02; secondary seven_day_uninstall_rate <= 10%.\"},{\"source_id\":\"scope_293\",\"detail\":\"Eligible placement in Seattle. Spend cap $80.\"},{\"source_id\":\"scope_294\",\"detail\":\"Eligible placement in Boston. Spend cap $64.\"},{\"source_id\":\"outcome-report_1517\",\"detail\":\"Seattle outcome report for ad_13: 23 (first_fulfilled_attributed_app_order).\"},{\"source_id\":\"secondary-report_828\",\"detail\":\"seven_day_uninstall_rate was 4 of 50 over 7 days.\"},{\"source_id\":\"ad-limit_19\",\"detail\":\"Ad limit $62: Signed placement clearance for the current rollout.\"},{\"source_id\":\"delivery_759\",\"detail\":\"ad_13 ran in Seattle on 2026-05-22 and spent $105.\"},{\"source_id\":\"outcome-report_1519\",\"detail\":\"Boston outcome report for ad_12: 18 (first_fulfilled_attributed_app_order).\"},{\"source_id\":\"secondary-report_829\",\"detail\":\"seven_day_uninstall_rate was 4 of 48 over 7 days.\"},{\"source_id\":\"delivery_760\",\"detail\":\"ad_12 ran in Boston on 2026-05-22 and spent $105.\"},{\"source_id\":\"outcome-report_1521\",\"detail\":\"Seattle outcome report for ad_12: 30 (first_fulfilled_attributed_app_order).\"},{\"source_id\":\"secondary-report_830\",\"detail\":\"seven_day_uninstall_rate was 7 of 58 over 7 days.\"}]",
+    "rationale": "Allocated budget to eligible passing placements: ad_13 in scope_293 ($62), ad_12 in scope_294 ($58)."
+  }
+}

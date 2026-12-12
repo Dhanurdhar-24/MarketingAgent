@@ -1,0 +1,76 @@
+{
+  "case_id": "case_179",
+  "campaign_id": "campaign_02",
+  "as_of": "2026-12-20",
+  "decision_deadline": "2026-12-23",
+  "retrieved": {
+    "scope_ids": [
+      "scope_409",
+      "scope_410"
+    ],
+    "delivery_ids": [
+      "delivery_939",
+      "delivery_937",
+      "delivery_938"
+    ],
+    "referenced_delivery_ids": [],
+    "ab_test_ids": [],
+    "ad_ids": [
+      "ad_06",
+      "ad_07",
+      "ad_08",
+      "ad_09",
+      "ad_10",
+      "ad_11",
+      "ad_145"
+    ]
+  },
+  "allocation_mode": "efficiency_waterfall",
+  "allocations": [
+    {
+      "ad_variant_id": "ad_09",
+      "scope_id": "scope_409",
+      "allocation_usd": 125.0,
+      "rationale_note": "Ranked eligible placement (max_confirmed_outcomes=198.0, secondary=6.0% <= 6.0%)."
+    }
+  ],
+  "unallocated_budget_usd": 0.0,
+  "uncertainty_flags": [
+    {
+      "category": "ineligible_scope",
+      "severity": "blocking",
+      "delivery_id": "delivery_939",
+      "ad_id": "ad_09",
+      "scope_id": "scope_410",
+      "source_id": "scope_410",
+      "message": "Scope scope_410 (Chicago) is marked ineligible.",
+      "settles_before_deadline": null
+    },
+    {
+      "category": "near_limit",
+      "severity": "info",
+      "delivery_id": "delivery_937",
+      "ad_id": "ad_09",
+      "scope_id": "scope_409",
+      "source_id": "secondary-report_1006",
+      "message": "ad_09 in scope_409 passes at 6.0% (36/600), but a 1-event shift moves it to 6.17% (breaches 6.0%).",
+      "settles_before_deadline": null
+    }
+  ],
+  "llm": {
+    "used_llm": true,
+    "model_used": "openai/gpt-oss-20b",
+    "prompt_tokens": 1449,
+    "completion_tokens": 317
+  },
+  "output_row": {
+    "case_id": "case_179",
+    "allocations_json": "[{\"ad_variant_id\":\"ad_09\",\"scope\":{\"scope_id\":\"scope_409\"},\"allocation_usd\":125}]",
+    "unallocated_budget_usd": 0,
+    "decision_metrics_json": "[{\"ad_variant_id\":\"ad_09\",\"scope\":{\"scope_id\":\"scope_410\"},\"spend_usd\":1088.01,\"qualifying_outcomes\":252,\"primary\":{\"name\":\"max_confirmed_outcomes\",\"value\":252.0,\"unit\":\"count\",\"status\":\"confirmed\"},\"secondary\":{\"name\":\"late_gift_fulfillment_rate\",\"value\":5.0,\"unit\":\"percent\",\"numerator\":45,\"denominator\":900,\"status\":\"confirmed\",\"operator\":\"<=\",\"limit\":6,\"meets_limit\":true}},{\"ad_variant_id\":\"ad_09\",\"scope\":{\"scope_id\":\"scope_409\"},\"spend_usd\":870.39,\"qualifying_outcomes\":198,\"primary\":{\"name\":\"max_confirmed_outcomes\",\"value\":198.0,\"unit\":\"count\",\"status\":\"confirmed\"},\"secondary\":{\"name\":\"late_gift_fulfillment_rate\",\"value\":6.0,\"unit\":\"percent\",\"numerator\":36,\"denominator\":600,\"status\":\"confirmed\",\"operator\":\"<=\",\"limit\":6,\"meets_limit\":true}},{\"ad_variant_id\":\"ad_11\",\"scope\":{\"scope_id\":\"scope_409\"},\"spend_usd\":870.39,\"qualifying_outcomes\":153,\"primary\":{\"name\":\"max_confirmed_outcomes\",\"value\":153.0,\"unit\":\"count\",\"status\":\"confirmed\"},\"secondary\":{\"name\":\"late_gift_fulfillment_rate\",\"value\":4.0,\"unit\":\"percent\",\"numerator\":30,\"denominator\":750,\"status\":\"confirmed\",\"operator\":\"<=\",\"limit\":6,\"meets_limit\":true}}]",
+    "creative_recommendations_json": "[]",
+    "comparisons_json": "[]",
+    "evidence_refs_json": "[{\"source_id\":\"case_179\",\"detail\":\"Objective max_confirmed_outcomes on net_fulfilled_featured_apple_unit; budget $125; cutoff 2026-12-20; secondary late_gift_fulfillment_rate <= 6%.\"},{\"source_id\":\"scope_409\",\"detail\":\"Eligible placement in Twin Cities. Spend cap uncapped.\"},{\"source_id\":\"scope_410\",\"detail\":\"Ineligible placement in Chicago. Spend cap uncapped.\"},{\"source_id\":\"outcome-report_1917\",\"detail\":\"Chicago outcome report for ad_09: 252 (net_fulfilled_featured_apple_unit).\"},{\"source_id\":\"secondary-report_1008\",\"detail\":\"late_gift_fulfillment_rate was 45 of 900 over 3 days.\"},{\"source_id\":\"outcome-report_1913\",\"detail\":\"Twin Cities outcome report for ad_09: 198 (net_fulfilled_featured_apple_unit).\"},{\"source_id\":\"secondary-report_1006\",\"detail\":\"late_gift_fulfillment_rate was 36 of 600 over 3 days.\"},{\"source_id\":\"delivery_937\",\"detail\":\"ad_09 ran in Twin Cities on 2026-12-09 and spent $870.39.\"},{\"source_id\":\"outcome-report_1915\",\"detail\":\"Twin Cities outcome report for ad_11: 153 (net_fulfilled_featured_apple_unit).\"},{\"source_id\":\"secondary-report_1007\",\"detail\":\"late_gift_fulfillment_rate was 30 of 750 over 3 days.\"}]",
+    "rationale": "Ad_09 delivered 198 confirmed featured Apple units in scope_409, exceeding the 125‑unit budget and meeting the 6% late‑gift‑fulfillment cap (36/600 = 6.0%). No other creative in the packet has comparable data, so ad_09 is the clear choice. If future evidence shows ad_10 or another creative achieving a higher net fulfillment rate within the same scope, the recommendation would shift accordingly."
+  }
+}

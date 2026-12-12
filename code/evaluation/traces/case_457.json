@@ -1,0 +1,68 @@
+{
+  "case_id": "case_457",
+  "campaign_id": "campaign_16",
+  "as_of": "2026-05-22",
+  "decision_deadline": "2026-05-24",
+  "retrieved": {
+    "scope_ids": [
+      "scope_189",
+      "scope_190"
+    ],
+    "delivery_ids": [
+      "delivery_617",
+      "delivery_618",
+      "delivery_619",
+      "delivery_620"
+    ],
+    "referenced_delivery_ids": [],
+    "ab_test_ids": [
+      "ab-test_457"
+    ],
+    "ad_ids": [
+      "ad_167",
+      "ad_188",
+      "ad_71",
+      "ad_72",
+      "ad_73",
+      "ad_74"
+    ]
+  },
+  "allocation_mode": "efficiency_waterfall",
+  "allocations": [
+    {
+      "ad_variant_id": "ad_167",
+      "scope_id": "scope_189",
+      "allocation_usd": 150.0,
+      "rationale_note": "Ranked eligible placement (cost_per_outcome=2.47, secondary=8.51% <= 10.0%)."
+    }
+  ],
+  "unallocated_budget_usd": 0.0,
+  "uncertainty_flags": [
+    {
+      "category": "ineligible_scope",
+      "severity": "blocking",
+      "delivery_id": "delivery_620",
+      "ad_id": "ad_72",
+      "scope_id": "scope_190",
+      "source_id": "scope_190",
+      "message": "Scope scope_190 (Parbhani) is marked ineligible.",
+      "settles_before_deadline": null
+    }
+  ],
+  "llm": {
+    "used_llm": false,
+    "model_used": null,
+    "prompt_tokens": 0,
+    "completion_tokens": 0
+  },
+  "output_row": {
+    "case_id": "case_457",
+    "allocations_json": "[{\"ad_variant_id\":\"ad_167\",\"scope\":{\"scope_id\":\"scope_189\"},\"allocation_usd\":150}]",
+    "unallocated_budget_usd": 0,
+    "decision_metrics_json": "[{\"ad_variant_id\":\"ad_71\",\"scope\":{\"scope_id\":\"scope_189\"},\"spend_usd\":352.23,\"qualifying_outcomes\":48,\"primary\":{\"name\":\"cost_per_outcome\",\"value\":7.34,\"unit\":\"USD\",\"status\":\"confirmed\"},\"secondary\":{\"name\":\"invalid_campaign_code_rate\",\"value\":9.17,\"unit\":\"percent\",\"numerator\":30,\"denominator\":327,\"status\":\"confirmed\",\"operator\":\"<=\",\"limit\":10,\"meets_limit\":true}},{\"ad_variant_id\":\"ad_167\",\"scope\":{\"scope_id\":\"scope_189\"},\"spend_usd\":211.32,\"qualifying_outcomes\":24,\"primary\":{\"name\":\"cost_per_outcome\",\"value\":8.8,\"unit\":\"USD\",\"status\":\"confirmed\"},\"secondary\":{\"name\":\"invalid_campaign_code_rate\",\"value\":8.33,\"unit\":\"percent\",\"numerator\":15,\"denominator\":180,\"status\":\"confirmed\",\"operator\":\"<=\",\"limit\":10,\"meets_limit\":true}},{\"ad_variant_id\":\"ad_167\",\"scope\":{\"scope_id\":\"scope_189\"},\"spend_usd\":140.91,\"qualifying_outcomes\":57,\"primary\":{\"name\":\"cost_per_outcome\",\"value\":2.47,\"unit\":\"USD\",\"status\":\"confirmed\"},\"secondary\":{\"name\":\"invalid_campaign_code_rate\",\"value\":8.51,\"unit\":\"percent\",\"numerator\":12,\"denominator\":141,\"status\":\"confirmed\",\"operator\":\"<=\",\"limit\":10,\"meets_limit\":true}},{\"ad_variant_id\":\"ad_72\",\"scope\":{\"scope_id\":\"scope_190\"},\"spend_usd\":382.76,\"qualifying_outcomes\":128,\"primary\":{\"name\":\"cost_per_outcome\",\"value\":2.99,\"unit\":\"USD\",\"status\":\"confirmed\"},\"secondary\":{\"name\":\"invalid_campaign_code_rate\",\"value\":8.87,\"unit\":\"percent\",\"numerator\":44,\"denominator\":496,\"status\":\"confirmed\",\"operator\":\"<=\",\"limit\":10,\"meets_limit\":true}}]",
+    "creative_recommendations_json": "[]",
+    "comparisons_json": "[{\"status\":\"analyzed\",\"comparison_id\":\"ab-test_457\",\"arms\":[\"arm_01\",\"arm_02\"],\"varied\":[\"The incumbent retains the original first sentence.\",\"The caption adds “Visit the Panchvati parlour in Nashik for this campaign.” before the original first sentence.\"],\"held_fixed\":[\"Design controls and observed settings: offer and CTA, same media and original body copy, same market, channel and delivery dates, mutually exclusive assignment roster and matched audit window.\"],\"finding\":\"arm_01 ($352, outcomes=48, primary=7.34, secondary=9.17% (30/327), meets_limit=True); arm_02 ($352, outcomes=81, primary=4.35, secondary=8.41% (27/321), meets_limit=True).\"}]",
+    "evidence_refs_json": "[{\"source_id\":\"case_457\",\"detail\":\"Objective cost_per_outcome on verified_eligible_in_store_purchase; budget $150; cutoff 2026-05-22; secondary invalid_campaign_code_rate <= 10%.\"},{\"source_id\":\"scope_189\",\"detail\":\"Eligible placement in Nashik. Spend cap $150.\"},{\"source_id\":\"scope_190\",\"detail\":\"Ineligible placement in Parbhani. Spend cap uncapped.\"},{\"source_id\":\"outcome-report_1290\",\"detail\":\"Nashik outcome report for ad_71: 48 (verified_eligible_in_store_purchase).\"},{\"source_id\":\"secondary-report_710\",\"detail\":\"invalid_campaign_code_rate was 30 of 327 over 3 days.\"},{\"source_id\":\"ad-limit_705\",\"detail\":\"Ad limit $150: For the next Nashik placement, the only cleared render of the common storefront photo is the top 76% of its height, with the supplied Nashik caption and CTA unchanged. Artwork showing another store address is excluded. Both historical arms used the full uncropped image.\"},{\"source_id\":\"outcome-report_1292\",\"detail\":\"Nashik outcome report for ad_167: 24 (verified_eligible_in_store_purchase).\"},{\"source_id\":\"secondary-report_711\",\"detail\":\"invalid_campaign_code_rate was 15 of 180 over 3 days.\"},{\"source_id\":\"ad-limit_706\",\"detail\":\"Ad limit $150: For the next Nashik placement, the only cleared render of the common storefront photo is the top 76% of its height, with the supplied Nashik caption and CTA unchanged. Artwork showing another store address is excluded. Both historical arms used the full uncropped image.\"},{\"source_id\":\"delivery_618\",\"detail\":\"ad_167 ran in Nashik on 2026-03-21 and spent $211.32.\"},{\"source_id\":\"outcome-report_1294\",\"detail\":\"Nashik outcome report for ad_167: 57 (verified_eligible_in_store_purchase).\"},{\"source_id\":\"secondary-report_712\",\"detail\":\"invalid_campaign_code_rate was 12 of 141 over 3 days.\"},{\"source_id\":\"delivery_619\",\"detail\":\"ad_167 ran in Nashik on 2026-03-21 and spent $140.91.\"},{\"source_id\":\"outcome-report_1296\",\"detail\":\"Parbhani outcome report for ad_72: 128 (verified_eligible_in_store_purchase).\"},{\"source_id\":\"secondary-report_713\",\"detail\":\"invalid_campaign_code_rate was 44 of 496 over 3 days.\"},{\"source_id\":\"ab-test_457\",\"detail\":\"Completed comparison ab-test_457 retrieved at cutoff 2026-05-22.\"}]",
+    "rationale": "Allocated budget to eligible passing placements: ad_167 in scope_189 ($150)."
+  }
+}

@@ -1,0 +1,97 @@
+{
+  "case_id": "case_152",
+  "campaign_id": "campaign_07",
+  "as_of": "2026-05-17",
+  "decision_deadline": "2026-05-19",
+  "retrieved": {
+    "scope_ids": [
+      "scope_1138",
+      "scope_1139",
+      "scope_1140"
+    ],
+    "delivery_ids": [
+      "delivery_2042",
+      "delivery_2043",
+      "delivery_2040",
+      "delivery_2041"
+    ],
+    "referenced_delivery_ids": [],
+    "ab_test_ids": [],
+    "ad_ids": [
+      "ad_153",
+      "ad_32",
+      "ad_33",
+      "ad_34",
+      "ad_35",
+      "ad_36"
+    ]
+  },
+  "allocation_mode": "efficiency_waterfall",
+  "allocations": [
+    {
+      "ad_variant_id": "ad_33",
+      "scope_id": "scope_1139",
+      "allocation_usd": 150.0,
+      "rationale_note": "Ranked eligible placement (cost_per_outcome=3.29, secondary=6.06% <= 10.0%)."
+    }
+  ],
+  "unallocated_budget_usd": 0.0,
+  "uncertainty_flags": [
+    {
+      "category": "ineligible_scope",
+      "severity": "blocking",
+      "delivery_id": "delivery_2042",
+      "ad_id": "ad_34",
+      "scope_id": "scope_1140",
+      "source_id": "scope_1140",
+      "message": "Scope scope_1140 (Delhi NCR) is marked ineligible.",
+      "settles_before_deadline": null
+    },
+    {
+      "category": "ineligible_scope",
+      "severity": "blocking",
+      "delivery_id": "delivery_2043",
+      "ad_id": "ad_33",
+      "scope_id": "scope_1138",
+      "source_id": "scope_1138",
+      "message": "Scope scope_1138 (Mumbai) is marked ineligible.",
+      "settles_before_deadline": null
+    },
+    {
+      "category": "unavailable_metric",
+      "severity": "blocking",
+      "delivery_id": "delivery_2043",
+      "ad_id": "ad_33",
+      "scope_id": "scope_1138",
+      "source_id": "delivery_2043",
+      "message": "Primary metric is unavailable for ad_33 in scope_1138.",
+      "settles_before_deadline": null
+    },
+    {
+      "category": "unavailable_metric",
+      "severity": "blocking",
+      "delivery_id": "delivery_2043",
+      "ad_id": "ad_33",
+      "scope_id": "scope_1138",
+      "source_id": "delivery_2043",
+      "message": "Secondary metric eligible_case_return_rate is unavailable for ad_33.",
+      "settles_before_deadline": null
+    }
+  ],
+  "llm": {
+    "used_llm": true,
+    "model_used": "openai/gpt-oss-120b",
+    "prompt_tokens": 713,
+    "completion_tokens": 239
+  },
+  "output_row": {
+    "case_id": "case_152",
+    "allocations_json": "[{\"ad_variant_id\":\"ad_33\",\"scope\":{\"scope_id\":\"scope_1139\"},\"allocation_usd\":150}]",
+    "unallocated_budget_usd": 0,
+    "decision_metrics_json": "[{\"ad_variant_id\":\"ad_34\",\"scope\":{\"scope_id\":\"scope_1140\"},\"spend_usd\":386.95,\"qualifying_outcomes\":150,\"primary\":{\"name\":\"cost_per_outcome\",\"value\":2.58,\"unit\":\"USD\",\"status\":\"confirmed\"},\"secondary\":{\"name\":\"eligible_case_return_rate\",\"value\":7.48,\"unit\":\"percent\",\"numerator\":40,\"denominator\":535,\"status\":\"confirmed\",\"operator\":\"<=\",\"limit\":10,\"meets_limit\":true}},{\"ad_variant_id\":\"ad_33\",\"scope\":{\"scope_id\":\"scope_1138\"},\"spend_usd\":310.3,\"qualifying_outcomes\":null,\"primary\":{\"name\":\"cost_per_outcome\",\"value\":null,\"unit\":\"USD\",\"status\":\"unavailable\"},\"secondary\":{\"name\":\"eligible_case_return_rate\",\"value\":null,\"unit\":\"percent\",\"numerator\":null,\"denominator\":0,\"status\":\"unavailable\",\"operator\":\"<=\",\"limit\":10,\"meets_limit\":null}},{\"ad_variant_id\":\"ad_33\",\"scope\":{\"scope_id\":\"scope_1139\"},\"spend_usd\":328.55,\"qualifying_outcomes\":100,\"primary\":{\"name\":\"cost_per_outcome\",\"value\":3.29,\"unit\":\"USD\",\"status\":\"confirmed\"},\"secondary\":{\"name\":\"eligible_case_return_rate\",\"value\":6.06,\"unit\":\"percent\",\"numerator\":10,\"denominator\":165,\"status\":\"confirmed\",\"operator\":\"<=\",\"limit\":10,\"meets_limit\":true}},{\"ad_variant_id\":\"ad_34\",\"scope\":{\"scope_id\":\"scope_1139\"},\"spend_usd\":328.55,\"qualifying_outcomes\":80,\"primary\":{\"name\":\"cost_per_outcome\",\"value\":4.11,\"unit\":\"USD\",\"status\":\"confirmed\"},\"secondary\":{\"name\":\"eligible_case_return_rate\",\"value\":6.82,\"unit\":\"percent\",\"numerator\":15,\"denominator\":220,\"status\":\"confirmed\",\"operator\":\"<=\",\"limit\":10,\"meets_limit\":true}}]",
+    "creative_recommendations_json": "[]",
+    "comparisons_json": "[]",
+    "evidence_refs_json": "[{\"source_id\":\"case_152\",\"detail\":\"Objective cost_per_outcome on retained_eligible_stack_case_order; budget $150; cutoff 2026-05-17; secondary eligible_case_return_rate <= 10%.\"},{\"source_id\":\"scope_1138\",\"detail\":\"Ineligible placement in Mumbai. Spend cap uncapped.\"},{\"source_id\":\"scope_1139\",\"detail\":\"Eligible placement in Mumbai. Spend cap $150.\"},{\"source_id\":\"scope_1140\",\"detail\":\"Ineligible placement in Delhi NCR. Spend cap uncapped.\"},{\"source_id\":\"outcome-report_4291\",\"detail\":\"Delhi NCR outcome report for ad_34: 150 (retained_eligible_stack_case_order).\"},{\"source_id\":\"secondary-report_2100\",\"detail\":\"eligible_case_return_rate was 40 of 535 over 7 days.\"},{\"source_id\":\"outcome-report_4287\",\"detail\":\"Mumbai outcome report for ad_33: 100 (retained_eligible_stack_case_order).\"},{\"source_id\":\"secondary-report_2098\",\"detail\":\"eligible_case_return_rate was 10 of 165 over 7 days.\"},{\"source_id\":\"delivery_2040\",\"detail\":\"ad_33 ran in Mumbai on 2026-05-06 and spent $328.55.\"},{\"source_id\":\"outcome-report_4289\",\"detail\":\"Mumbai outcome report for ad_34: 80 (retained_eligible_stack_case_order).\"},{\"source_id\":\"secondary-report_2099\",\"detail\":\"eligible_case_return_rate was 15 of 220 over 7 days.\"}]",
+    "rationale": "The provided deliveries (2040 and 2041) are eligible but exceed the available budget and lack the specific Stack Leatherette order counts needed to compute a reliable benchmark. Without verified paid, fulfilled, and retained order numbers for delivery_2043, we cannot establish a usable cost‑per‑outcome benchmark for the client. Additional evidence on eligible Stack Leatherette orders after the return window is required before allocating spend."
+  }
+}

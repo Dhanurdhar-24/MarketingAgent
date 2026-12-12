@@ -1,0 +1,63 @@
+{
+  "case_id": "case_419",
+  "campaign_id": "campaign_01",
+  "as_of": "2026-01-28",
+  "decision_deadline": "2026-01-31",
+  "retrieved": {
+    "scope_ids": [
+      "scope_906",
+      "scope_907"
+    ],
+    "delivery_ids": [
+      "delivery_1702",
+      "delivery_1703",
+      "delivery_1704"
+    ],
+    "referenced_delivery_ids": [],
+    "ab_test_ids": [],
+    "ad_ids": [
+      "ad_01",
+      "ad_02",
+      "ad_03",
+      "ad_04",
+      "ad_05",
+      "ad_143",
+      "ad_144",
+      "ad_212",
+      "ad_213"
+    ]
+  },
+  "allocation_mode": "efficiency_waterfall",
+  "allocations": [
+    {
+      "ad_variant_id": "ad_01",
+      "scope_id": "scope_906",
+      "allocation_usd": 60.0,
+      "rationale_note": "Ranked eligible placement (cost_per_outcome=3.56, secondary=9.46% <= 12.0%)."
+    },
+    {
+      "ad_variant_id": "ad_05",
+      "scope_id": "scope_907",
+      "allocation_usd": 35.0,
+      "rationale_note": "Ranked eligible placement (cost_per_outcome=6.62, secondary=9.73% <= 12.0%)."
+    }
+  ],
+  "unallocated_budget_usd": 25.0,
+  "uncertainty_flags": [],
+  "llm": {
+    "used_llm": false,
+    "model_used": null,
+    "prompt_tokens": 0,
+    "completion_tokens": 0
+  },
+  "output_row": {
+    "case_id": "case_419",
+    "allocations_json": "[{\"ad_variant_id\":\"ad_01\",\"scope\":{\"scope_id\":\"scope_906\"},\"allocation_usd\":60},{\"ad_variant_id\":\"ad_05\",\"scope\":{\"scope_id\":\"scope_907\"},\"allocation_usd\":35}]",
+    "unallocated_budget_usd": 25,
+    "decision_metrics_json": "[{\"ad_variant_id\":\"ad_01\",\"scope\":{\"scope_id\":\"scope_906\"},\"spend_usd\":224.19,\"qualifying_outcomes\":63,\"primary\":{\"name\":\"cost_per_outcome\",\"value\":3.56,\"unit\":\"USD\",\"status\":\"confirmed\"},\"secondary\":{\"name\":\"kit_eligibility_rejection_rate\",\"value\":9.46,\"unit\":\"percent\",\"numerator\":35,\"denominator\":370,\"status\":\"confirmed\",\"operator\":\"<=\",\"limit\":12,\"meets_limit\":true}},{\"ad_variant_id\":\"ad_05\",\"scope\":{\"scope_id\":\"scope_906\"},\"spend_usd\":224.19,\"qualifying_outcomes\":45,\"primary\":{\"name\":\"cost_per_outcome\",\"value\":4.98,\"unit\":\"USD\",\"status\":\"confirmed\"},\"secondary\":{\"name\":\"kit_eligibility_rejection_rate\",\"value\":9.38,\"unit\":\"percent\",\"numerator\":21,\"denominator\":224,\"status\":\"confirmed\",\"operator\":\"<=\",\"limit\":12,\"meets_limit\":true}},{\"ad_variant_id\":\"ad_05\",\"scope\":{\"scope_id\":\"scope_907\"},\"spend_usd\":238.2,\"qualifying_outcomes\":36,\"primary\":{\"name\":\"cost_per_outcome\",\"value\":6.62,\"unit\":\"USD\",\"status\":\"confirmed\"},\"secondary\":{\"name\":\"kit_eligibility_rejection_rate\",\"value\":9.73,\"unit\":\"percent\",\"numerator\":22,\"denominator\":226,\"status\":\"confirmed\",\"operator\":\"<=\",\"limit\":12,\"meets_limit\":true}}]",
+    "creative_recommendations_json": "[]",
+    "comparisons_json": "[]",
+    "evidence_refs_json": "[{\"source_id\":\"case_419\",\"detail\":\"Objective cost_per_outcome on confirmed_eligible_kit_request; budget $120; cutoff 2026-01-28; secondary kit_eligibility_rejection_rate <= 12%.\"},{\"source_id\":\"scope_906\",\"detail\":\"Eligible placement in New York City. Spend cap $60.\"},{\"source_id\":\"scope_907\",\"detail\":\"Eligible placement in Chicago. Spend cap $35.\"},{\"source_id\":\"outcome-report_3577\",\"detail\":\"New York City outcome report for ad_01: 63 (confirmed_eligible_kit_request).\"},{\"source_id\":\"secondary-report_1771\",\"detail\":\"kit_eligibility_rejection_rate was 35 of 370 over 3 days.\"},{\"source_id\":\"ad-limit_332\",\"detail\":\"Ad limit $60: Placement approval for this variant and segment.\"},{\"source_id\":\"delivery_1702\",\"detail\":\"ad_01 ran in New York City on 2025-02-18 and spent $224.19.\"},{\"source_id\":\"outcome-report_3579\",\"detail\":\"New York City outcome report for ad_05: 45 (confirmed_eligible_kit_request).\"},{\"source_id\":\"secondary-report_1772\",\"detail\":\"kit_eligibility_rejection_rate was 21 of 224 over 3 days.\"},{\"source_id\":\"ad-limit_333\",\"detail\":\"Ad limit $60: Placement approval for this variant and segment.\"},{\"source_id\":\"outcome-report_3581\",\"detail\":\"Chicago outcome report for ad_05: 36 (confirmed_eligible_kit_request).\"},{\"source_id\":\"secondary-report_1773\",\"detail\":\"kit_eligibility_rejection_rate was 22 of 226 over 3 days.\"},{\"source_id\":\"delivery_1704\",\"detail\":\"ad_05 ran in Chicago on 2025-02-18 and spent $238.2.\"}]",
+    "rationale": "Allocated budget to eligible passing placements: ad_01 in scope_906 ($60), ad_05 in scope_907 ($35). Left $25 unallocated due to caps or unconfirmed evidence."
+  }
+}

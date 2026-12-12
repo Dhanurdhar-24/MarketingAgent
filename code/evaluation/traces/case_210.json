@@ -1,0 +1,77 @@
+{
+  "case_id": "case_210",
+  "campaign_id": "campaign_29",
+  "as_of": "2026-10-06",
+  "decision_deadline": "2026-10-09",
+  "retrieved": {
+    "scope_ids": [
+      "scope_427",
+      "scope_428"
+    ],
+    "delivery_ids": [
+      "delivery_966",
+      "delivery_964",
+      "delivery_965"
+    ],
+    "referenced_delivery_ids": [],
+    "ab_test_ids": [],
+    "ad_ids": [
+      "ad_135",
+      "ad_136",
+      "ad_137",
+      "ad_138",
+      "ad_185",
+      "ad_186",
+      "ad_206",
+      "ad_207"
+    ]
+  },
+  "allocation_mode": "efficiency_waterfall",
+  "allocations": [
+    {
+      "ad_variant_id": "ad_136",
+      "scope_id": "scope_427",
+      "allocation_usd": 62.0,
+      "rationale_note": "Ranked eligible placement (cost_per_outcome=12.69, secondary=10.47% <= 12.0%)."
+    }
+  ],
+  "unallocated_budget_usd": 63.0,
+  "uncertainty_flags": [
+    {
+      "category": "ineligible_scope",
+      "severity": "blocking",
+      "delivery_id": "delivery_966",
+      "ad_id": "ad_135",
+      "scope_id": "scope_428",
+      "source_id": "scope_428",
+      "message": "Scope scope_428 (West Coast) is marked ineligible.",
+      "settles_before_deadline": null
+    },
+    {
+      "category": "pending_outcome",
+      "severity": "blocking",
+      "delivery_id": "delivery_964",
+      "ad_id": "ad_135",
+      "scope_id": "scope_427",
+      "source_id": "outcome-report_1975",
+      "message": "Primary outcome for ad_135 in scope_427 is pending (expected 2026-10-10).",
+      "settles_before_deadline": false
+    }
+  ],
+  "llm": {
+    "used_llm": true,
+    "model_used": "openai/gpt-oss-20b",
+    "prompt_tokens": 919,
+    "completion_tokens": 375
+  },
+  "output_row": {
+    "case_id": "case_210",
+    "allocations_json": "[{\"ad_variant_id\":\"ad_136\",\"scope\":{\"scope_id\":\"scope_427\"},\"allocation_usd\":62}]",
+    "unallocated_budget_usd": 63,
+    "decision_metrics_json": "[{\"ad_variant_id\":\"ad_135\",\"scope\":{\"scope_id\":\"scope_428\"},\"spend_usd\":293.9,\"qualifying_outcomes\":10,\"primary\":{\"name\":\"cost_per_outcome\",\"value\":29.39,\"unit\":\"USD\",\"status\":\"confirmed\"},\"secondary\":{\"name\":\"first_exercise_test_failure_rate\",\"value\":8.47,\"unit\":\"percent\",\"numerator\":25,\"denominator\":295,\"status\":\"confirmed\",\"operator\":\"<=\",\"limit\":12,\"meets_limit\":true}},{\"ad_variant_id\":\"ad_135\",\"scope\":{\"scope_id\":\"scope_427\"},\"spend_usd\":587.85,\"qualifying_outcomes\":null,\"primary\":{\"name\":\"cost_per_outcome\",\"value\":null,\"unit\":\"USD\",\"status\":\"pending\"},\"secondary\":{\"name\":\"first_exercise_test_failure_rate\",\"value\":10.16,\"unit\":\"percent\",\"numerator\":65,\"denominator\":640,\"status\":\"confirmed\",\"operator\":\"<=\",\"limit\":12,\"meets_limit\":true}},{\"ad_variant_id\":\"ad_136\",\"scope\":{\"scope_id\":\"scope_427\"},\"spend_usd\":698.05,\"qualifying_outcomes\":55,\"primary\":{\"name\":\"cost_per_outcome\",\"value\":12.69,\"unit\":\"USD\",\"status\":\"confirmed\"},\"secondary\":{\"name\":\"first_exercise_test_failure_rate\",\"value\":10.47,\"unit\":\"percent\",\"numerator\":45,\"denominator\":430,\"status\":\"confirmed\",\"operator\":\"<=\",\"limit\":12,\"meets_limit\":true}}]",
+    "creative_recommendations_json": "[]",
+    "comparisons_json": "[]",
+    "evidence_refs_json": "[{\"source_id\":\"case_210\",\"detail\":\"Objective cost_per_outcome on first_submitted_review_of_passing_agent_change; budget $125; cutoff 2026-10-06; secondary first_exercise_test_failure_rate <= 12%.\"},{\"source_id\":\"scope_427\",\"detail\":\"Eligible placement in Northeast. Spend cap uncapped.\"},{\"source_id\":\"scope_428\",\"detail\":\"Ineligible placement in West Coast. Spend cap uncapped.\"},{\"source_id\":\"outcome-report_1978\",\"detail\":\"West Coast outcome report for ad_135: 10 (first_submitted_review_of_passing_agent_change).\"},{\"source_id\":\"secondary-report_1035\",\"detail\":\"first_exercise_test_failure_rate was 25 of 295 over 3 days.\"},{\"source_id\":\"outcome-report_1975\",\"detail\":\"Northeast outcome report for ad_135: pending (first_submitted_review_of_passing_agent_change).\"},{\"source_id\":\"secondary-report_1033\",\"detail\":\"first_exercise_test_failure_rate was 65 of 640 over 3 days.\"},{\"source_id\":\"outcome-report_1974\",\"detail\":\"Northeast outcome report for ad_136: 55 (first_submitted_review_of_passing_agent_change).\"},{\"source_id\":\"secondary-report_1034\",\"detail\":\"first_exercise_test_failure_rate was 45 of 430 over 3 days.\"},{\"source_id\":\"ad-limit_90\",\"detail\":\"Ad limit $62: Current approved ceiling for this delivery line.\"},{\"source_id\":\"delivery_965\",\"detail\":\"ad_136 ran in Northeast on 2026-09-24 and spent $698.05.\"}]",
+    "rationale": "The only pending outcome is for ad_135 in scope_427, which is expected on 2026‑10‑10. Since the current cohort already has 10 confirmed outcomes, the condition for a follow‑up creative test (settled count of zero) is not met. Therefore we can commit to keep the existing creative for ad_135 until the outcome is confirmed, and no new test is warranted at this time. If the outcome later shows a failure rate above the 12 % threshold, a new creative test could be proposed then."
+  }
+}

@@ -1,0 +1,75 @@
+{
+  "case_id": "case_55",
+  "campaign_id": "campaign_10",
+  "as_of": "2026-08-19",
+  "decision_deadline": "2026-08-22",
+  "retrieved": {
+    "scope_ids": [
+      "scope_338",
+      "scope_339"
+    ],
+    "delivery_ids": [
+      "delivery_830",
+      "delivery_828",
+      "delivery_829"
+    ],
+    "referenced_delivery_ids": [],
+    "ab_test_ids": [],
+    "ad_ids": [
+      "ad_157",
+      "ad_158",
+      "ad_46",
+      "ad_47",
+      "ad_48",
+      "ad_49"
+    ]
+  },
+  "allocation_mode": "efficiency_waterfall",
+  "allocations": [
+    {
+      "ad_variant_id": "ad_47",
+      "scope_id": "scope_338",
+      "allocation_usd": 60.0,
+      "rationale_note": "Ranked eligible placement (cost_per_outcome=5.28, secondary=5.31% <= 8.0%)."
+    }
+  ],
+  "unallocated_budget_usd": 60.0,
+  "uncertainty_flags": [
+    {
+      "category": "ineligible_scope",
+      "severity": "blocking",
+      "delivery_id": "delivery_830",
+      "ad_id": "ad_46",
+      "scope_id": "scope_339",
+      "source_id": "scope_339",
+      "message": "Scope scope_339 (West Coast) is marked ineligible.",
+      "settles_before_deadline": null
+    },
+    {
+      "category": "zero_outcomes",
+      "severity": "blocking",
+      "delivery_id": "delivery_828",
+      "ad_id": "ad_46",
+      "scope_id": "scope_338",
+      "source_id": "outcome-report_1661",
+      "message": "ad_46 in scope_338 recorded 0 confirmed qualifying outcomes.",
+      "settles_before_deadline": null
+    }
+  ],
+  "llm": {
+    "used_llm": false,
+    "model_used": null,
+    "prompt_tokens": 0,
+    "completion_tokens": 0
+  },
+  "output_row": {
+    "case_id": "case_55",
+    "allocations_json": "[{\"ad_variant_id\":\"ad_47\",\"scope\":{\"scope_id\":\"scope_338\"},\"allocation_usd\":60}]",
+    "unallocated_budget_usd": 60,
+    "decision_metrics_json": "[{\"ad_variant_id\":\"ad_46\",\"scope\":{\"scope_id\":\"scope_339\"},\"spend_usd\":133.45,\"qualifying_outcomes\":10,\"primary\":{\"name\":\"cost_per_outcome\",\"value\":13.34,\"unit\":\"USD\",\"status\":\"confirmed\"},\"secondary\":{\"name\":\"failed_guide_delivery_rate\",\"value\":5.17,\"unit\":\"percent\",\"numerator\":15,\"denominator\":290,\"status\":\"confirmed\",\"operator\":\"<=\",\"limit\":8,\"meets_limit\":true}},{\"ad_variant_id\":\"ad_46\",\"scope\":{\"scope_id\":\"scope_338\"},\"spend_usd\":266.9,\"qualifying_outcomes\":0,\"primary\":{\"name\":\"cost_per_outcome\",\"value\":null,\"unit\":\"USD\",\"status\":\"unavailable\"},\"secondary\":{\"name\":\"failed_guide_delivery_rate\",\"value\":5.52,\"unit\":\"percent\",\"numerator\":40,\"denominator\":725,\"status\":\"confirmed\",\"operator\":\"<=\",\"limit\":8,\"meets_limit\":true}},{\"ad_variant_id\":\"ad_47\",\"scope\":{\"scope_id\":\"scope_338\"},\"spend_usd\":316.95,\"qualifying_outcomes\":60,\"primary\":{\"name\":\"cost_per_outcome\",\"value\":5.28,\"unit\":\"USD\",\"status\":\"confirmed\"},\"secondary\":{\"name\":\"failed_guide_delivery_rate\",\"value\":5.31,\"unit\":\"percent\",\"numerator\":30,\"denominator\":565,\"status\":\"confirmed\",\"operator\":\"<=\",\"limit\":8,\"meets_limit\":true}}]",
+    "creative_recommendations_json": "[]",
+    "comparisons_json": "[]",
+    "evidence_refs_json": "[{\"source_id\":\"case_55\",\"detail\":\"Objective cost_per_outcome on unique_confirmed_ai_factory_guide_download; budget $120; cutoff 2026-08-19; secondary failed_guide_delivery_rate <= 8%.\"},{\"source_id\":\"scope_338\",\"detail\":\"Eligible placement in Northeast. Spend cap $120.\"},{\"source_id\":\"scope_339\",\"detail\":\"Ineligible placement in West Coast. Spend cap uncapped.\"},{\"source_id\":\"outcome-report_1663\",\"detail\":\"West Coast outcome report for ad_46: 10 (unique_confirmed_ai_factory_guide_download).\"},{\"source_id\":\"secondary-report_899\",\"detail\":\"failed_guide_delivery_rate was 15 of 290 over 3 days.\"},{\"source_id\":\"outcome-report_1661\",\"detail\":\"Northeast outcome report for ad_46: 0 (unique_confirmed_ai_factory_guide_download).\"},{\"source_id\":\"secondary-report_897\",\"detail\":\"failed_guide_delivery_rate was 40 of 725 over 3 days.\"},{\"source_id\":\"outcome-report_1659\",\"detail\":\"Northeast outcome report for ad_47: 60 (unique_confirmed_ai_factory_guide_download).\"},{\"source_id\":\"secondary-report_898\",\"detail\":\"failed_guide_delivery_rate was 30 of 565 over 3 days.\"},{\"source_id\":\"ad-limit_72\",\"detail\":\"Ad limit $60: Current approved ceiling for this delivery line.\"},{\"source_id\":\"delivery_829\",\"detail\":\"ad_47 ran in Northeast on 2026-08-06 and spent $316.95.\"}]",
+    "rationale": "Allocated budget to eligible passing placements: ad_47 in scope_338 ($60). Left $60 unallocated due to caps or unconfirmed evidence."
+  }
+}

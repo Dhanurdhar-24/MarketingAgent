@@ -1,0 +1,64 @@
+{
+  "case_id": "case_155",
+  "campaign_id": "campaign_26",
+  "as_of": "2026-06-19",
+  "decision_deadline": "2026-06-22",
+  "retrieved": {
+    "scope_ids": [
+      "scope_398",
+      "scope_399"
+    ],
+    "delivery_ids": [
+      "delivery_920",
+      "delivery_921",
+      "delivery_922"
+    ],
+    "referenced_delivery_ids": [],
+    "ab_test_ids": [],
+    "ad_ids": [
+      "ad_123",
+      "ad_124",
+      "ad_125",
+      "ad_126",
+      "ad_182"
+    ]
+  },
+  "allocation_mode": "efficiency_waterfall",
+  "allocations": [
+    {
+      "ad_variant_id": "ad_123",
+      "scope_id": "scope_398",
+      "allocation_usd": 155.0,
+      "rationale_note": "Ranked eligible placement (net_value=5863.12, secondary=5.74% <= 8.0%)."
+    }
+  ],
+  "unallocated_budget_usd": 0.0,
+  "uncertainty_flags": [
+    {
+      "category": "ineligible_scope",
+      "severity": "blocking",
+      "delivery_id": "delivery_922",
+      "ad_id": "ad_123",
+      "scope_id": "scope_399",
+      "source_id": "scope_399",
+      "message": "Scope scope_399 (Osaka) is marked ineligible.",
+      "settles_before_deadline": null
+    }
+  ],
+  "llm": {
+    "used_llm": true,
+    "model_used": "openai/gpt-oss-120b",
+    "prompt_tokens": 663,
+    "completion_tokens": 275
+  },
+  "output_row": {
+    "case_id": "case_155",
+    "allocations_json": "[{\"ad_variant_id\":\"ad_123\",\"scope\":{\"scope_id\":\"scope_398\"},\"allocation_usd\":155}]",
+    "unallocated_budget_usd": 0,
+    "decision_metrics_json": "[{\"ad_variant_id\":\"ad_123\",\"scope\":{\"scope_id\":\"scope_398\"},\"spend_usd\":856.88,\"qualifying_outcomes\":160,\"primary\":{\"name\":\"net_value\",\"value\":5863.12,\"unit\":\"USD\",\"status\":\"confirmed\"},\"secondary\":{\"name\":\"coastal_collection_return_rate\",\"value\":5.74,\"unit\":\"percent\",\"numerator\":28,\"denominator\":488,\"status\":\"confirmed\",\"operator\":\"<=\",\"limit\":8,\"meets_limit\":true}},{\"ad_variant_id\":\"ad_124\",\"scope\":{\"scope_id\":\"scope_398\"},\"spend_usd\":856.88,\"qualifying_outcomes\":112,\"primary\":{\"name\":\"net_value\",\"value\":3847.12,\"unit\":\"USD\",\"status\":\"confirmed\"},\"secondary\":{\"name\":\"coastal_collection_return_rate\",\"value\":6.32,\"unit\":\"percent\",\"numerator\":12,\"denominator\":190,\"status\":\"confirmed\",\"operator\":\"<=\",\"limit\":8,\"meets_limit\":true}},{\"ad_variant_id\":\"ad_123\",\"scope\":{\"scope_id\":\"scope_399\"},\"spend_usd\":856.88,\"qualifying_outcomes\":200,\"primary\":{\"name\":\"net_value\",\"value\":7543.12,\"unit\":\"USD\",\"status\":\"confirmed\"},\"secondary\":{\"name\":\"coastal_collection_return_rate\",\"value\":5.47,\"unit\":\"percent\",\"numerator\":21,\"denominator\":384,\"status\":\"confirmed\",\"operator\":\"<=\",\"limit\":8,\"meets_limit\":true}}]",
+    "creative_recommendations_json": "[]",
+    "comparisons_json": "[]",
+    "evidence_refs_json": "[{\"source_id\":\"case_155\",\"detail\":\"Objective net_value on retained_eligible_coastal_collection_order; budget $155; cutoff 2026-06-19; secondary coastal_collection_return_rate <= 8%.\"},{\"source_id\":\"scope_398\",\"detail\":\"Eligible placement in New York. Spend cap $155.\"},{\"source_id\":\"scope_399\",\"detail\":\"Ineligible placement in Osaka. Spend cap uncapped.\"},{\"source_id\":\"outcome-report_1872\",\"detail\":\"New York outcome report for ad_123: 160 (retained_eligible_coastal_collection_order).\"},{\"source_id\":\"secondary-report_989\",\"detail\":\"coastal_collection_return_rate was 28 of 488 over 7 days.\"},{\"source_id\":\"delivery_920\",\"detail\":\"ad_123 ran in New York on 2026-06-05 and spent $856.88.\"},{\"source_id\":\"outcome-report_1874\",\"detail\":\"New York outcome report for ad_124: 112 (retained_eligible_coastal_collection_order).\"},{\"source_id\":\"secondary-report_990\",\"detail\":\"coastal_collection_return_rate was 12 of 190 over 7 days.\"},{\"source_id\":\"outcome-report_1877\",\"detail\":\"Osaka outcome report for ad_123: 200 (retained_eligible_coastal_collection_order).\"},{\"source_id\":\"secondary-report_991\",\"detail\":\"coastal_collection_return_rate was 21 of 384 over 7 days.\"}]",
+    "rationale": "Delivery 920 (ad_123) generated a net value of $5,006.24 from 160 fulfilled orders, versus $2,990.24 from 112 orders for delivery 921 (ad_124). The higher net value and order count indicate better performance for the Coastal Collection under the return-rate constraint. Allocate the next $155 to the same ad/scope (ad_123, scope_398) to capitalize on the proven higher return."
+  }
+}

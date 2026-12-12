@@ -1,0 +1,85 @@
+{
+  "case_id": "case_389",
+  "campaign_id": "campaign_12",
+  "as_of": "2026-01-15",
+  "decision_deadline": "2026-01-19",
+  "retrieved": {
+    "scope_ids": [
+      "scope_527",
+      "scope_528"
+    ],
+    "delivery_ids": [
+      "delivery_1116",
+      "delivery_1117",
+      "delivery_1118"
+    ],
+    "referenced_delivery_ids": [],
+    "ab_test_ids": [],
+    "ad_ids": [
+      "ad_160",
+      "ad_161",
+      "ad_54",
+      "ad_55",
+      "ad_56",
+      "ad_57"
+    ]
+  },
+  "allocation_mode": "efficiency_waterfall",
+  "allocations": [
+    {
+      "ad_variant_id": "ad_54",
+      "scope_id": "scope_527",
+      "allocation_usd": 130.0,
+      "rationale_note": "Ranked eligible placement (cost_per_outcome=4.17, secondary=75.0% >= 75.0%)."
+    }
+  ],
+  "unallocated_budget_usd": 0.0,
+  "uncertainty_flags": [
+    {
+      "category": "near_limit",
+      "severity": "info",
+      "delivery_id": "delivery_1116",
+      "ad_id": "ad_54",
+      "scope_id": "scope_527",
+      "source_id": "secondary-report_2509",
+      "message": "ad_54 in scope_527 passes at 75.0% (60/80), but a 1-event shift moves it to 73.75% (breaches 75.0%).",
+      "settles_before_deadline": null
+    },
+    {
+      "category": "ineligible_scope",
+      "severity": "blocking",
+      "delivery_id": "delivery_1118",
+      "ad_id": "ad_54",
+      "scope_id": "scope_528",
+      "source_id": "scope_528",
+      "message": "Scope scope_528 (Singapore) is marked ineligible.",
+      "settles_before_deadline": null
+    },
+    {
+      "category": "unavailable_metric",
+      "severity": "blocking",
+      "delivery_id": "delivery_1118",
+      "ad_id": "ad_54",
+      "scope_id": "scope_528",
+      "source_id": "delivery_1118",
+      "message": "Secondary metric target_company_share_of_booked_demos is unavailable for ad_54.",
+      "settles_before_deadline": null
+    }
+  ],
+  "llm": {
+    "used_llm": false,
+    "model_used": null,
+    "prompt_tokens": 0,
+    "completion_tokens": 0
+  },
+  "output_row": {
+    "case_id": "case_389",
+    "allocations_json": "[{\"ad_variant_id\":\"ad_54\",\"scope\":{\"scope_id\":\"scope_527\"},\"allocation_usd\":130}]",
+    "unallocated_budget_usd": 0,
+    "decision_metrics_json": "[{\"ad_variant_id\":\"ad_54\",\"scope\":{\"scope_id\":\"scope_527\"},\"spend_usd\":187.77,\"qualifying_outcomes\":45,\"primary\":{\"name\":\"cost_per_outcome\",\"value\":4.17,\"unit\":\"USD\",\"status\":\"confirmed\"},\"secondary\":{\"name\":\"target_company_share_of_booked_demos\",\"value\":75.0,\"unit\":\"percent\",\"numerator\":60,\"denominator\":80,\"status\":\"confirmed\",\"operator\":\">=\",\"limit\":75,\"meets_limit\":true}},{\"ad_variant_id\":\"ad_55\",\"scope\":{\"scope_id\":\"scope_527\"},\"spend_usd\":187.77,\"qualifying_outcomes\":57,\"primary\":{\"name\":\"cost_per_outcome\",\"value\":3.29,\"unit\":\"USD\",\"status\":\"confirmed\"},\"secondary\":{\"name\":\"target_company_share_of_booked_demos\",\"value\":72.0,\"unit\":\"percent\",\"numerator\":72,\"denominator\":100,\"status\":\"confirmed\",\"operator\":\">=\",\"limit\":75,\"meets_limit\":false}},{\"ad_variant_id\":\"ad_54\",\"scope\":{\"scope_id\":\"scope_528\"},\"spend_usd\":187.77,\"qualifying_outcomes\":90,\"primary\":{\"name\":\"cost_per_outcome\",\"value\":2.09,\"unit\":\"USD\",\"status\":\"confirmed\"},\"secondary\":{\"name\":\"target_company_share_of_booked_demos\",\"value\":null,\"unit\":\"percent\",\"numerator\":null,\"denominator\":0,\"status\":\"unavailable\",\"operator\":\">=\",\"limit\":75,\"meets_limit\":null}}]",
+    "creative_recommendations_json": "[]",
+    "comparisons_json": "[]",
+    "evidence_refs_json": "[{\"source_id\":\"case_389\",\"detail\":\"Objective cost_per_outcome on attended_qualified_token_spend_demo; budget $130; cutoff 2026-01-15; secondary target_company_share_of_booked_demos >= 75%.\"},{\"source_id\":\"scope_527\",\"detail\":\"Eligible placement in Northeast. Spend cap $130.\"},{\"source_id\":\"scope_528\",\"detail\":\"Ineligible placement in Singapore. Spend cap uncapped.\"},{\"source_id\":\"outcome-report_2327\",\"detail\":\"Northeast outcome report for ad_54: 45 (attended_qualified_token_spend_demo).\"},{\"source_id\":\"secondary-report_2509\",\"detail\":\"target_company_share_of_booked_demos was 60 of 80 over 7 days.\"},{\"source_id\":\"delivery_1116\",\"detail\":\"ad_54 ran in Northeast on 2026-01-01 and spent $187.77.\"},{\"source_id\":\"outcome-report_2326\",\"detail\":\"Northeast outcome report for ad_55: 57 (attended_qualified_token_spend_demo).\"},{\"source_id\":\"secondary-report_2510\",\"detail\":\"target_company_share_of_booked_demos was 72 of 100 over 7 days.\"},{\"source_id\":\"outcome-report_2329\",\"detail\":\"Singapore outcome report for ad_54: 90 (attended_qualified_token_spend_demo).\"}]",
+    "rationale": "Allocated budget to eligible passing placements: ad_54 in scope_527 ($130)."
+  }
+}

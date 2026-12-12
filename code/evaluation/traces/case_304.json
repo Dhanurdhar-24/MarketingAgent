@@ -1,0 +1,64 @@
+{
+  "case_id": "case_304",
+  "campaign_id": "campaign_26",
+  "as_of": "2026-06-19",
+  "decision_deadline": "2026-06-22",
+  "retrieved": {
+    "scope_ids": [
+      "scope_1227",
+      "scope_1228"
+    ],
+    "delivery_ids": [
+      "delivery_2165",
+      "delivery_2163",
+      "delivery_2164"
+    ],
+    "referenced_delivery_ids": [],
+    "ab_test_ids": [],
+    "ad_ids": [
+      "ad_123",
+      "ad_124",
+      "ad_125",
+      "ad_126",
+      "ad_182"
+    ]
+  },
+  "allocation_mode": "efficiency_waterfall",
+  "allocations": [
+    {
+      "ad_variant_id": "ad_124",
+      "scope_id": "scope_1227",
+      "allocation_usd": 155.0,
+      "rationale_note": "Ranked eligible placement (net_value=3132.78, secondary=4.84% <= 8.0%)."
+    }
+  ],
+  "unallocated_budget_usd": 0.0,
+  "uncertainty_flags": [
+    {
+      "category": "ineligible_scope",
+      "severity": "blocking",
+      "delivery_id": "delivery_2165",
+      "ad_id": "ad_126",
+      "scope_id": "scope_1228",
+      "source_id": "scope_1228",
+      "message": "Scope scope_1228 (Massachusetts) is marked ineligible.",
+      "settles_before_deadline": null
+    }
+  ],
+  "llm": {
+    "used_llm": true,
+    "model_used": "openai/gpt-oss-120b",
+    "prompt_tokens": 786,
+    "completion_tokens": 304
+  },
+  "output_row": {
+    "case_id": "case_304",
+    "allocations_json": "[{\"ad_variant_id\":\"ad_124\",\"scope\":{\"scope_id\":\"scope_1227\"},\"allocation_usd\":155}]",
+    "unallocated_budget_usd": 0,
+    "decision_metrics_json": "[{\"ad_variant_id\":\"ad_126\",\"scope\":{\"scope_id\":\"scope_1228\"},\"spend_usd\":426.72,\"qualifying_outcomes\":120,\"primary\":{\"name\":\"net_value\",\"value\":4613.28,\"unit\":\"USD\",\"status\":\"confirmed\"},\"secondary\":{\"name\":\"coastal_collection_return_rate\",\"value\":5.65,\"unit\":\"percent\",\"numerator\":42,\"denominator\":744,\"status\":\"confirmed\",\"operator\":\"<=\",\"limit\":8,\"meets_limit\":true}},{\"ad_variant_id\":\"ad_123\",\"scope\":{\"scope_id\":\"scope_1227\"},\"spend_usd\":395.22,\"qualifying_outcomes\":84,\"primary\":{\"name\":\"net_value\",\"value\":3132.78,\"unit\":\"USD\",\"status\":\"confirmed\"},\"secondary\":{\"name\":\"coastal_collection_return_rate\",\"value\":5.0,\"unit\":\"percent\",\"numerator\":18,\"denominator\":360,\"status\":\"confirmed\",\"operator\":\"<=\",\"limit\":8,\"meets_limit\":true}},{\"ad_variant_id\":\"ad_124\",\"scope\":{\"scope_id\":\"scope_1227\"},\"spend_usd\":395.22,\"qualifying_outcomes\":84,\"primary\":{\"name\":\"net_value\",\"value\":3132.78,\"unit\":\"USD\",\"status\":\"confirmed\"},\"secondary\":{\"name\":\"coastal_collection_return_rate\",\"value\":4.84,\"unit\":\"percent\",\"numerator\":15,\"denominator\":310,\"status\":\"confirmed\",\"operator\":\"<=\",\"limit\":8,\"meets_limit\":true}}]",
+    "creative_recommendations_json": "[]",
+    "comparisons_json": "[]",
+    "evidence_refs_json": "[{\"source_id\":\"case_304\",\"detail\":\"Objective net_value on retained_eligible_coastal_collection_order; budget $155; cutoff 2026-06-19; secondary coastal_collection_return_rate <= 8%.\"},{\"source_id\":\"scope_1227\",\"detail\":\"Eligible placement in New York. Spend cap $155.\"},{\"source_id\":\"scope_1228\",\"detail\":\"Ineligible placement in Massachusetts. Spend cap uncapped.\"},{\"source_id\":\"outcome-report_4548\",\"detail\":\"Massachusetts outcome report for ad_126: 120 (retained_eligible_coastal_collection_order).\"},{\"source_id\":\"secondary-report_2205\",\"detail\":\"coastal_collection_return_rate was 42 of 744 over 7 days.\"},{\"source_id\":\"outcome-report_4544\",\"detail\":\"New York outcome report for ad_123: 84 (retained_eligible_coastal_collection_order).\"},{\"source_id\":\"secondary-report_2203\",\"detail\":\"coastal_collection_return_rate was 18 of 360 over 7 days.\"},{\"source_id\":\"outcome-report_4546\",\"detail\":\"New York outcome report for ad_124: 84 (retained_eligible_coastal_collection_order).\"},{\"source_id\":\"secondary-report_2204\",\"detail\":\"coastal_collection_return_rate was 15 of 310 over 7 days.\"},{\"source_id\":\"delivery_2164\",\"detail\":\"ad_124 ran in New York on 2026-06-07 and spent $395.22.\"}]",
+    "rationale": "Ad 124 is the only ad with allocated budget and meets the placement requirement (QuietComfort Coastal Collection). Keeping the existing copy and CTA preserves the brand message, while inserting real‑time SKU availability could boost urgency. Evidence on actual stock levels and fulfillment rates would confirm the impact of the added availability line."
+  }
+}

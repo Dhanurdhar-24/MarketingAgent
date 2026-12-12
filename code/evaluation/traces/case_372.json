@@ -1,0 +1,102 @@
+{
+  "case_id": "case_372",
+  "campaign_id": "campaign_25",
+  "as_of": "2026-07-17",
+  "decision_deadline": "2026-07-20",
+  "retrieved": {
+    "scope_ids": [
+      "scope_885",
+      "scope_886",
+      "scope_887"
+    ],
+    "delivery_ids": [
+      "delivery_1670",
+      "delivery_1671",
+      "delivery_1672",
+      "delivery_1673",
+      "delivery_1674",
+      "delivery_1675"
+    ],
+    "referenced_delivery_ids": [],
+    "ab_test_ids": [],
+    "ad_ids": [
+      "ad_117",
+      "ad_118",
+      "ad_119",
+      "ad_120",
+      "ad_121",
+      "ad_122",
+      "ad_181",
+      "ad_200",
+      "ad_201"
+    ]
+  },
+  "allocation_mode": "efficiency_waterfall",
+  "allocations": [
+    {
+      "ad_variant_id": "ad_118",
+      "scope_id": "scope_886",
+      "allocation_usd": 150.0,
+      "rationale_note": "Ranked eligible placement (cost_per_outcome=4.69, secondary=6.0% <= 10.0%)."
+    }
+  ],
+  "unallocated_budget_usd": 0.0,
+  "uncertainty_flags": [
+    {
+      "category": "ineligible_scope",
+      "severity": "blocking",
+      "delivery_id": "delivery_1670",
+      "ad_id": "ad_117",
+      "scope_id": "scope_885",
+      "source_id": "scope_885",
+      "message": "Scope scope_885 (California) is marked ineligible.",
+      "settles_before_deadline": null
+    },
+    {
+      "category": "ineligible_scope",
+      "severity": "blocking",
+      "delivery_id": "delivery_1671",
+      "ad_id": "ad_118",
+      "scope_id": "scope_885",
+      "source_id": "scope_885",
+      "message": "Scope scope_885 (California) is marked ineligible.",
+      "settles_before_deadline": null
+    },
+    {
+      "category": "ineligible_scope",
+      "severity": "blocking",
+      "delivery_id": "delivery_1674",
+      "ad_id": "ad_117",
+      "scope_id": "scope_887",
+      "source_id": "scope_887",
+      "message": "Scope scope_887 (Florida) is marked ineligible.",
+      "settles_before_deadline": null
+    },
+    {
+      "category": "ineligible_scope",
+      "severity": "blocking",
+      "delivery_id": "delivery_1675",
+      "ad_id": "ad_118",
+      "scope_id": "scope_887",
+      "source_id": "scope_887",
+      "message": "Scope scope_887 (Florida) is marked ineligible.",
+      "settles_before_deadline": null
+    }
+  ],
+  "llm": {
+    "used_llm": true,
+    "model_used": "openai/gpt-oss-120b",
+    "prompt_tokens": 1487,
+    "completion_tokens": 323
+  },
+  "output_row": {
+    "case_id": "case_372",
+    "allocations_json": "[{\"ad_variant_id\":\"ad_118\",\"scope\":{\"scope_id\":\"scope_886\"},\"allocation_usd\":150}]",
+    "unallocated_budget_usd": 0,
+    "decision_metrics_json": "[{\"ad_variant_id\":\"ad_117\",\"scope\":{\"scope_id\":\"scope_885\"},\"spend_usd\":979.77,\"qualifying_outcomes\":165,\"primary\":{\"name\":\"cost_per_outcome\",\"value\":5.94,\"unit\":\"USD\",\"status\":\"confirmed\"},\"secondary\":{\"name\":\"eligible_soundgear_clips_return_rate\",\"value\":7.62,\"unit\":\"percent\",\"numerator\":56,\"denominator\":735,\"status\":\"confirmed\",\"operator\":\"<=\",\"limit\":10,\"meets_limit\":true}},{\"ad_variant_id\":\"ad_118\",\"scope\":{\"scope_id\":\"scope_885\"},\"spend_usd\":979.77,\"qualifying_outcomes\":77,\"primary\":{\"name\":\"cost_per_outcome\",\"value\":12.72,\"unit\":\"USD\",\"status\":\"confirmed\"},\"secondary\":{\"name\":\"eligible_soundgear_clips_return_rate\",\"value\":8.24,\"unit\":\"percent\",\"numerator\":63,\"denominator\":765,\"status\":\"confirmed\",\"operator\":\"<=\",\"limit\":10,\"meets_limit\":true}},{\"ad_variant_id\":\"ad_117\",\"scope\":{\"scope_id\":\"scope_886\"},\"spend_usd\":979.77,\"qualifying_outcomes\":66,\"primary\":{\"name\":\"cost_per_outcome\",\"value\":14.84,\"unit\":\"USD\",\"status\":\"confirmed\"},\"secondary\":{\"name\":\"eligible_soundgear_clips_return_rate\",\"value\":8.11,\"unit\":\"percent\",\"numerator\":33,\"denominator\":407,\"status\":\"confirmed\",\"operator\":\"<=\",\"limit\":10,\"meets_limit\":true}},{\"ad_variant_id\":\"ad_118\",\"scope\":{\"scope_id\":\"scope_886\"},\"spend_usd\":979.77,\"qualifying_outcomes\":209,\"primary\":{\"name\":\"cost_per_outcome\",\"value\":4.69,\"unit\":\"USD\",\"status\":\"confirmed\"},\"secondary\":{\"name\":\"eligible_soundgear_clips_return_rate\",\"value\":6.0,\"unit\":\"percent\",\"numerator\":33,\"denominator\":550,\"status\":\"confirmed\",\"operator\":\"<=\",\"limit\":10,\"meets_limit\":true}},{\"ad_variant_id\":\"ad_117\",\"scope\":{\"scope_id\":\"scope_887\"},\"spend_usd\":2612.61,\"qualifying_outcomes\":198,\"primary\":{\"name\":\"cost_per_outcome\",\"value\":13.2,\"unit\":\"USD\",\"status\":\"confirmed\"},\"secondary\":{\"name\":\"eligible_soundgear_clips_return_rate\",\"value\":5.13,\"unit\":\"percent\",\"numerator\":22,\"denominator\":429,\"status\":\"confirmed\",\"operator\":\"<=\",\"limit\":10,\"meets_limit\":true}},{\"ad_variant_id\":\"ad_118\",\"scope\":{\"scope_id\":\"scope_887\"},\"spend_usd\":1850.64,\"qualifying_outcomes\":297,\"primary\":{\"name\":\"cost_per_outcome\",\"value\":6.23,\"unit\":\"USD\",\"status\":\"confirmed\"},\"secondary\":{\"name\":\"eligible_soundgear_clips_return_rate\",\"value\":7.43,\"unit\":\"percent\",\"numerator\":110,\"denominator\":1480,\"status\":\"confirmed\",\"operator\":\"<=\",\"limit\":10,\"meets_limit\":true}}]",
+    "creative_recommendations_json": "[]",
+    "comparisons_json": "[]",
+    "evidence_refs_json": "[{\"source_id\":\"case_372\",\"detail\":\"Objective cost_per_outcome on retained_eligible_soundgear_clips_order; budget $150; cutoff 2026-07-17; secondary eligible_soundgear_clips_return_rate <= 10%.\"},{\"source_id\":\"scope_885\",\"detail\":\"Ineligible placement in California. Spend cap uncapped.\"},{\"source_id\":\"scope_886\",\"detail\":\"Eligible placement in California. Spend cap $150.\"},{\"source_id\":\"scope_887\",\"detail\":\"Ineligible placement in Florida. Spend cap uncapped.\"},{\"source_id\":\"outcome-report_3511\",\"detail\":\"California outcome report for ad_117: 165 (retained_eligible_soundgear_clips_order).\"},{\"source_id\":\"secondary-report_1739\",\"detail\":\"eligible_soundgear_clips_return_rate was 56 of 735 over 7 days.\"},{\"source_id\":\"outcome-report_3513\",\"detail\":\"California outcome report for ad_118: 77 (retained_eligible_soundgear_clips_order).\"},{\"source_id\":\"secondary-report_1740\",\"detail\":\"eligible_soundgear_clips_return_rate was 63 of 765 over 7 days.\"},{\"source_id\":\"outcome-report_3515\",\"detail\":\"California outcome report for ad_117: 66 (retained_eligible_soundgear_clips_order).\"},{\"source_id\":\"secondary-report_1741\",\"detail\":\"eligible_soundgear_clips_return_rate was 33 of 407 over 7 days.\"},{\"source_id\":\"outcome-report_3517\",\"detail\":\"California outcome report for ad_118: 209 (retained_eligible_soundgear_clips_order).\"},{\"source_id\":\"secondary-report_1742\",\"detail\":\"eligible_soundgear_clips_return_rate was 33 of 550 over 7 days.\"},{\"source_id\":\"delivery_1673\",\"detail\":\"ad_118 ran in California on 2026-02-12 and spent $979.77.\"},{\"source_id\":\"outcome-report_3519\",\"detail\":\"Florida outcome report for ad_117: 198 (retained_eligible_soundgear_clips_order).\"},{\"source_id\":\"secondary-report_1743\",\"detail\":\"eligible_soundgear_clips_return_rate was 22 of 429 over 7 days.\"},{\"source_id\":\"outcome-report_3521\",\"detail\":\"Florida outcome report for ad_118: 297 (retained_eligible_soundgear_clips_order).\"},{\"source_id\":\"secondary-report_1744\",\"detail\":\"eligible_soundgear_clips_return_rate was 110 of 1480 over 7 days.\"}]",
+    "rationale": "Only deliveries 1672 and 1673 meet the eligibility constraint (eligible_soundgear_clips_return_rate <= 10%). Delivery 1673 (ad_118, scope_886, CA) delivers the cheapest qualified outcome at $4.69 per retained Soundgear Clips order, far better than delivery 1672 ($14.84). Allocating the remaining $150 budget to this line maximizes efficient qualified delivery."
+  }
+}

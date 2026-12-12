@@ -1,0 +1,73 @@
+{
+  "case_id": "case_121",
+  "campaign_id": "campaign_20",
+  "as_of": "2026-09-23",
+  "decision_deadline": "2026-09-26",
+  "retrieved": {
+    "scope_ids": [
+      "scope_319",
+      "scope_320"
+    ],
+    "delivery_ids": [
+      "delivery_798",
+      "delivery_799",
+      "delivery_800"
+    ],
+    "referenced_delivery_ids": [],
+    "ab_test_ids": [],
+    "ad_ids": [
+      "ad_173",
+      "ad_218",
+      "ad_219",
+      "ad_92",
+      "ad_93",
+      "ad_94",
+      "ad_95",
+      "ad_96"
+    ]
+  },
+  "allocation_mode": "efficiency_waterfall",
+  "allocations": [
+    {
+      "ad_variant_id": "ad_92",
+      "scope_id": "scope_319",
+      "allocation_usd": 52.0,
+      "rationale_note": "Ranked eligible placement (cost_per_outcome=3.54, secondary=7.55% <= 10.0%)."
+    },
+    {
+      "ad_variant_id": "ad_93",
+      "scope_id": "scope_320",
+      "allocation_usd": 70.0,
+      "rationale_note": "Ranked eligible placement (cost_per_outcome=4.84, secondary=8.16% <= 10.0%)."
+    }
+  ],
+  "unallocated_budget_usd": 62.0,
+  "uncertainty_flags": [
+    {
+      "category": "near_limit",
+      "severity": "info",
+      "delivery_id": "delivery_799",
+      "ad_id": "ad_93",
+      "scope_id": "scope_320",
+      "source_id": "secondary-report_868",
+      "message": "ad_93 in scope_320 passes at 8.16% (4/49), but a 1-event shift moves it to 10.2% (breaches 10.0%).",
+      "settles_before_deadline": null
+    }
+  ],
+  "llm": {
+    "used_llm": true,
+    "model_used": "openai/gpt-oss-120b",
+    "prompt_tokens": 1654,
+    "completion_tokens": 835
+  },
+  "output_row": {
+    "case_id": "case_121",
+    "allocations_json": "[{\"ad_variant_id\":\"ad_92\",\"scope\":{\"scope_id\":\"scope_319\"},\"allocation_usd\":52},{\"ad_variant_id\":\"ad_93\",\"scope\":{\"scope_id\":\"scope_320\"},\"allocation_usd\":70}]",
+    "unallocated_budget_usd": 62,
+    "decision_metrics_json": "[{\"ad_variant_id\":\"ad_92\",\"scope\":{\"scope_id\":\"scope_319\"},\"spend_usd\":92,\"qualifying_outcomes\":26,\"primary\":{\"name\":\"cost_per_outcome\",\"value\":3.54,\"unit\":\"USD\",\"status\":\"confirmed\"},\"secondary\":{\"name\":\"eligible_air_monarch_iv_return_rate\",\"value\":7.55,\"unit\":\"percent\",\"numerator\":4,\"denominator\":53,\"status\":\"confirmed\",\"operator\":\"<=\",\"limit\":10,\"meets_limit\":true}},{\"ad_variant_id\":\"ad_93\",\"scope\":{\"scope_id\":\"scope_320\"},\"spend_usd\":92,\"qualifying_outcomes\":19,\"primary\":{\"name\":\"cost_per_outcome\",\"value\":4.84,\"unit\":\"USD\",\"status\":\"confirmed\"},\"secondary\":{\"name\":\"eligible_air_monarch_iv_return_rate\",\"value\":8.16,\"unit\":\"percent\",\"numerator\":4,\"denominator\":49,\"status\":\"confirmed\",\"operator\":\"<=\",\"limit\":10,\"meets_limit\":true}},{\"ad_variant_id\":\"ad_93\",\"scope\":{\"scope_id\":\"scope_319\"},\"spend_usd\":92,\"qualifying_outcomes\":33,\"primary\":{\"name\":\"cost_per_outcome\",\"value\":2.79,\"unit\":\"USD\",\"status\":\"confirmed\"},\"secondary\":{\"name\":\"eligible_air_monarch_iv_return_rate\",\"value\":13.11,\"unit\":\"percent\",\"numerator\":8,\"denominator\":61,\"status\":\"confirmed\",\"operator\":\"<=\",\"limit\":10,\"meets_limit\":false}}]",
+    "creative_recommendations_json": "[]",
+    "comparisons_json": "[{\"status\":\"proposed\",\"comparison_id\":null,\"arms\":[\"{'name': 'control', 'description': 'Current creatives (ad_92, ad_93) with size cue only at checkout.'}\",\"{'name': 'treatment', 'description': 'Creatives modified to show size availability immediately on the landing page.'}\"],\"varied\":[\"timing of size cue (pre‑checkout vs checkout)\"],\"held_fixed\":[\"copy, CTA wording, visual layout aside from size cue element\"],\"decision_rule\":\"Switch to treatment if cost_per_outcome improves by ≥10% or first‑purchase conversion rises ≥5pp while staying ≤10% return rate.\",\"estimated_cost_usd\":60.0,\"available_for_test_usd\":62.0,\"fits_budget\":true,\"fits_deadline\":true}]",
+    "evidence_refs_json": "[{\"source_id\":\"case_121\",\"detail\":\"Objective cost_per_outcome on retained_eligible_air_monarch_iv_order; budget $184; cutoff 2026-09-23; secondary eligible_air_monarch_iv_return_rate <= 10%.\"},{\"source_id\":\"scope_319\",\"detail\":\"Eligible placement in California. Spend cap $91.\"},{\"source_id\":\"scope_320\",\"detail\":\"Eligible placement in New York. Spend cap $70.\"},{\"source_id\":\"outcome-report_1595\",\"detail\":\"California outcome report for ad_92: 26 (retained_eligible_air_monarch_iv_order).\"},{\"source_id\":\"secondary-report_867\",\"detail\":\"eligible_air_monarch_iv_return_rate was 4 of 53 over 7 days.\"},{\"source_id\":\"ad-limit_58\",\"detail\":\"Ad limit $52: Signed placement clearance for the current rollout.\"},{\"source_id\":\"delivery_798\",\"detail\":\"ad_92 ran in California on 2026-09-11 and spent $92.\"},{\"source_id\":\"outcome-report_1597\",\"detail\":\"New York outcome report for ad_93: 19 (retained_eligible_air_monarch_iv_order).\"},{\"source_id\":\"secondary-report_868\",\"detail\":\"eligible_air_monarch_iv_return_rate was 4 of 49 over 7 days.\"},{\"source_id\":\"delivery_799\",\"detail\":\"ad_93 ran in New York on 2026-09-11 and spent $92.\"},{\"source_id\":\"outcome-report_1599\",\"detail\":\"California outcome report for ad_93: 33 (retained_eligible_air_monarch_iv_order).\"},{\"source_id\":\"secondary-report_869\",\"detail\":\"eligible_air_monarch_iv_return_rate was 8 of 61 over 7 days.\"}]",
+    "rationale": "A two‑arm A/B test adding an early size cue costs $60, which fits the $62 unallocated budget and meets the 2026‑09‑26 deadline. The test leverages existing rollout caps in CA and NY and will be funded from the mature evidence pool. Evidence of a near‑limit return rate for ad_93 would prompt a switch only if the treatment improves outcomes without exceeding the 10% return threshold."
+  }
+}

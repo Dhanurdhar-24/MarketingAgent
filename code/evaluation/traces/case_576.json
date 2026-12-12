@@ -1,0 +1,65 @@
+{
+  "case_id": "case_576",
+  "campaign_id": "campaign_13",
+  "as_of": "2026-04-08",
+  "decision_deadline": "2026-04-11",
+  "retrieved": {
+    "scope_ids": [
+      "scope_1031",
+      "scope_1032"
+    ],
+    "delivery_ids": [
+      "delivery_1880",
+      "delivery_1881"
+    ],
+    "referenced_delivery_ids": [],
+    "ab_test_ids": [],
+    "ad_ids": [
+      "ad_162",
+      "ad_163",
+      "ad_58",
+      "ad_59",
+      "ad_60",
+      "ad_61",
+      "ad_62"
+    ]
+  },
+  "allocation_mode": "efficiency_waterfall",
+  "allocations": [
+    {
+      "ad_variant_id": "ad_61",
+      "scope_id": "scope_1032",
+      "allocation_usd": 67.0,
+      "rationale_note": "Ranked eligible placement (cost_per_outcome=7.17, secondary=9.21% <= 12.0%)."
+    }
+  ],
+  "unallocated_budget_usd": 68.0,
+  "uncertainty_flags": [
+    {
+      "category": "zero_cap",
+      "severity": "blocking",
+      "delivery_id": "delivery_1880",
+      "ad_id": "ad_58",
+      "scope_id": "scope_1031",
+      "source_id": "ad-limit_453",
+      "message": "Ad ad_58 in scope_1031 has $0 cap: Updated operations approval for workspaces that can connect both assigned test channels. Availability is local and cannot be transferred.",
+      "settles_before_deadline": null
+    }
+  ],
+  "llm": {
+    "used_llm": false,
+    "model_used": null,
+    "prompt_tokens": 0,
+    "completion_tokens": 0
+  },
+  "output_row": {
+    "case_id": "case_576",
+    "allocations_json": "[{\"ad_variant_id\":\"ad_61\",\"scope\":{\"scope_id\":\"scope_1032\"},\"allocation_usd\":67}]",
+    "unallocated_budget_usd": 68,
+    "decision_metrics_json": "[{\"ad_variant_id\":\"ad_58\",\"scope\":{\"scope_id\":\"scope_1031\"},\"spend_usd\":465.85,\"qualifying_outcomes\":95,\"primary\":{\"name\":\"cost_per_outcome\",\"value\":4.9,\"unit\":\"USD\",\"status\":\"confirmed\"},\"secondary\":{\"name\":\"two_channel_publication_failure_rate\",\"value\":8.75,\"unit\":\"percent\",\"numerator\":35,\"denominator\":400,\"status\":\"confirmed\",\"operator\":\"<=\",\"limit\":12,\"meets_limit\":true}},{\"ad_variant_id\":\"ad_61\",\"scope\":{\"scope_id\":\"scope_1032\"},\"spend_usd\":465.85,\"qualifying_outcomes\":65,\"primary\":{\"name\":\"cost_per_outcome\",\"value\":7.17,\"unit\":\"USD\",\"status\":\"confirmed\"},\"secondary\":{\"name\":\"two_channel_publication_failure_rate\",\"value\":9.21,\"unit\":\"percent\",\"numerator\":35,\"denominator\":380,\"status\":\"confirmed\",\"operator\":\"<=\",\"limit\":12,\"meets_limit\":true}}]",
+    "creative_recommendations_json": "[]",
+    "comparisons_json": "[]",
+    "evidence_refs_json": "[{\"source_id\":\"case_576\",\"detail\":\"Objective cost_per_outcome on first_confirmed_two_channel_cross_post; budget $135; cutoff 2026-04-08; secondary two_channel_publication_failure_rate <= 12%.\"},{\"source_id\":\"scope_1031\",\"detail\":\"Eligible placement in US Eastern. Spend cap $135.\"},{\"source_id\":\"scope_1032\",\"detail\":\"Eligible placement in US Pacific. Spend cap $135.\"},{\"source_id\":\"outcome-report_3953\",\"detail\":\"US Eastern outcome report for ad_58: 95 (first_confirmed_two_channel_cross_post).\"},{\"source_id\":\"secondary-report_1949\",\"detail\":\"two_channel_publication_failure_rate was 35 of 400 over 3 days.\"},{\"source_id\":\"ad-limit_453\",\"detail\":\"Ad limit $0: Updated operations approval for workspaces that can connect both assigned test channels. Availability is local and cannot be transferred.\"},{\"source_id\":\"outcome-report_3955\",\"detail\":\"US Pacific outcome report for ad_61: 65 (first_confirmed_two_channel_cross_post).\"},{\"source_id\":\"secondary-report_1950\",\"detail\":\"two_channel_publication_failure_rate was 35 of 380 over 3 days.\"},{\"source_id\":\"ad-limit_455\",\"detail\":\"Ad limit $67: Approved local backup capacity.\"},{\"source_id\":\"delivery_1881\",\"detail\":\"ad_61 ran in US Pacific on 2025-08-09 and spent $465.85.\"}]",
+    "rationale": "Allocated budget to eligible passing placements: ad_61 in scope_1032 ($67). Left $68 unallocated due to caps or unconfirmed evidence."
+  }
+}

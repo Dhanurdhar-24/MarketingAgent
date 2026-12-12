@@ -1,0 +1,62 @@
+{
+  "case_id": "case_545",
+  "campaign_id": "campaign_21",
+  "as_of": "2026-10-14",
+  "decision_deadline": "2026-10-18",
+  "retrieved": {
+    "scope_ids": [
+      "scope_608"
+    ],
+    "delivery_ids": [
+      "delivery_1240",
+      "delivery_1241"
+    ],
+    "referenced_delivery_ids": [],
+    "ab_test_ids": [],
+    "ad_ids": [
+      "ad_100",
+      "ad_174",
+      "ad_97",
+      "ad_98",
+      "ad_99"
+    ]
+  },
+  "allocation_mode": "efficiency_waterfall",
+  "allocations": [
+    {
+      "ad_variant_id": "ad_98",
+      "scope_id": "scope_608",
+      "allocation_usd": 65.0,
+      "rationale_note": "Ranked eligible placement (cost_per_outcome=10.79, secondary=7.95% <= 10.0%)."
+    }
+  ],
+  "unallocated_budget_usd": 65.0,
+  "uncertainty_flags": [
+    {
+      "category": "pending_outcome",
+      "severity": "blocking",
+      "delivery_id": "delivery_1240",
+      "ad_id": "ad_97",
+      "scope_id": "scope_608",
+      "source_id": "outcome-report_2601",
+      "message": "Primary outcome for ad_97 in scope_608 is pending (expected 2026-10-19).",
+      "settles_before_deadline": false
+    }
+  ],
+  "llm": {
+    "used_llm": false,
+    "model_used": null,
+    "prompt_tokens": 0,
+    "completion_tokens": 0
+  },
+  "output_row": {
+    "case_id": "case_545",
+    "allocations_json": "[{\"ad_variant_id\":\"ad_98\",\"scope\":{\"scope_id\":\"scope_608\"},\"allocation_usd\":65}]",
+    "unallocated_budget_usd": 65,
+    "decision_metrics_json": "[{\"ad_variant_id\":\"ad_97\",\"scope\":{\"scope_id\":\"scope_608\"},\"spend_usd\":118.68,\"qualifying_outcomes\":null,\"primary\":{\"name\":\"cost_per_outcome\",\"value\":null,\"unit\":\"USD\",\"status\":\"pending\"},\"secondary\":{\"name\":\"seven_day_uninstall_rate\",\"value\":7.25,\"unit\":\"percent\",\"numerator\":5,\"denominator\":69,\"status\":\"confirmed\",\"operator\":\"<=\",\"limit\":10,\"meets_limit\":true}},{\"ad_variant_id\":\"ad_98\",\"scope\":{\"scope_id\":\"scope_608\"},\"spend_usd\":118.68,\"qualifying_outcomes\":11,\"primary\":{\"name\":\"cost_per_outcome\",\"value\":10.79,\"unit\":\"USD\",\"status\":\"confirmed\"},\"secondary\":{\"name\":\"seven_day_uninstall_rate\",\"value\":7.95,\"unit\":\"percent\",\"numerator\":7,\"denominator\":88,\"status\":\"confirmed\",\"operator\":\"<=\",\"limit\":10,\"meets_limit\":true}}]",
+    "creative_recommendations_json": "[]",
+    "comparisons_json": "[]",
+    "evidence_refs_json": "[{\"source_id\":\"case_545\",\"detail\":\"Objective cost_per_outcome on fulfilled_first_app_order_from_new_install; budget $130; cutoff 2026-10-14; secondary seven_day_uninstall_rate <= 10%.\"},{\"source_id\":\"scope_608\",\"detail\":\"Eligible placement in Colorado. Spend cap $130.\"},{\"source_id\":\"outcome-report_2601\",\"detail\":\"Colorado outcome report for ad_97: pending (fulfilled_first_app_order_from_new_install).\"},{\"source_id\":\"secondary-report_1309\",\"detail\":\"seven_day_uninstall_rate was 5 of 69 over 7 days.\"},{\"source_id\":\"outcome-report_2600\",\"detail\":\"Colorado outcome report for ad_98: 11 (fulfilled_first_app_order_from_new_install).\"},{\"source_id\":\"secondary-report_1310\",\"detail\":\"seven_day_uninstall_rate was 7 of 88 over 7 days.\"},{\"source_id\":\"ad-limit_119\",\"detail\":\"Ad limit $65: Current approved ceiling for this delivery line.\"},{\"source_id\":\"delivery_1241\",\"detail\":\"ad_98 ran in Colorado on 2026-10-03 and spent $118.68.\"}]",
+    "rationale": "Allocated budget to eligible passing placements: ad_98 in scope_608 ($65). Left $65 unallocated due to caps or unconfirmed evidence. Pending evidence that could alter the plan: Primary outcome for ad_97 in scope_608 is pending (expected 2026-10-19)."
+  }
+}

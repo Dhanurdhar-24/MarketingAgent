@@ -1,0 +1,140 @@
+{
+  "case_id": "case_433",
+  "campaign_id": "campaign_05",
+  "as_of": "2026-02-22",
+  "decision_deadline": "2026-02-25",
+  "retrieved": {
+    "scope_ids": [
+      "scope_253",
+      "scope_254",
+      "scope_255",
+      "scope_256"
+    ],
+    "delivery_ids": [
+      "delivery_717",
+      "delivery_715",
+      "delivery_716",
+      "delivery_718"
+    ],
+    "referenced_delivery_ids": [],
+    "ab_test_ids": [],
+    "ad_ids": [
+      "ad_149",
+      "ad_150",
+      "ad_210",
+      "ad_211",
+      "ad_24",
+      "ad_25",
+      "ad_26",
+      "ad_27"
+    ]
+  },
+  "allocation_mode": "efficiency_waterfall",
+  "allocations": [
+    {
+      "ad_variant_id": "ad_24",
+      "scope_id": "scope_253",
+      "allocation_usd": 110.0,
+      "rationale_note": "Ranked eligible placement (cost_per_outcome=5.29, secondary=5.56% <= 8.0%)."
+    }
+  ],
+  "unallocated_budget_usd": 30.0,
+  "uncertainty_flags": [
+    {
+      "category": "ineligible_scope",
+      "severity": "blocking",
+      "delivery_id": "delivery_717",
+      "ad_id": "ad_27",
+      "scope_id": "scope_255",
+      "source_id": "scope_255",
+      "message": "Scope scope_255 (United States) is marked ineligible.",
+      "settles_before_deadline": null
+    },
+    {
+      "category": "unavailable_metric",
+      "severity": "blocking",
+      "delivery_id": "delivery_717",
+      "ad_id": "ad_27",
+      "scope_id": "scope_255",
+      "source_id": "delivery_717",
+      "message": "Primary metric is unavailable for ad_27 in scope_255.",
+      "settles_before_deadline": null
+    },
+    {
+      "category": "unavailable_metric",
+      "severity": "blocking",
+      "delivery_id": "delivery_717",
+      "ad_id": "ad_27",
+      "scope_id": "scope_255",
+      "source_id": "delivery_717",
+      "message": "Secondary metric failed_guide_delivery_rate is unavailable for ad_27.",
+      "settles_before_deadline": null
+    },
+    {
+      "category": "near_limit",
+      "severity": "info",
+      "delivery_id": "delivery_715",
+      "ad_id": "ad_24",
+      "scope_id": "scope_253",
+      "source_id": "secondary-report_813",
+      "message": "ad_24 in scope_253 passes at 5.56% (1/18), but a 1-event shift moves it to 11.11% (breaches 8.0%).",
+      "settles_before_deadline": null
+    },
+    {
+      "category": "ineligible_scope",
+      "severity": "blocking",
+      "delivery_id": "delivery_716",
+      "ad_id": "ad_25",
+      "scope_id": "scope_254",
+      "source_id": "scope_254",
+      "message": "Scope scope_254 (United States) is marked ineligible.",
+      "settles_before_deadline": null
+    },
+    {
+      "category": "small_sample",
+      "severity": "warning",
+      "delivery_id": "delivery_716",
+      "ad_id": "ad_25",
+      "scope_id": "scope_254",
+      "source_id": "secondary-report_814",
+      "message": "Secondary cohort for ad_25 in scope_254 has small denominator (14 reviewed).",
+      "settles_before_deadline": null
+    },
+    {
+      "category": "near_limit",
+      "severity": "info",
+      "delivery_id": "delivery_716",
+      "ad_id": "ad_25",
+      "scope_id": "scope_254",
+      "source_id": "secondary-report_814",
+      "message": "ad_25 in scope_254 passes at 7.14% (1/14), but a 1-event shift moves it to 14.29% (breaches 8.0%).",
+      "settles_before_deadline": null
+    },
+    {
+      "category": "ineligible_scope",
+      "severity": "blocking",
+      "delivery_id": "delivery_718",
+      "ad_id": "ad_24",
+      "scope_id": "scope_256",
+      "source_id": "scope_256",
+      "message": "Scope scope_256 (Canada) is marked ineligible.",
+      "settles_before_deadline": null
+    }
+  ],
+  "llm": {
+    "used_llm": false,
+    "model_used": null,
+    "prompt_tokens": 0,
+    "completion_tokens": 0
+  },
+  "output_row": {
+    "case_id": "case_433",
+    "allocations_json": "[{\"ad_variant_id\":\"ad_24\",\"scope\":{\"scope_id\":\"scope_253\"},\"allocation_usd\":110}]",
+    "unallocated_budget_usd": 30,
+    "decision_metrics_json": "[{\"ad_variant_id\":\"ad_27\",\"scope\":{\"scope_id\":\"scope_255\"},\"spend_usd\":214,\"qualifying_outcomes\":null,\"primary\":{\"name\":\"cost_per_outcome\",\"value\":null,\"unit\":\"USD\",\"status\":\"unavailable\"},\"secondary\":{\"name\":\"failed_guide_delivery_rate\",\"value\":null,\"unit\":\"percent\",\"numerator\":null,\"denominator\":0,\"status\":\"unavailable\",\"operator\":\"<=\",\"limit\":8,\"meets_limit\":null}},{\"ad_variant_id\":\"ad_24\",\"scope\":{\"scope_id\":\"scope_253\"},\"spend_usd\":90,\"qualifying_outcomes\":17,\"primary\":{\"name\":\"cost_per_outcome\",\"value\":5.29,\"unit\":\"USD\",\"status\":\"confirmed\"},\"secondary\":{\"name\":\"failed_guide_delivery_rate\",\"value\":5.56,\"unit\":\"percent\",\"numerator\":1,\"denominator\":18,\"status\":\"confirmed\",\"operator\":\"<=\",\"limit\":8,\"meets_limit\":true}},{\"ad_variant_id\":\"ad_25\",\"scope\":{\"scope_id\":\"scope_254\"},\"spend_usd\":90,\"qualifying_outcomes\":13,\"primary\":{\"name\":\"cost_per_outcome\",\"value\":6.92,\"unit\":\"USD\",\"status\":\"confirmed\"},\"secondary\":{\"name\":\"failed_guide_delivery_rate\",\"value\":7.14,\"unit\":\"percent\",\"numerator\":1,\"denominator\":14,\"status\":\"confirmed\",\"operator\":\"<=\",\"limit\":8,\"meets_limit\":true}},{\"ad_variant_id\":\"ad_24\",\"scope\":{\"scope_id\":\"scope_256\"},\"spend_usd\":75,\"qualifying_outcomes\":30,\"primary\":{\"name\":\"cost_per_outcome\",\"value\":2.5,\"unit\":\"USD\",\"status\":\"confirmed\"},\"secondary\":{\"name\":\"failed_guide_delivery_rate\",\"value\":3.23,\"unit\":\"percent\",\"numerator\":1,\"denominator\":31,\"status\":\"confirmed\",\"operator\":\"<=\",\"limit\":8,\"meets_limit\":true}}]",
+    "creative_recommendations_json": "[]",
+    "comparisons_json": "[]",
+    "evidence_refs_json": "[{\"source_id\":\"case_433\",\"detail\":\"Objective cost_per_outcome on unique_confirmed_intended_guide_download; budget $140; cutoff 2026-02-22; secondary failed_guide_delivery_rate <= 8%.\"},{\"source_id\":\"scope_253\",\"detail\":\"Eligible placement in United States. Spend cap $110.\"},{\"source_id\":\"scope_254\",\"detail\":\"Ineligible placement in United States. Spend cap uncapped.\"},{\"source_id\":\"scope_255\",\"detail\":\"Ineligible placement in United States. Spend cap uncapped.\"},{\"source_id\":\"scope_256\",\"detail\":\"Ineligible placement in Canada. Spend cap uncapped.\"},{\"source_id\":\"outcome-report_1486\",\"detail\":\"United States outcome report for ad_24: 17 (unique_confirmed_intended_guide_download).\"},{\"source_id\":\"secondary-report_813\",\"detail\":\"failed_guide_delivery_rate was 1 of 18 over 2 days.\"},{\"source_id\":\"ad-limit_698\",\"detail\":\"Ad limit $110: Both slots attach to this general PDF version and share the same US population rules. Start February 22 and allow two more days after delivery for confirmed download and failure reports. Standard costs $28 total, needs 24 assigned users per arm, has 30 available per arm in total, and delivers 12 per arm per day. Accelerated costs $22 total, needs 16 per arm, can deliver 16 per arm per day, and has 17 approved unique users per arm in total for the entire slot. The slots are mutually exclusive and the minimums apply to both arms. Compute the result date by adding full delivery days and then full review days to the start date. The start date is day zero.\"},{\"source_id\":\"delivery_715\",\"detail\":\"ad_24 ran in United States on 2026-02-16 and spent $90.\"},{\"source_id\":\"outcome-report_1488\",\"detail\":\"United States outcome report for ad_25: 13 (unique_confirmed_intended_guide_download).\"},{\"source_id\":\"secondary-report_814\",\"detail\":\"failed_guide_delivery_rate was 1 of 14 over 2 days.\"},{\"source_id\":\"outcome-report_1490\",\"detail\":\"Canada outcome report for ad_24: 30 (unique_confirmed_intended_guide_download).\"},{\"source_id\":\"secondary-report_815\",\"detail\":\"failed_guide_delivery_rate was 1 of 31 over 2 days.\"}]",
+    "rationale": "Allocated budget to eligible passing placements: ad_24 in scope_253 ($110). Left $30 unallocated due to caps or unconfirmed evidence."
+  }
+}

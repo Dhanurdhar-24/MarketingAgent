@@ -1,0 +1,75 @@
+{
+  "case_id": "case_209",
+  "campaign_id": "campaign_12",
+  "as_of": "2026-01-15",
+  "decision_deadline": "2026-01-19",
+  "retrieved": {
+    "scope_ids": [
+      "scope_425",
+      "scope_426"
+    ],
+    "delivery_ids": [
+      "delivery_961",
+      "delivery_962",
+      "delivery_963"
+    ],
+    "referenced_delivery_ids": [],
+    "ab_test_ids": [],
+    "ad_ids": [
+      "ad_160",
+      "ad_161",
+      "ad_54",
+      "ad_55",
+      "ad_56",
+      "ad_57"
+    ]
+  },
+  "allocation_mode": "efficiency_waterfall",
+  "allocations": [
+    {
+      "ad_variant_id": "ad_55",
+      "scope_id": "scope_425",
+      "allocation_usd": 130.0,
+      "rationale_note": "Ranked eligible placement (cost_per_outcome=3.73, secondary=82.5% >= 80.0%)."
+    }
+  ],
+  "unallocated_budget_usd": 0.0,
+  "uncertainty_flags": [
+    {
+      "category": "ineligible_scope",
+      "severity": "blocking",
+      "delivery_id": "delivery_963",
+      "ad_id": "ad_54",
+      "scope_id": "scope_426",
+      "source_id": "scope_426",
+      "message": "Scope scope_426 (Singapore) is marked ineligible.",
+      "settles_before_deadline": null
+    },
+    {
+      "category": "unavailable_metric",
+      "severity": "blocking",
+      "delivery_id": "delivery_963",
+      "ad_id": "ad_54",
+      "scope_id": "scope_426",
+      "source_id": "delivery_963",
+      "message": "Secondary metric target_company_share_of_booked_demos is unavailable for ad_54.",
+      "settles_before_deadline": null
+    }
+  ],
+  "llm": {
+    "used_llm": true,
+    "model_used": "openai/gpt-oss-20b",
+    "prompt_tokens": 717,
+    "completion_tokens": 389
+  },
+  "output_row": {
+    "case_id": "case_209",
+    "allocations_json": "[{\"ad_variant_id\":\"ad_55\",\"scope\":{\"scope_id\":\"scope_425\"},\"allocation_usd\":130}]",
+    "unallocated_budget_usd": 0,
+    "decision_metrics_json": "[{\"ad_variant_id\":\"ad_54\",\"scope\":{\"scope_id\":\"scope_425\"},\"spend_usd\":425.46,\"qualifying_outcomes\":150,\"primary\":{\"name\":\"cost_per_outcome\",\"value\":2.84,\"unit\":\"USD\",\"status\":\"confirmed\"},\"secondary\":{\"name\":\"target_company_share_of_booked_demos\",\"value\":77.5,\"unit\":\"percent\",\"numerator\":93,\"denominator\":120,\"status\":\"confirmed\",\"operator\":\">=\",\"limit\":80,\"meets_limit\":false}},{\"ad_variant_id\":\"ad_55\",\"scope\":{\"scope_id\":\"scope_425\"},\"spend_usd\":425.46,\"qualifying_outcomes\":114,\"primary\":{\"name\":\"cost_per_outcome\",\"value\":3.73,\"unit\":\"USD\",\"status\":\"confirmed\"},\"secondary\":{\"name\":\"target_company_share_of_booked_demos\",\"value\":82.5,\"unit\":\"percent\",\"numerator\":99,\"denominator\":120,\"status\":\"confirmed\",\"operator\":\">=\",\"limit\":80,\"meets_limit\":true}},{\"ad_variant_id\":\"ad_54\",\"scope\":{\"scope_id\":\"scope_426\"},\"spend_usd\":425.46,\"qualifying_outcomes\":180,\"primary\":{\"name\":\"cost_per_outcome\",\"value\":2.36,\"unit\":\"USD\",\"status\":\"confirmed\"},\"secondary\":{\"name\":\"target_company_share_of_booked_demos\",\"value\":null,\"unit\":\"percent\",\"numerator\":null,\"denominator\":0,\"status\":\"unavailable\",\"operator\":\">=\",\"limit\":80,\"meets_limit\":null}}]",
+    "creative_recommendations_json": "[]",
+    "comparisons_json": "[]",
+    "evidence_refs_json": "[{\"source_id\":\"case_209\",\"detail\":\"Objective cost_per_outcome on attended_qualified_token_spend_demo; budget $130; cutoff 2026-01-15; secondary target_company_share_of_booked_demos >= 80%.\"},{\"source_id\":\"scope_425\",\"detail\":\"Eligible placement in Northeast. Spend cap $130.\"},{\"source_id\":\"scope_426\",\"detail\":\"Ineligible placement in Singapore. Spend cap uncapped.\"},{\"source_id\":\"outcome-report_1966\",\"detail\":\"Northeast outcome report for ad_54: 150 (attended_qualified_token_spend_demo).\"},{\"source_id\":\"secondary-report_2506\",\"detail\":\"target_company_share_of_booked_demos was 93 of 120 over 7 days.\"},{\"source_id\":\"outcome-report_1968\",\"detail\":\"Northeast outcome report for ad_55: 114 (attended_qualified_token_spend_demo).\"},{\"source_id\":\"secondary-report_2508\",\"detail\":\"target_company_share_of_booked_demos was 99 of 120 over 7 days.\"},{\"source_id\":\"delivery_962\",\"detail\":\"ad_55 ran in Northeast on 2026-01-03 and spent $425.46.\"},{\"source_id\":\"outcome-report_1971\",\"detail\":\"Singapore outcome report for ad_54: 180 (attended_qualified_token_spend_demo).\"}]",
+    "rationale": "Delivery 962 (ad_55) achieved an audited booking rate of 99/120 = 82.5 %, exceeding the 80 % threshold and meeting the target_company_share_of_booked_demos requirement. The cost per attended demo is $3.73, which is the most efficient spend among the available ad. Therefore, reserve ad_55 for the Northeast team. No additional evidence or tests are required at this time."
+  }
+}

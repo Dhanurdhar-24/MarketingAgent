@@ -1,0 +1,62 @@
+{
+  "case_id": "case_352",
+  "campaign_id": "campaign_06",
+  "as_of": "2026-03-11",
+  "decision_deadline": "2026-03-15",
+  "retrieved": {
+    "scope_ids": [
+      "scope_299",
+      "scope_300"
+    ],
+    "delivery_ids": [
+      "delivery_768",
+      "delivery_769",
+      "delivery_770"
+    ],
+    "referenced_delivery_ids": [],
+    "ab_test_ids": [],
+    "ad_ids": [
+      "ad_151",
+      "ad_152",
+      "ad_196",
+      "ad_197",
+      "ad_28",
+      "ad_29",
+      "ad_30",
+      "ad_31"
+    ]
+  },
+  "allocation_mode": "efficiency_waterfall",
+  "allocations": [
+    {
+      "ad_variant_id": "ad_28",
+      "scope_id": "scope_299",
+      "allocation_usd": 69.0,
+      "rationale_note": "Ranked eligible placement (cost_per_outcome=3.58, secondary=7.55% <= 10.0%)."
+    },
+    {
+      "ad_variant_id": "ad_29",
+      "scope_id": "scope_300",
+      "allocation_usd": 75.0,
+      "rationale_note": "Ranked eligible placement (cost_per_outcome=4.43, secondary=7.84% <= 10.0%)."
+    }
+  ],
+  "unallocated_budget_usd": 71.0,
+  "uncertainty_flags": [],
+  "llm": {
+    "used_llm": true,
+    "model_used": "openai/gpt-oss-20b",
+    "prompt_tokens": 1166,
+    "completion_tokens": 346
+  },
+  "output_row": {
+    "case_id": "case_352",
+    "allocations_json": "[{\"ad_variant_id\":\"ad_28\",\"scope\":{\"scope_id\":\"scope_299\"},\"allocation_usd\":69},{\"ad_variant_id\":\"ad_29\",\"scope\":{\"scope_id\":\"scope_300\"},\"allocation_usd\":75}]",
+    "unallocated_budget_usd": 71,
+    "decision_metrics_json": "[{\"ad_variant_id\":\"ad_28\",\"scope\":{\"scope_id\":\"scope_299\"},\"spend_usd\":93,\"qualifying_outcomes\":26,\"primary\":{\"name\":\"cost_per_outcome\",\"value\":3.58,\"unit\":\"USD\",\"status\":\"confirmed\"},\"secondary\":{\"name\":\"number_transfer_failure_rate\",\"value\":7.55,\"unit\":\"percent\",\"numerator\":4,\"denominator\":53,\"status\":\"confirmed\",\"operator\":\"<=\",\"limit\":10,\"meets_limit\":true}},{\"ad_variant_id\":\"ad_29\",\"scope\":{\"scope_id\":\"scope_300\"},\"spend_usd\":93,\"qualifying_outcomes\":21,\"primary\":{\"name\":\"cost_per_outcome\",\"value\":4.43,\"unit\":\"USD\",\"status\":\"confirmed\"},\"secondary\":{\"name\":\"number_transfer_failure_rate\",\"value\":7.84,\"unit\":\"percent\",\"numerator\":4,\"denominator\":51,\"status\":\"confirmed\",\"operator\":\"<=\",\"limit\":10,\"meets_limit\":true}},{\"ad_variant_id\":\"ad_29\",\"scope\":{\"scope_id\":\"scope_299\"},\"spend_usd\":93,\"qualifying_outcomes\":33,\"primary\":{\"name\":\"cost_per_outcome\",\"value\":2.82,\"unit\":\"USD\",\"status\":\"confirmed\"},\"secondary\":{\"name\":\"number_transfer_failure_rate\",\"value\":13.11,\"unit\":\"percent\",\"numerator\":8,\"denominator\":61,\"status\":\"confirmed\",\"operator\":\"<=\",\"limit\":10,\"meets_limit\":false}}]",
+    "creative_recommendations_json": "[]",
+    "comparisons_json": "[]",
+    "evidence_refs_json": "[{\"source_id\":\"case_352\",\"detail\":\"Objective cost_per_outcome on four_distinct_lines_active_and_ports_complete; budget $215; cutoff 2026-03-11; secondary number_transfer_failure_rate <= 10%.\"},{\"source_id\":\"scope_299\",\"detail\":\"Eligible placement in Dallas–Fort Worth. Spend cap $114.\"},{\"source_id\":\"scope_300\",\"detail\":\"Eligible placement in Houston. Spend cap $75.\"},{\"source_id\":\"outcome-report_1535\",\"detail\":\"Dallas–Fort Worth outcome report for ad_28: 26 (four_distinct_lines_active_and_ports_complete).\"},{\"source_id\":\"secondary-report_837\",\"detail\":\"number_transfer_failure_rate was 4 of 53 over 8 days.\"},{\"source_id\":\"ad-limit_28\",\"detail\":\"Ad limit $69: Signed placement clearance for the current rollout.\"},{\"source_id\":\"delivery_768\",\"detail\":\"ad_28 ran in Dallas–Fort Worth on 2026-02-27 and spent $93.\"},{\"source_id\":\"outcome-report_1537\",\"detail\":\"Houston outcome report for ad_29: 21 (four_distinct_lines_active_and_ports_complete).\"},{\"source_id\":\"secondary-report_838\",\"detail\":\"number_transfer_failure_rate was 4 of 51 over 8 days.\"},{\"source_id\":\"delivery_769\",\"detail\":\"ad_29 ran in Houston on 2026-02-27 and spent $93.\"},{\"source_id\":\"outcome-report_1539\",\"detail\":\"Dallas–Fort Worth outcome report for ad_29: 33 (four_distinct_lines_active_and_ports_complete).\"},{\"source_id\":\"secondary-report_839\",\"detail\":\"number_transfer_failure_rate was 8 of 61 over 8 days.\"}]",
+    "rationale": "The only available budget after the approved rollout placements is $71.00, which allows a two‑arm test in Dallas–Fort Worth with $32.00 per arm (total $64.00). This meets the minimum $32 requirement and stays within the $71.00 balance. The test will evaluate whether households with fewer than four eligible phones can qualify earlier by offering a simplified transfer incentive. Switching to the new strategy would be justified if the cost per outcome falls below the current $3.58 threshold for ad_28 or $2.82 for ad_29, while keeping the transfer failure rate under 10.0%. The deadline of 2026‑03‑15 is met because the test budget is available now and the test can be launched immediately. No additional evidence is required to proceed with this proposal."
+  }
+}

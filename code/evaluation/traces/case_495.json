@@ -1,0 +1,58 @@
+{
+  "case_id": "case_495",
+  "campaign_id": "campaign_28",
+  "as_of": "2026-08-25",
+  "decision_deadline": "2026-08-28",
+  "retrieved": {
+    "scope_ids": [
+      "scope_1433",
+      "scope_1434"
+    ],
+    "delivery_ids": [
+      "delivery_2441",
+      "delivery_2442"
+    ],
+    "referenced_delivery_ids": [],
+    "ab_test_ids": [],
+    "ad_ids": [
+      "ad_131",
+      "ad_132",
+      "ad_133",
+      "ad_134",
+      "ad_184"
+    ]
+  },
+  "allocation_mode": "efficiency_waterfall",
+  "allocations": [
+    {
+      "ad_variant_id": "ad_131",
+      "scope_id": "scope_1433",
+      "allocation_usd": 70.0,
+      "rationale_note": "Ranked eligible placement (cost_per_outcome=6.5, secondary=8.33% <= 10.0%)."
+    },
+    {
+      "ad_variant_id": "ad_132",
+      "scope_id": "scope_1434",
+      "allocation_usd": 50.0,
+      "rationale_note": "Ranked eligible placement (cost_per_outcome=9.1, secondary=6.94% <= 10.0%)."
+    }
+  ],
+  "unallocated_budget_usd": 0.0,
+  "uncertainty_flags": [],
+  "llm": {
+    "used_llm": false,
+    "model_used": null,
+    "prompt_tokens": 0,
+    "completion_tokens": 0
+  },
+  "output_row": {
+    "case_id": "case_495",
+    "allocations_json": "[{\"ad_variant_id\":\"ad_131\",\"scope\":{\"scope_id\":\"scope_1433\"},\"allocation_usd\":70},{\"ad_variant_id\":\"ad_132\",\"scope\":{\"scope_id\":\"scope_1434\"},\"allocation_usd\":50}]",
+    "unallocated_budget_usd": 0,
+    "decision_metrics_json": "[{\"ad_variant_id\":\"ad_131\",\"scope\":{\"scope_id\":\"scope_1433\"},\"spend_usd\":546,\"qualifying_outcomes\":84,\"primary\":{\"name\":\"cost_per_outcome\",\"value\":6.5,\"unit\":\"USD\",\"status\":\"confirmed\"},\"secondary\":{\"name\":\"first_sandbox_publish_failure_rate\",\"value\":8.33,\"unit\":\"percent\",\"numerator\":20,\"denominator\":240,\"status\":\"confirmed\",\"operator\":\"<=\",\"limit\":10,\"meets_limit\":true}},{\"ad_variant_id\":\"ad_132\",\"scope\":{\"scope_id\":\"scope_1434\"},\"spend_usd\":546,\"qualifying_outcomes\":60,\"primary\":{\"name\":\"cost_per_outcome\",\"value\":9.1,\"unit\":\"USD\",\"status\":\"confirmed\"},\"secondary\":{\"name\":\"first_sandbox_publish_failure_rate\",\"value\":6.94,\"unit\":\"percent\",\"numerator\":20,\"denominator\":288,\"status\":\"confirmed\",\"operator\":\"<=\",\"limit\":10,\"meets_limit\":true}}]",
+    "creative_recommendations_json": "[]",
+    "comparisons_json": "[]",
+    "evidence_refs_json": "[{\"source_id\":\"case_495\",\"detail\":\"Objective cost_per_outcome on verified_first_sandbox_campaign_published; budget $120; cutoff 2026-08-25; secondary first_sandbox_publish_failure_rate <= 10%.\"},{\"source_id\":\"scope_1433\",\"detail\":\"Eligible placement in Texas. Spend cap $105.\"},{\"source_id\":\"scope_1434\",\"detail\":\"Eligible placement in New York. Spend cap $85.\"},{\"source_id\":\"outcome-report_5118\",\"detail\":\"Texas outcome report for ad_131: 84 (verified_first_sandbox_campaign_published).\"},{\"source_id\":\"secondary-report_2452\",\"detail\":\"first_sandbox_publish_failure_rate was 20 of 240 over 3 days.\"},{\"source_id\":\"ad-limit_590\",\"detail\":\"Ad limit $70: Current signed spend clearance for this placement.\"},{\"source_id\":\"delivery_2441\",\"detail\":\"ad_131 ran in Texas on 2026-01-21 and spent $546.\"},{\"source_id\":\"outcome-report_5120\",\"detail\":\"New York outcome report for ad_132: 60 (verified_first_sandbox_campaign_published).\"},{\"source_id\":\"secondary-report_2453\",\"detail\":\"first_sandbox_publish_failure_rate was 20 of 288 over 3 days.\"},{\"source_id\":\"ad-limit_591\",\"detail\":\"Ad limit $50: Current signed spend clearance for this placement.\"},{\"source_id\":\"delivery_2442\",\"detail\":\"ad_132 ran in New York on 2026-01-21 and spent $546.\"}]",
+    "rationale": "Allocated budget to eligible passing placements: ad_131 in scope_1433 ($70), ad_132 in scope_1434 ($50)."
+  }
+}

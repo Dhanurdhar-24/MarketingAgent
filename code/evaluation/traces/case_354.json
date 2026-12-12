@@ -1,0 +1,97 @@
+{
+  "case_id": "case_354",
+  "campaign_id": "campaign_12",
+  "as_of": "2026-01-17",
+  "decision_deadline": "2026-01-21",
+  "retrieved": {
+    "scope_ids": [
+      "scope_1251",
+      "scope_1252",
+      "scope_1253"
+    ],
+    "delivery_ids": [
+      "delivery_2198",
+      "delivery_2199",
+      "delivery_2196",
+      "delivery_2197"
+    ],
+    "referenced_delivery_ids": [],
+    "ab_test_ids": [],
+    "ad_ids": [
+      "ad_160",
+      "ad_161",
+      "ad_54",
+      "ad_55",
+      "ad_56",
+      "ad_57"
+    ]
+  },
+  "allocation_mode": "efficiency_waterfall",
+  "allocations": [
+    {
+      "ad_variant_id": "ad_54",
+      "scope_id": "scope_1252",
+      "allocation_usd": 130.0,
+      "rationale_note": "Ranked eligible placement (cost_per_outcome=4.93, secondary=18.42% <= 20.0%)."
+    }
+  ],
+  "unallocated_budget_usd": 0.0,
+  "uncertainty_flags": [
+    {
+      "category": "ineligible_scope",
+      "severity": "blocking",
+      "delivery_id": "delivery_2198",
+      "ad_id": "ad_55",
+      "scope_id": "scope_1253",
+      "source_id": "scope_1253",
+      "message": "Scope scope_1253 (West Coast) is marked ineligible.",
+      "settles_before_deadline": null
+    },
+    {
+      "category": "ineligible_scope",
+      "severity": "blocking",
+      "delivery_id": "delivery_2199",
+      "ad_id": "ad_54",
+      "scope_id": "scope_1251",
+      "source_id": "scope_1251",
+      "message": "Scope scope_1251 (Northeast) is marked ineligible.",
+      "settles_before_deadline": null
+    },
+    {
+      "category": "unavailable_metric",
+      "severity": "blocking",
+      "delivery_id": "delivery_2199",
+      "ad_id": "ad_54",
+      "scope_id": "scope_1251",
+      "source_id": "delivery_2199",
+      "message": "Primary metric is unavailable for ad_54 in scope_1251.",
+      "settles_before_deadline": null
+    },
+    {
+      "category": "unavailable_metric",
+      "severity": "blocking",
+      "delivery_id": "delivery_2199",
+      "ad_id": "ad_54",
+      "scope_id": "scope_1251",
+      "source_id": "delivery_2199",
+      "message": "Secondary metric qualified_demo_no_show_rate is unavailable for ad_54.",
+      "settles_before_deadline": null
+    }
+  ],
+  "llm": {
+    "used_llm": true,
+    "model_used": "openai/gpt-oss-20b",
+    "prompt_tokens": 709,
+    "completion_tokens": 520
+  },
+  "output_row": {
+    "case_id": "case_354",
+    "allocations_json": "[{\"ad_variant_id\":\"ad_54\",\"scope\":{\"scope_id\":\"scope_1252\"},\"allocation_usd\":130}]",
+    "unallocated_budget_usd": 0,
+    "decision_metrics_json": "[{\"ad_variant_id\":\"ad_55\",\"scope\":{\"scope_id\":\"scope_1253\"},\"spend_usd\":464.52,\"qualifying_outcomes\":120,\"primary\":{\"name\":\"cost_per_outcome\",\"value\":3.87,\"unit\":\"USD\",\"status\":\"confirmed\"},\"secondary\":{\"name\":\"qualified_demo_no_show_rate\",\"value\":17.89,\"unit\":\"percent\",\"numerator\":34,\"denominator\":190,\"status\":\"confirmed\",\"operator\":\"<=\",\"limit\":20,\"meets_limit\":true}},{\"ad_variant_id\":\"ad_54\",\"scope\":{\"scope_id\":\"scope_1251\"},\"spend_usd\":372.48,\"qualifying_outcomes\":null,\"primary\":{\"name\":\"cost_per_outcome\",\"value\":null,\"unit\":\"USD\",\"status\":\"unavailable\"},\"secondary\":{\"name\":\"qualified_demo_no_show_rate\",\"value\":null,\"unit\":\"percent\",\"numerator\":null,\"denominator\":0,\"status\":\"unavailable\",\"operator\":\"<=\",\"limit\":20,\"meets_limit\":null}},{\"ad_variant_id\":\"ad_54\",\"scope\":{\"scope_id\":\"scope_1252\"},\"spend_usd\":394.4,\"qualifying_outcomes\":80,\"primary\":{\"name\":\"cost_per_outcome\",\"value\":4.93,\"unit\":\"USD\",\"status\":\"confirmed\"},\"secondary\":{\"name\":\"qualified_demo_no_show_rate\",\"value\":18.42,\"unit\":\"percent\",\"numerator\":28,\"denominator\":152,\"status\":\"confirmed\",\"operator\":\"<=\",\"limit\":20,\"meets_limit\":true}},{\"ad_variant_id\":\"ad_55\",\"scope\":{\"scope_id\":\"scope_1252\"},\"spend_usd\":394.4,\"qualifying_outcomes\":64,\"primary\":{\"name\":\"cost_per_outcome\",\"value\":6.16,\"unit\":\"USD\",\"status\":\"confirmed\"},\"secondary\":{\"name\":\"qualified_demo_no_show_rate\",\"value\":15.69,\"unit\":\"percent\",\"numerator\":32,\"denominator\":204,\"status\":\"confirmed\",\"operator\":\"<=\",\"limit\":20,\"meets_limit\":true}}]",
+    "creative_recommendations_json": "[]",
+    "comparisons_json": "[]",
+    "evidence_refs_json": "[{\"source_id\":\"case_354\",\"detail\":\"Objective cost_per_outcome on attended_qualified_token_spend_demo; budget $130; cutoff 2026-01-17; secondary qualified_demo_no_show_rate <= 20%.\"},{\"source_id\":\"scope_1251\",\"detail\":\"Ineligible placement in Northeast. Spend cap uncapped.\"},{\"source_id\":\"scope_1252\",\"detail\":\"Eligible placement in Northeast. Spend cap $130.\"},{\"source_id\":\"scope_1253\",\"detail\":\"Ineligible placement in West Coast. Spend cap uncapped.\"},{\"source_id\":\"outcome-report_4618\",\"detail\":\"West Coast outcome report for ad_55: 120 (attended_qualified_token_spend_demo).\"},{\"source_id\":\"secondary-report_2232\",\"detail\":\"qualified_demo_no_show_rate was 34 of 190 over 3 days.\"},{\"source_id\":\"outcome-report_4614\",\"detail\":\"Northeast outcome report for ad_54: 80 (attended_qualified_token_spend_demo).\"},{\"source_id\":\"secondary-report_2230\",\"detail\":\"qualified_demo_no_show_rate was 28 of 152 over 3 days.\"},{\"source_id\":\"delivery_2196\",\"detail\":\"ad_54 ran in Northeast on 2026-01-06 and spent $394.4.\"},{\"source_id\":\"outcome-report_4616\",\"detail\":\"Northeast outcome report for ad_55: 64 (attended_qualified_token_spend_demo).\"},{\"source_id\":\"secondary-report_2231\",\"detail\":\"qualified_demo_no_show_rate was 32 of 204 over 3 days.\"}]",
+    "rationale": "The only eligible deliveries are 2196 (ad_54, scope_1252) and 2197 (ad_55, scope_1252). 2196 has a lower cost per attended demo (US$4.93 vs US$6.16), so it is the better benchmark. The reference extract 2199 is ineligible (eligibility=false), so it cannot be used. With a budget of US$130.00, allocating the entire amount to ad_54 in scope_1252 yields an expected 26 attended qualified demos (130 / 4.93). No additional tests or creatives are warranted under the current constraints. If future data shows a higher qualified‑demo no‑show rate or a different cost structure, a new A/B test could be considered."
+  }
+}

@@ -1,0 +1,65 @@
+{
+  "case_id": "case_118",
+  "campaign_id": "campaign_08",
+  "as_of": "2026-11-04",
+  "decision_deadline": "2026-11-08",
+  "retrieved": {
+    "scope_ids": [
+      "scope_376"
+    ],
+    "delivery_ids": [
+      "delivery_885",
+      "delivery_886"
+    ],
+    "referenced_delivery_ids": [],
+    "ab_test_ids": [],
+    "ad_ids": [
+      "ad_154",
+      "ad_155",
+      "ad_214",
+      "ad_215",
+      "ad_37",
+      "ad_38",
+      "ad_39",
+      "ad_40"
+    ]
+  },
+  "allocation_mode": "efficiency_waterfall",
+  "allocations": [
+    {
+      "ad_variant_id": "ad_38",
+      "scope_id": "scope_376",
+      "allocation_usd": 77.0,
+      "rationale_note": "Ranked eligible placement (cost_per_outcome=10.39, secondary=5.49% <= 8.0%)."
+    }
+  ],
+  "unallocated_budget_usd": 78.0,
+  "uncertainty_flags": [
+    {
+      "category": "pending_outcome",
+      "severity": "blocking",
+      "delivery_id": "delivery_885",
+      "ad_id": "ad_37",
+      "scope_id": "scope_376",
+      "source_id": "outcome-report_1793",
+      "message": "Primary outcome for ad_37 in scope_376 is pending (expected 2026-11-09).",
+      "settles_before_deadline": false
+    }
+  ],
+  "llm": {
+    "used_llm": true,
+    "model_used": "openai/gpt-oss-20b",
+    "prompt_tokens": 705,
+    "completion_tokens": 127
+  },
+  "output_row": {
+    "case_id": "case_118",
+    "allocations_json": "[{\"ad_variant_id\":\"ad_38\",\"scope\":{\"scope_id\":\"scope_376\"},\"allocation_usd\":77}]",
+    "unallocated_budget_usd": 78,
+    "decision_metrics_json": "[{\"ad_variant_id\":\"ad_37\",\"scope\":{\"scope_id\":\"scope_376\"},\"spend_usd\":103.95,\"qualifying_outcomes\":null,\"primary\":{\"name\":\"cost_per_outcome\",\"value\":null,\"unit\":\"USD\",\"status\":\"pending\"},\"secondary\":{\"name\":\"invalid_estimate_rate\",\"value\":6.19,\"unit\":\"percent\",\"numerator\":6,\"denominator\":97,\"status\":\"confirmed\",\"operator\":\"<=\",\"limit\":8,\"meets_limit\":true}},{\"ad_variant_id\":\"ad_38\",\"scope\":{\"scope_id\":\"scope_376\"},\"spend_usd\":103.95,\"qualifying_outcomes\":10,\"primary\":{\"name\":\"cost_per_outcome\",\"value\":10.39,\"unit\":\"USD\",\"status\":\"confirmed\"},\"secondary\":{\"name\":\"invalid_estimate_rate\",\"value\":5.49,\"unit\":\"percent\",\"numerator\":5,\"denominator\":91,\"status\":\"confirmed\",\"operator\":\"<=\",\"limit\":8,\"meets_limit\":true}}]",
+    "creative_recommendations_json": "[]",
+    "comparisons_json": "[]",
+    "evidence_refs_json": "[{\"source_id\":\"case_118\",\"detail\":\"Objective cost_per_outcome on first_completed_eligible_trade_in_estimate; budget $155; cutoff 2026-11-04; secondary invalid_estimate_rate <= 8%.\"},{\"source_id\":\"scope_376\",\"detail\":\"Eligible placement in California. Spend cap uncapped.\"},{\"source_id\":\"outcome-report_1793\",\"detail\":\"California outcome report for ad_37: pending (first_completed_eligible_trade_in_estimate).\"},{\"source_id\":\"secondary-report_954\",\"detail\":\"invalid_estimate_rate was 6 of 97 over 3 days.\"},{\"source_id\":\"outcome-report_1792\",\"detail\":\"California outcome report for ad_38: 10 (first_completed_eligible_trade_in_estimate).\"},{\"source_id\":\"secondary-report_955\",\"detail\":\"invalid_estimate_rate was 5 of 91 over 3 days.\"},{\"source_id\":\"ad-limit_81\",\"detail\":\"Ad limit $77: Current approved ceiling for this delivery line.\"},{\"source_id\":\"delivery_886\",\"detail\":\"ad_38 ran in California on 2026-10-24 and spent $103.95.\"}]",
+    "rationale": "The only confirmed outcome is 10 from delivery_886, which meets the 8‑outcome threshold. The pending outcome for ad_37 is expected after the deadline, so it cannot be counted. With 10 confirmed outcomes, the $155 budget can be committed today. No additional evidence or tests are required."
+  }
+}

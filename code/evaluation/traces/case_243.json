@@ -1,0 +1,74 @@
+{
+  "case_id": "case_243",
+  "campaign_id": "campaign_26",
+  "as_of": "2026-06-21",
+  "decision_deadline": "2026-06-24",
+  "retrieved": {
+    "scope_ids": [
+      "scope_447",
+      "scope_448"
+    ],
+    "delivery_ids": [
+      "delivery_996",
+      "delivery_994",
+      "delivery_995"
+    ],
+    "referenced_delivery_ids": [],
+    "ab_test_ids": [],
+    "ad_ids": [
+      "ad_123",
+      "ad_124",
+      "ad_125",
+      "ad_126",
+      "ad_182"
+    ]
+  },
+  "allocation_mode": "efficiency_waterfall",
+  "allocations": [
+    {
+      "ad_variant_id": "ad_123",
+      "scope_id": "scope_447",
+      "allocation_usd": 155.0,
+      "rationale_note": "Ranked eligible placement (net_value=7094.28, secondary=8.0% <= 8.0%)."
+    }
+  ],
+  "unallocated_budget_usd": 0.0,
+  "uncertainty_flags": [
+    {
+      "category": "ineligible_scope",
+      "severity": "blocking",
+      "delivery_id": "delivery_996",
+      "ad_id": "ad_123",
+      "scope_id": "scope_448",
+      "source_id": "scope_448",
+      "message": "Scope scope_448 (Massachusetts) is marked ineligible.",
+      "settles_before_deadline": null
+    },
+    {
+      "category": "near_limit",
+      "severity": "info",
+      "delivery_id": "delivery_994",
+      "ad_id": "ad_123",
+      "scope_id": "scope_447",
+      "source_id": "secondary-report_1063",
+      "message": "ad_123 in scope_447 passes at 8.0% (46/575), but a 1-event shift moves it to 8.17% (breaches 8.0%).",
+      "settles_before_deadline": null
+    }
+  ],
+  "llm": {
+    "used_llm": true,
+    "model_used": "openai/gpt-oss-120b",
+    "prompt_tokens": 1037,
+    "completion_tokens": 331
+  },
+  "output_row": {
+    "case_id": "case_243",
+    "allocations_json": "[{\"ad_variant_id\":\"ad_123\",\"scope\":{\"scope_id\":\"scope_447\"},\"allocation_usd\":155}]",
+    "unallocated_budget_usd": 0,
+    "decision_metrics_json": "[{\"ad_variant_id\":\"ad_123\",\"scope\":{\"scope_id\":\"scope_448\"},\"spend_usd\":1212.12,\"qualifying_outcomes\":264,\"primary\":{\"name\":\"net_value\",\"value\":9875.88,\"unit\":\"USD\",\"status\":\"confirmed\"},\"secondary\":{\"name\":\"coastal_collection_return_rate\",\"value\":7.0,\"unit\":\"percent\",\"numerator\":49,\"denominator\":700,\"status\":\"confirmed\",\"operator\":\"<=\",\"limit\":8,\"meets_limit\":true}},{\"ad_variant_id\":\"ad_123\",\"scope\":{\"scope_id\":\"scope_447\"},\"spend_usd\":969.72,\"qualifying_outcomes\":192,\"primary\":{\"name\":\"net_value\",\"value\":7094.28,\"unit\":\"USD\",\"status\":\"confirmed\"},\"secondary\":{\"name\":\"coastal_collection_return_rate\",\"value\":8.0,\"unit\":\"percent\",\"numerator\":46,\"denominator\":575,\"status\":\"confirmed\",\"operator\":\"<=\",\"limit\":8,\"meets_limit\":true}},{\"ad_variant_id\":\"ad_124\",\"scope\":{\"scope_id\":\"scope_447\"},\"spend_usd\":969.72,\"qualifying_outcomes\":132,\"primary\":{\"name\":\"net_value\",\"value\":4574.28,\"unit\":\"USD\",\"status\":\"confirmed\"},\"secondary\":{\"name\":\"coastal_collection_return_rate\",\"value\":6.0,\"unit\":\"percent\",\"numerator\":27,\"denominator\":450,\"status\":\"confirmed\",\"operator\":\"<=\",\"limit\":8,\"meets_limit\":true}}]",
+    "creative_recommendations_json": "[]",
+    "comparisons_json": "[]",
+    "evidence_refs_json": "[{\"source_id\":\"case_243\",\"detail\":\"Objective net_value on retained_eligible_coastal_collection_order; budget $155; cutoff 2026-06-21; secondary coastal_collection_return_rate <= 8%.\"},{\"source_id\":\"scope_447\",\"detail\":\"Eligible placement in New York. Spend cap $155.\"},{\"source_id\":\"scope_448\",\"detail\":\"Ineligible placement in Massachusetts. Spend cap uncapped.\"},{\"source_id\":\"outcome-report_2047\",\"detail\":\"Massachusetts outcome report for ad_123: 264 (retained_eligible_coastal_collection_order).\"},{\"source_id\":\"secondary-report_1065\",\"detail\":\"coastal_collection_return_rate was 49 of 700 over 7 days.\"},{\"source_id\":\"outcome-report_2043\",\"detail\":\"New York outcome report for ad_123: 192 (retained_eligible_coastal_collection_order).\"},{\"source_id\":\"secondary-report_1063\",\"detail\":\"coastal_collection_return_rate was 46 of 575 over 7 days.\"},{\"source_id\":\"delivery_994\",\"detail\":\"ad_123 ran in New York on 2026-06-01 and spent $969.72.\"},{\"source_id\":\"outcome-report_2045\",\"detail\":\"New York outcome report for ad_124: 132 (retained_eligible_coastal_collection_order).\"},{\"source_id\":\"secondary-report_1064\",\"detail\":\"coastal_collection_return_rate was 27 of 450 over 7 days.\"}]",
+    "rationale": "ad_123 is already at the 8.0% return-rate limit; any additional spend would breach the cap. ad_124 has sufficient margin (6.0%) and an unspent scoped budget of $155, making it the optimal choice for the next $155 investment. Additional evidence on post‑allocation return rates would be needed to reassess if ad_123 could be reconsidered."
+  }
+}

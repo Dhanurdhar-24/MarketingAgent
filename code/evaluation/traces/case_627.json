@@ -1,0 +1,68 @@
+{
+  "case_id": "case_627",
+  "campaign_id": "campaign_30",
+  "as_of": "2026-11-13",
+  "decision_deadline": "2026-11-16",
+  "retrieved": {
+    "scope_ids": [
+      "scope_1377",
+      "scope_1378"
+    ],
+    "delivery_ids": [
+      "delivery_2371",
+      "delivery_2369",
+      "delivery_2370"
+    ],
+    "referenced_delivery_ids": [],
+    "ab_test_ids": [
+      "ab-test_627"
+    ],
+    "ad_ids": [
+      "ad_139",
+      "ad_140",
+      "ad_141",
+      "ad_142",
+      "ad_187",
+      "ad_202",
+      "ad_203"
+    ]
+  },
+  "allocation_mode": "efficiency_waterfall",
+  "allocations": [
+    {
+      "ad_variant_id": "ad_203",
+      "scope_id": "scope_1377",
+      "allocation_usd": 130.0,
+      "rationale_note": "Ranked eligible placement (cost_per_outcome=6.55, secondary=8.16% <= 12.0%)."
+    }
+  ],
+  "unallocated_budget_usd": 0.0,
+  "uncertainty_flags": [
+    {
+      "category": "ineligible_scope",
+      "severity": "blocking",
+      "delivery_id": "delivery_2371",
+      "ad_id": "ad_141",
+      "scope_id": "scope_1378",
+      "source_id": "scope_1378",
+      "message": "Scope scope_1378 (West Coast) is marked ineligible.",
+      "settles_before_deadline": null
+    }
+  ],
+  "llm": {
+    "used_llm": false,
+    "model_used": null,
+    "prompt_tokens": 0,
+    "completion_tokens": 0
+  },
+  "output_row": {
+    "case_id": "case_627",
+    "allocations_json": "[{\"ad_variant_id\":\"ad_203\",\"scope\":{\"scope_id\":\"scope_1377\"},\"allocation_usd\":130}]",
+    "unallocated_budget_usd": 0,
+    "decision_metrics_json": "[{\"ad_variant_id\":\"ad_141\",\"scope\":{\"scope_id\":\"scope_1378\"},\"spend_usd\":516.3,\"qualifying_outcomes\":102,\"primary\":{\"name\":\"cost_per_outcome\",\"value\":5.06,\"unit\":\"USD\",\"status\":\"confirmed\"},\"secondary\":{\"name\":\"workflow_verification_failure_rate\",\"value\":10.09,\"unit\":\"percent\",\"numerator\":66,\"denominator\":654,\"status\":\"confirmed\",\"operator\":\"<=\",\"limit\":12,\"meets_limit\":true}},{\"ad_variant_id\":\"ad_202\",\"scope\":{\"scope_id\":\"scope_1377\"},\"spend_usd\":419.46,\"qualifying_outcomes\":47,\"primary\":{\"name\":\"cost_per_outcome\",\"value\":8.92,\"unit\":\"USD\",\"status\":\"confirmed\"},\"secondary\":{\"name\":\"workflow_verification_failure_rate\",\"value\":8.2,\"unit\":\"percent\",\"numerator\":25,\"denominator\":305,\"status\":\"confirmed\",\"operator\":\"<=\",\"limit\":12,\"meets_limit\":true}},{\"ad_variant_id\":\"ad_203\",\"scope\":{\"scope_id\":\"scope_1377\"},\"spend_usd\":419.46,\"qualifying_outcomes\":64,\"primary\":{\"name\":\"cost_per_outcome\",\"value\":6.55,\"unit\":\"USD\",\"status\":\"confirmed\"},\"secondary\":{\"name\":\"workflow_verification_failure_rate\",\"value\":8.16,\"unit\":\"percent\",\"numerator\":24,\"denominator\":294,\"status\":\"confirmed\",\"operator\":\"<=\",\"limit\":12,\"meets_limit\":true}}]",
+    "creative_recommendations_json": "[{\"ad_variant_id\":\"ad_202\",\"element\":\"video opening\",\"reference\":\"00:05.2–00:06.2\",\"proposed_change\":\"Test opening with the 00:05.2–00:06.2 segment, which achieved 0.85 CTA clicks per 100 starts (35/4128).\",\"source_id\":\"video-segment_575\"}]",
+    "comparisons_json": "[{\"status\":\"analyzed\",\"comparison_id\":\"ab-test_627\",\"arms\":[\"arm_01\",\"arm_02\"],\"varied\":[\"The planned comparison changed the presentation. Use the ad catalog and the delivery playback window to verify the treatment.\"],\"held_fixed\":[\"Same eligible randomized audience, placement, delivery dates and qualifying cohort. Offer and destination held fixed.\"],\"finding\":\"arm_01 ($419, outcomes=47, primary=8.92, secondary=8.2% (25/305), meets_limit=True); arm_02 ($419, outcomes=64, primary=6.55, secondary=8.16% (24/294), meets_limit=True).\"}]",
+    "evidence_refs_json": "[{\"source_id\":\"case_627\",\"detail\":\"Objective cost_per_outcome on first_verified_assigned_workflow_after_install; budget $130; cutoff 2026-11-13; secondary workflow_verification_failure_rate <= 12%.\"},{\"source_id\":\"scope_1377\",\"detail\":\"Eligible placement in Northeast. Spend cap $130.\"},{\"source_id\":\"scope_1378\",\"detail\":\"Ineligible placement in West Coast. Spend cap uncapped.\"},{\"source_id\":\"outcome-report_4978\",\"detail\":\"West Coast outcome report for ad_141: 102 (first_verified_assigned_workflow_after_install).\"},{\"source_id\":\"secondary-report_2382\",\"detail\":\"workflow_verification_failure_rate was 66 of 654 over 3 days.\"},{\"source_id\":\"outcome-report_5240\",\"detail\":\"Northeast outcome report for ad_202: 47 (first_verified_assigned_workflow_after_install).\"},{\"source_id\":\"secondary-report_2380\",\"detail\":\"workflow_verification_failure_rate was 25 of 305 over 3 days.\"},{\"source_id\":\"ad-limit_837\",\"detail\":\"Ad limit $130: Signed trafficking handoff for both trial variants in this placement. The output-verification slot requires the generated draft with its Highlights section visible. A setup modal does not count as a result. The approved package uses the delivered ad and its associated asset, caption, and CTA. Apply the limit to the footage that actually played in this placement.\"},{\"source_id\":\"outcome-report_5241\",\"detail\":\"Northeast outcome report for ad_203: 64 (first_verified_assigned_workflow_after_install).\"},{\"source_id\":\"secondary-report_2381\",\"detail\":\"workflow_verification_failure_rate was 24 of 294 over 3 days.\"},{\"source_id\":\"ad-limit_838\",\"detail\":\"Ad limit $130: Signed trafficking handoff for both trial variants in this placement. The output-verification slot requires the generated draft with its Highlights section visible. A setup modal does not count as a result. The approved package uses the delivered ad and its associated asset, caption, and CTA. Apply the limit to the footage that actually played in this placement.\"},{\"source_id\":\"delivery_2370\",\"detail\":\"ad_203 ran in Northeast on 2026-10-27 and spent $419.46.\"},{\"source_id\":\"ab-test_627\",\"detail\":\"Completed comparison ab-test_627 retrieved at cutoff 2026-11-13.\"}]",
+    "rationale": "Allocated budget to eligible passing placements: ad_203 in scope_1377 ($130)."
+  }
+}

@@ -1,0 +1,53 @@
+{
+  "case_id": "case_36",
+  "campaign_id": "campaign_02",
+  "as_of": "2026-12-16",
+  "decision_deadline": "2026-12-19",
+  "retrieved": {
+    "scope_ids": [
+      "scope_1379"
+    ],
+    "delivery_ids": [
+      "delivery_2372",
+      "delivery_2373"
+    ],
+    "referenced_delivery_ids": [],
+    "ab_test_ids": [],
+    "ad_ids": [
+      "ad_06",
+      "ad_07",
+      "ad_08",
+      "ad_09",
+      "ad_10",
+      "ad_11",
+      "ad_145"
+    ]
+  },
+  "allocation_mode": "efficiency_waterfall",
+  "allocations": [
+    {
+      "ad_variant_id": "ad_09",
+      "scope_id": "scope_1379",
+      "allocation_usd": 125.0,
+      "rationale_note": "Ranked eligible placement (net_value=4819.36, secondary=3.61% <= 6.0%)."
+    }
+  ],
+  "unallocated_budget_usd": 0.0,
+  "uncertainty_flags": [],
+  "llm": {
+    "used_llm": false,
+    "model_used": null,
+    "prompt_tokens": 0,
+    "completion_tokens": 0
+  },
+  "output_row": {
+    "case_id": "case_36",
+    "allocations_json": "[{\"ad_variant_id\":\"ad_09\",\"scope\":{\"scope_id\":\"scope_1379\"},\"allocation_usd\":125}]",
+    "unallocated_budget_usd": 0,
+    "decision_metrics_json": "[{\"ad_variant_id\":\"ad_09\",\"scope\":{\"scope_id\":\"scope_1379\"},\"spend_usd\":1340.64,\"qualifying_outcomes\":280,\"primary\":{\"name\":\"net_value\",\"value\":4819.36,\"unit\":\"USD\",\"status\":\"confirmed\"},\"secondary\":{\"name\":\"late_gift_fulfillment_rate\",\"value\":3.61,\"unit\":\"percent\",\"numerator\":42,\"denominator\":1162,\"status\":\"confirmed\",\"operator\":\"<=\",\"limit\":6,\"meets_limit\":true}},{\"ad_variant_id\":\"ad_11\",\"scope\":{\"scope_id\":\"scope_1379\"},\"spend_usd\":1340.64,\"qualifying_outcomes\":224,\"primary\":{\"name\":\"net_value\",\"value\":4259.36,\"unit\":\"USD\",\"status\":\"confirmed\"},\"secondary\":{\"name\":\"late_gift_fulfillment_rate\",\"value\":3.85,\"unit\":\"percent\",\"numerator\":28,\"denominator\":728,\"status\":\"confirmed\",\"operator\":\"<=\",\"limit\":6,\"meets_limit\":true}}]",
+    "creative_recommendations_json": "[]",
+    "comparisons_json": "[]",
+    "evidence_refs_json": "[{\"source_id\":\"case_36\",\"detail\":\"Objective net_value on net_fulfilled_featured_apple_unit; budget $125; cutoff 2026-12-16; secondary late_gift_fulfillment_rate <= 6%.\"},{\"source_id\":\"scope_1379\",\"detail\":\"Eligible placement in Twin Cities. Spend cap $125.\"},{\"source_id\":\"outcome-report_4980\",\"detail\":\"Twin Cities outcome report for ad_09: 280 (net_fulfilled_featured_apple_unit).\"},{\"source_id\":\"secondary-report_2383\",\"detail\":\"late_gift_fulfillment_rate was 42 of 1162 over 3 days.\"},{\"source_id\":\"delivery_2372\",\"detail\":\"ad_09 ran in Twin Cities on 2026-12-01 and spent $1340.64.\"},{\"source_id\":\"outcome-report_4982\",\"detail\":\"Twin Cities outcome report for ad_11: 224 (net_fulfilled_featured_apple_unit).\"},{\"source_id\":\"secondary-report_2384\",\"detail\":\"late_gift_fulfillment_rate was 28 of 728 over 3 days.\"}]",
+    "rationale": "Allocated budget to eligible passing placements: ad_09 in scope_1379 ($125)."
+  }
+}

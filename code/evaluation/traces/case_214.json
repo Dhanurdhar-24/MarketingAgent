@@ -1,0 +1,106 @@
+{
+  "case_id": "case_214",
+  "campaign_id": "campaign_19",
+  "as_of": "2026-11-20",
+  "decision_deadline": "2026-11-23",
+  "retrieved": {
+    "scope_ids": [
+      "scope_777",
+      "scope_778",
+      "scope_779"
+    ],
+    "delivery_ids": [
+      "delivery_1505",
+      "delivery_1506",
+      "delivery_1507",
+      "delivery_1508",
+      "delivery_1509",
+      "delivery_1510"
+    ],
+    "referenced_delivery_ids": [],
+    "ab_test_ids": [],
+    "ad_ids": [
+      "ad_171",
+      "ad_172",
+      "ad_189",
+      "ad_190",
+      "ad_216",
+      "ad_217",
+      "ad_85",
+      "ad_86",
+      "ad_87",
+      "ad_88",
+      "ad_89",
+      "ad_90",
+      "ad_91"
+    ]
+  },
+  "allocation_mode": "efficiency_waterfall",
+  "allocations": [
+    {
+      "ad_variant_id": "ad_86",
+      "scope_id": "scope_778",
+      "allocation_usd": 120.0,
+      "rationale_note": "Ranked eligible placement (cost_per_outcome=4.16, secondary=7.73% <= 10.0%)."
+    }
+  ],
+  "unallocated_budget_usd": 0.0,
+  "uncertainty_flags": [
+    {
+      "category": "ineligible_scope",
+      "severity": "blocking",
+      "delivery_id": "delivery_1505",
+      "ad_id": "ad_85",
+      "scope_id": "scope_777",
+      "source_id": "scope_777",
+      "message": "Scope scope_777 (Hyderabad) is marked ineligible.",
+      "settles_before_deadline": null
+    },
+    {
+      "category": "ineligible_scope",
+      "severity": "blocking",
+      "delivery_id": "delivery_1506",
+      "ad_id": "ad_86",
+      "scope_id": "scope_777",
+      "source_id": "scope_777",
+      "message": "Scope scope_777 (Hyderabad) is marked ineligible.",
+      "settles_before_deadline": null
+    },
+    {
+      "category": "ineligible_scope",
+      "severity": "blocking",
+      "delivery_id": "delivery_1509",
+      "ad_id": "ad_85",
+      "scope_id": "scope_779",
+      "source_id": "scope_779",
+      "message": "Scope scope_779 (Pune) is marked ineligible.",
+      "settles_before_deadline": null
+    },
+    {
+      "category": "ineligible_scope",
+      "severity": "blocking",
+      "delivery_id": "delivery_1510",
+      "ad_id": "ad_86",
+      "scope_id": "scope_779",
+      "source_id": "scope_779",
+      "message": "Scope scope_779 (Pune) is marked ineligible.",
+      "settles_before_deadline": null
+    }
+  ],
+  "llm": {
+    "used_llm": true,
+    "model_used": "openai/gpt-oss-120b",
+    "prompt_tokens": 1018,
+    "completion_tokens": 421
+  },
+  "output_row": {
+    "case_id": "case_214",
+    "allocations_json": "[{\"ad_variant_id\":\"ad_86\",\"scope\":{\"scope_id\":\"scope_778\"},\"allocation_usd\":120}]",
+    "unallocated_budget_usd": 0,
+    "decision_metrics_json": "[{\"ad_variant_id\":\"ad_85\",\"scope\":{\"scope_id\":\"scope_777\"},\"spend_usd\":956.3,\"qualifying_outcomes\":190,\"primary\":{\"name\":\"cost_per_outcome\",\"value\":5.03,\"unit\":\"USD\",\"status\":\"confirmed\"},\"secondary\":{\"name\":\"first_order_delivery_failure_rate\",\"value\":7.38,\"unit\":\"percent\",\"numerator\":90,\"denominator\":1220,\"status\":\"confirmed\",\"operator\":\"<=\",\"limit\":10,\"meets_limit\":true}},{\"ad_variant_id\":\"ad_86\",\"scope\":{\"scope_id\":\"scope_777\"},\"spend_usd\":956.3,\"qualifying_outcomes\":110,\"primary\":{\"name\":\"cost_per_outcome\",\"value\":8.69,\"unit\":\"USD\",\"status\":\"confirmed\"},\"secondary\":{\"name\":\"first_order_delivery_failure_rate\",\"value\":7.32,\"unit\":\"percent\",\"numerator\":60,\"denominator\":820,\"status\":\"confirmed\",\"operator\":\"<=\",\"limit\":10,\"meets_limit\":true}},{\"ad_variant_id\":\"ad_85\",\"scope\":{\"scope_id\":\"scope_778\"},\"spend_usd\":956.3,\"qualifying_outcomes\":100,\"primary\":{\"name\":\"cost_per_outcome\",\"value\":9.56,\"unit\":\"USD\",\"status\":\"confirmed\"},\"secondary\":{\"name\":\"first_order_delivery_failure_rate\",\"value\":6.9,\"unit\":\"percent\",\"numerator\":40,\"denominator\":580,\"status\":\"confirmed\",\"operator\":\"<=\",\"limit\":10,\"meets_limit\":true}},{\"ad_variant_id\":\"ad_86\",\"scope\":{\"scope_id\":\"scope_778\"},\"spend_usd\":956.3,\"qualifying_outcomes\":230,\"primary\":{\"name\":\"cost_per_outcome\",\"value\":4.16,\"unit\":\"USD\",\"status\":\"confirmed\"},\"secondary\":{\"name\":\"first_order_delivery_failure_rate\",\"value\":7.73,\"unit\":\"percent\",\"numerator\":150,\"denominator\":1940,\"status\":\"confirmed\",\"operator\":\"<=\",\"limit\":10,\"meets_limit\":true}},{\"ad_variant_id\":\"ad_85\",\"scope\":{\"scope_id\":\"scope_779\"},\"spend_usd\":2549.9,\"qualifying_outcomes\":220,\"primary\":{\"name\":\"cost_per_outcome\",\"value\":11.59,\"unit\":\"USD\",\"status\":\"confirmed\"},\"secondary\":{\"name\":\"first_order_delivery_failure_rate\",\"value\":7.53,\"unit\":\"percent\",\"numerator\":140,\"denominator\":1860,\"status\":\"confirmed\",\"operator\":\"<=\",\"limit\":10,\"meets_limit\":true}},{\"ad_variant_id\":\"ad_86\",\"scope\":{\"scope_id\":\"scope_779\"},\"spend_usd\":1806.2,\"qualifying_outcomes\":310,\"primary\":{\"name\":\"cost_per_outcome\",\"value\":5.83,\"unit\":\"USD\",\"status\":\"confirmed\"},\"secondary\":{\"name\":\"first_order_delivery_failure_rate\",\"value\":8.11,\"unit\":\"percent\",\"numerator\":60,\"denominator\":740,\"status\":\"confirmed\",\"operator\":\"<=\",\"limit\":10,\"meets_limit\":true}}]",
+    "creative_recommendations_json": "[]",
+    "comparisons_json": "[]",
+    "evidence_refs_json": "[{\"source_id\":\"case_214\",\"detail\":\"Objective cost_per_outcome on first_paid_delivered_eligible_app_order; budget $120; cutoff 2026-11-20; secondary first_order_delivery_failure_rate <= 10%.\"},{\"source_id\":\"scope_777\",\"detail\":\"Ineligible placement in Hyderabad. Spend cap uncapped.\"},{\"source_id\":\"scope_778\",\"detail\":\"Eligible placement in Hyderabad. Spend cap $120.\"},{\"source_id\":\"scope_779\",\"detail\":\"Ineligible placement in Pune. Spend cap uncapped.\"},{\"source_id\":\"outcome-report_3166\",\"detail\":\"Hyderabad outcome report for ad_85: 190 (first_paid_delivered_eligible_app_order).\"},{\"source_id\":\"secondary-report_1574\",\"detail\":\"first_order_delivery_failure_rate was 90 of 1220 over 3 days.\"},{\"source_id\":\"outcome-report_3168\",\"detail\":\"Hyderabad outcome report for ad_86: 110 (first_paid_delivered_eligible_app_order).\"},{\"source_id\":\"secondary-report_1575\",\"detail\":\"first_order_delivery_failure_rate was 60 of 820 over 3 days.\"},{\"source_id\":\"outcome-report_3170\",\"detail\":\"Hyderabad outcome report for ad_85: 100 (first_paid_delivered_eligible_app_order).\"},{\"source_id\":\"secondary-report_1576\",\"detail\":\"first_order_delivery_failure_rate was 40 of 580 over 3 days.\"},{\"source_id\":\"outcome-report_3172\",\"detail\":\"Hyderabad outcome report for ad_86: 230 (first_paid_delivered_eligible_app_order).\"},{\"source_id\":\"secondary-report_1577\",\"detail\":\"first_order_delivery_failure_rate was 150 of 1940 over 3 days.\"},{\"source_id\":\"delivery_1508\",\"detail\":\"ad_86 ran in Hyderabad on 2026-04-19 and spent $956.3.\"},{\"source_id\":\"outcome-report_3174\",\"detail\":\"Pune outcome report for ad_85: 220 (first_paid_delivered_eligible_app_order).\"},{\"source_id\":\"secondary-report_1578\",\"detail\":\"first_order_delivery_failure_rate was 140 of 1860 over 3 days.\"},{\"source_id\":\"outcome-report_3176\",\"detail\":\"Pune outcome report for ad_86: 310 (first_paid_delivered_eligible_app_order).\"},{\"source_id\":\"secondary-report_1579\",\"detail\":\"first_order_delivery_failure_rate was 60 of 740 over 3 days.\"}]",
+    "rationale": "The only eligible deliveries are 1507 (p=9.56) and 1508 (p=4.16). Delivery 1508, using ad_86 in scope_778 for Hyderabad, delivers qualified first orders at the lowest cost, satisfying the <10% failure rate constraint. Allocating the full $120 budget there maximizes efficiency; additional evidence would be needed only if new creatives or regions become available."
+  }
+}

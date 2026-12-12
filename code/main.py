@@ -61,6 +61,11 @@ def build_parser() -> argparse.ArgumentParser:
         action="store_true",
         help="Enable cached multimodal Groq Vision inspection for creative media assets.",
     )
+    parser.add_argument(
+        "--resume",
+        action="store_true",
+        help="Reuse completed LLM trace JSONs already present in --traces-dir.",
+    )
     return parser
 
 
@@ -94,6 +99,7 @@ def main(argv: Optional[list[str]] = None) -> int:
         inspect_media=args.inspect_media,
         limit=args.limit,
         requests_filename=args.requests,
+        resume=args.resume,
     )
 
     usage_json_path.parent.mkdir(parents=True, exist_ok=True)
@@ -108,6 +114,7 @@ def main(argv: Optional[list[str]] = None) -> int:
         "vision_calls": stats.vision_calls,
         "vision_prompt_tokens": stats.vision_prompt_tokens,
         "vision_completion_tokens": stats.vision_completion_tokens,
+        "by_model": stats.by_model,
         "total_tokens": stats.total_tokens,
         "elapsed_seconds": stats.elapsed_seconds,
     }

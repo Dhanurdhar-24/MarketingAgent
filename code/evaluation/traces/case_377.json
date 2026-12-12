@@ -1,0 +1,70 @@
+{
+  "case_id": "case_377",
+  "campaign_id": "campaign_03",
+  "as_of": "2026-06-06",
+  "decision_deadline": "2026-06-08",
+  "retrieved": {
+    "scope_ids": [
+      "scope_1266",
+      "scope_1267"
+    ],
+    "delivery_ids": [
+      "delivery_2217",
+      "delivery_2215",
+      "delivery_2216"
+    ],
+    "referenced_delivery_ids": [
+      "delivery_2218"
+    ],
+    "ab_test_ids": [],
+    "ad_ids": [
+      "ad_12",
+      "ad_13",
+      "ad_14",
+      "ad_146",
+      "ad_15",
+      "ad_16",
+      "ad_17",
+      "ad_192",
+      "ad_193"
+    ]
+  },
+  "allocation_mode": "efficiency_waterfall",
+  "allocations": [
+    {
+      "ad_variant_id": "ad_13",
+      "scope_id": "scope_1266",
+      "allocation_usd": 130.0,
+      "rationale_note": "Ranked eligible placement (cost_per_outcome=4.42, secondary=6.52% <= 10.0%)."
+    }
+  ],
+  "unallocated_budget_usd": 0.0,
+  "uncertainty_flags": [
+    {
+      "category": "ineligible_scope",
+      "severity": "blocking",
+      "delivery_id": "delivery_2217",
+      "ad_id": "ad_12",
+      "scope_id": "scope_1267",
+      "source_id": "scope_1267",
+      "message": "Scope scope_1267 (Boston) is marked ineligible.",
+      "settles_before_deadline": null
+    }
+  ],
+  "llm": {
+    "used_llm": false,
+    "model_used": null,
+    "prompt_tokens": 0,
+    "completion_tokens": 0
+  },
+  "output_row": {
+    "case_id": "case_377",
+    "allocations_json": "[{\"ad_variant_id\":\"ad_13\",\"scope\":{\"scope_id\":\"scope_1266\"},\"allocation_usd\":130}]",
+    "unallocated_budget_usd": 0,
+    "decision_metrics_json": "[{\"ad_variant_id\":\"ad_12\",\"scope\":{\"scope_id\":\"scope_1267\"},\"spend_usd\":1666.08,\"qualifying_outcomes\":480,\"primary\":{\"name\":\"cost_per_outcome\",\"value\":3.47,\"unit\":\"USD\",\"status\":\"confirmed\"},\"secondary\":{\"name\":\"seven_day_uninstall_rate\",\"value\":7.87,\"unit\":\"percent\",\"numerator\":130,\"denominator\":1651,\"status\":\"confirmed\",\"operator\":\"<=\",\"limit\":10,\"meets_limit\":true}},{\"ad_variant_id\":\"ad_13\",\"scope\":{\"scope_id\":\"scope_1266\"},\"spend_usd\":1414.72,\"qualifying_outcomes\":320,\"primary\":{\"name\":\"cost_per_outcome\",\"value\":4.42,\"unit\":\"USD\",\"status\":\"confirmed\"},\"secondary\":{\"name\":\"seven_day_uninstall_rate\",\"value\":6.52,\"unit\":\"percent\",\"numerator\":39,\"denominator\":598,\"status\":\"confirmed\",\"operator\":\"<=\",\"limit\":10,\"meets_limit\":true}},{\"ad_variant_id\":\"ad_12\",\"scope\":{\"scope_id\":\"scope_1266\"},\"spend_usd\":1414.72,\"qualifying_outcomes\":256,\"primary\":{\"name\":\"cost_per_outcome\",\"value\":5.53,\"unit\":\"USD\",\"status\":\"confirmed\"},\"secondary\":{\"name\":\"seven_day_uninstall_rate\",\"value\":7.69,\"unit\":\"percent\",\"numerator\":60,\"denominator\":780,\"status\":\"confirmed\",\"operator\":\"<=\",\"limit\":10,\"meets_limit\":true}}]",
+    "creative_recommendations_json": "[]",
+    "comparisons_json": "[]",
+    "evidence_refs_json": "[{\"source_id\":\"case_377\",\"detail\":\"Objective cost_per_outcome on first_fulfilled_attributed_app_order; budget $130; cutoff 2026-06-06; secondary seven_day_uninstall_rate <= 10%.\"},{\"source_id\":\"scope_1266\",\"detail\":\"Eligible placement in Seattle. Spend cap $130.\"},{\"source_id\":\"scope_1267\",\"detail\":\"Ineligible placement in Boston. Spend cap uncapped.\"},{\"source_id\":\"outcome-report_4659\",\"detail\":\"Boston outcome report for ad_12: 480 (first_fulfilled_attributed_app_order).\"},{\"source_id\":\"secondary-report_2247\",\"detail\":\"seven_day_uninstall_rate was 130 of 1651 over 7 days.\"},{\"source_id\":\"outcome-report_4655\",\"detail\":\"Seattle outcome report for ad_13: 320 (first_fulfilled_attributed_app_order).\"},{\"source_id\":\"secondary-report_2245\",\"detail\":\"seven_day_uninstall_rate was 39 of 598 over 7 days.\"},{\"source_id\":\"delivery_2215\",\"detail\":\"ad_13 ran in Seattle on 2026-05-26 and spent $1414.72.\"},{\"source_id\":\"outcome-report_4657\",\"detail\":\"Seattle outcome report for ad_12: 256 (first_fulfilled_attributed_app_order).\"},{\"source_id\":\"secondary-report_2246\",\"detail\":\"seven_day_uninstall_rate was 60 of 780 over 7 days.\"},{\"source_id\":\"delivery_2218\",\"detail\":\"Referenced delivery delivery_2218 (ad_17, peer, Seattle).\"}]",
+    "rationale": "Allocated budget to eligible passing placements: ad_13 in scope_1266 ($130)."
+  }
+}

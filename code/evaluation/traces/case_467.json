@@ -1,0 +1,56 @@
+{
+  "case_id": "case_467",
+  "campaign_id": "campaign_03",
+  "as_of": "2026-06-03",
+  "decision_deadline": "2026-06-05",
+  "retrieved": {
+    "scope_ids": [
+      "scope_945",
+      "scope_946"
+    ],
+    "delivery_ids": [
+      "delivery_1762",
+      "delivery_1763"
+    ],
+    "referenced_delivery_ids": [],
+    "ab_test_ids": [],
+    "ad_ids": [
+      "ad_12",
+      "ad_13",
+      "ad_14",
+      "ad_146",
+      "ad_15",
+      "ad_16",
+      "ad_17",
+      "ad_192",
+      "ad_193"
+    ]
+  },
+  "allocation_mode": "efficiency_waterfall",
+  "allocations": [
+    {
+      "ad_variant_id": "ad_13",
+      "scope_id": "scope_945",
+      "allocation_usd": 130.0,
+      "rationale_note": "Ranked eligible placement (cost_per_outcome=6.32, secondary=7.41% <= 10.0%)."
+    }
+  ],
+  "unallocated_budget_usd": 0.0,
+  "uncertainty_flags": [],
+  "llm": {
+    "used_llm": false,
+    "model_used": null,
+    "prompt_tokens": 0,
+    "completion_tokens": 0
+  },
+  "output_row": {
+    "case_id": "case_467",
+    "allocations_json": "[{\"ad_variant_id\":\"ad_13\",\"scope\":{\"scope_id\":\"scope_945\"},\"allocation_usd\":130}]",
+    "unallocated_budget_usd": 0,
+    "decision_metrics_json": "[{\"ad_variant_id\":\"ad_13\",\"scope\":{\"scope_id\":\"scope_945\"},\"spend_usd\":1320.44,\"qualifying_outcomes\":209,\"primary\":{\"name\":\"cost_per_outcome\",\"value\":6.32,\"unit\":\"USD\",\"status\":\"confirmed\"},\"secondary\":{\"name\":\"seven_day_uninstall_rate\",\"value\":7.41,\"unit\":\"percent\",\"numerator\":54,\"denominator\":729,\"status\":\"confirmed\",\"operator\":\"<=\",\"limit\":10,\"meets_limit\":true}},{\"ad_variant_id\":\"ad_12\",\"scope\":{\"scope_id\":\"scope_946\"},\"spend_usd\":1320.44,\"qualifying_outcomes\":143,\"primary\":{\"name\":\"cost_per_outcome\",\"value\":9.23,\"unit\":\"USD\",\"status\":\"confirmed\"},\"secondary\":{\"name\":\"seven_day_uninstall_rate\",\"value\":6.45,\"unit\":\"percent\",\"numerator\":22,\"denominator\":341,\"status\":\"confirmed\",\"operator\":\"<=\",\"limit\":10,\"meets_limit\":true}}]",
+    "creative_recommendations_json": "[]",
+    "comparisons_json": "[]",
+    "evidence_refs_json": "[{\"source_id\":\"case_467\",\"detail\":\"Objective cost_per_outcome on first_fulfilled_attributed_app_order; budget $130; cutoff 2026-06-03; secondary seven_day_uninstall_rate <= 10%.\"},{\"source_id\":\"scope_945\",\"detail\":\"Eligible placement in Seattle. Spend cap $130.\"},{\"source_id\":\"scope_946\",\"detail\":\"Eligible placement in Boston. Spend cap $130.\"},{\"source_id\":\"outcome-report_3703\",\"detail\":\"Seattle outcome report for ad_13: 209 (first_fulfilled_attributed_app_order).\"},{\"source_id\":\"secondary-report_1831\",\"detail\":\"seven_day_uninstall_rate was 54 of 729 over 7 days.\"},{\"source_id\":\"ad-limit_361\",\"detail\":\"Ad limit $130: Updated operations approval for participating store pickup slots. Availability is local and cannot be transferred.\"},{\"source_id\":\"delivery_1762\",\"detail\":\"ad_13 ran in Seattle on 2026-05-12 and spent $1320.44.\"},{\"source_id\":\"outcome-report_3705\",\"detail\":\"Boston outcome report for ad_12: 143 (first_fulfilled_attributed_app_order).\"},{\"source_id\":\"secondary-report_1832\",\"detail\":\"seven_day_uninstall_rate was 22 of 341 over 7 days.\"},{\"source_id\":\"ad-limit_363\",\"detail\":\"Ad limit $65: Approved local backup capacity.\"}]",
+    "rationale": "Allocated budget to eligible passing placements: ad_13 in scope_945 ($130)."
+  }
+}

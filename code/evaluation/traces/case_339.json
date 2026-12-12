@@ -1,0 +1,64 @@
+{
+  "case_id": "case_339",
+  "campaign_id": "campaign_11",
+  "as_of": "2026-12-18",
+  "decision_deadline": "2026-12-21",
+  "retrieved": {
+    "scope_ids": [
+      "scope_498",
+      "scope_499"
+    ],
+    "delivery_ids": [
+      "delivery_1072",
+      "delivery_1073",
+      "delivery_1074"
+    ],
+    "referenced_delivery_ids": [],
+    "ab_test_ids": [],
+    "ad_ids": [
+      "ad_159",
+      "ad_50",
+      "ad_51",
+      "ad_52",
+      "ad_53"
+    ]
+  },
+  "allocation_mode": "efficiency_waterfall",
+  "allocations": [
+    {
+      "ad_variant_id": "ad_50",
+      "scope_id": "scope_498",
+      "allocation_usd": 125.0,
+      "rationale_note": "Ranked eligible placement (net_value=8771.85, secondary=5.34% <= 8.0%)."
+    }
+  ],
+  "unallocated_budget_usd": 0.0,
+  "uncertainty_flags": [
+    {
+      "category": "ineligible_scope",
+      "severity": "blocking",
+      "delivery_id": "delivery_1074",
+      "ad_id": "ad_50",
+      "scope_id": "scope_499",
+      "source_id": "scope_499",
+      "message": "Scope scope_499 (Toronto) is marked ineligible.",
+      "settles_before_deadline": null
+    }
+  ],
+  "llm": {
+    "used_llm": true,
+    "model_used": "openai/gpt-oss-20b",
+    "prompt_tokens": 674,
+    "completion_tokens": 387
+  },
+  "output_row": {
+    "case_id": "case_339",
+    "allocations_json": "[{\"ad_variant_id\":\"ad_50\",\"scope\":{\"scope_id\":\"scope_498\"},\"allocation_usd\":125}]",
+    "unallocated_budget_usd": 0,
+    "decision_metrics_json": "[{\"ad_variant_id\":\"ad_50\",\"scope\":{\"scope_id\":\"scope_498\"},\"spend_usd\":1368.15,\"qualifying_outcomes\":390,\"primary\":{\"name\":\"net_value\",\"value\":8771.85,\"unit\":\"USD\",\"status\":\"confirmed\"},\"secondary\":{\"name\":\"late_gift_delivery_rate\",\"value\":5.34,\"unit\":\"percent\",\"numerator\":91,\"denominator\":1703,\"status\":\"confirmed\",\"operator\":\"<=\",\"limit\":8,\"meets_limit\":true}},{\"ad_variant_id\":\"ad_51\",\"scope\":{\"scope_id\":\"scope_498\"},\"spend_usd\":1368.15,\"qualifying_outcomes\":300,\"primary\":{\"name\":\"net_value\",\"value\":6431.85,\"unit\":\"USD\",\"status\":\"confirmed\"},\"secondary\":{\"name\":\"late_gift_delivery_rate\",\"value\":5.33,\"unit\":\"percent\",\"numerator\":60,\"denominator\":1125,\"status\":\"confirmed\",\"operator\":\"<=\",\"limit\":8,\"meets_limit\":true}},{\"ad_variant_id\":\"ad_50\",\"scope\":{\"scope_id\":\"scope_499\"},\"spend_usd\":1368.15,\"qualifying_outcomes\":465,\"primary\":{\"name\":\"net_value\",\"value\":10721.85,\"unit\":\"USD\",\"status\":\"confirmed\"},\"secondary\":{\"name\":\"late_gift_delivery_rate\",\"value\":5.49,\"unit\":\"percent\",\"numerator\":70,\"denominator\":1274,\"status\":\"confirmed\",\"operator\":\"<=\",\"limit\":8,\"meets_limit\":true}}]",
+    "creative_recommendations_json": "[]",
+    "comparisons_json": "[]",
+    "evidence_refs_json": "[{\"source_id\":\"case_339\",\"detail\":\"Objective net_value on retained_eligible_playset_order; budget $125; cutoff 2026-12-18; secondary late_gift_delivery_rate <= 8%.\"},{\"source_id\":\"scope_498\",\"detail\":\"Eligible placement in Northeast. Spend cap $125.\"},{\"source_id\":\"scope_499\",\"detail\":\"Ineligible placement in Toronto. Spend cap uncapped.\"},{\"source_id\":\"outcome-report_2223\",\"detail\":\"Northeast outcome report for ad_50: 390 (retained_eligible_playset_order).\"},{\"source_id\":\"secondary-report_1141\",\"detail\":\"late_gift_delivery_rate was 91 of 1703 over 3 days.\"},{\"source_id\":\"delivery_1072\",\"detail\":\"ad_50 ran in Northeast on 2026-12-03 and spent $1368.15.\"},{\"source_id\":\"outcome-report_2225\",\"detail\":\"Northeast outcome report for ad_51: 300 (retained_eligible_playset_order).\"},{\"source_id\":\"secondary-report_1142\",\"detail\":\"late_gift_delivery_rate was 60 of 1125 over 3 days.\"},{\"source_id\":\"outcome-report_2228\",\"detail\":\"Toronto outcome report for ad_50: 465 (retained_eligible_playset_order).\"},{\"source_id\":\"secondary-report_1143\",\"detail\":\"late_gift_delivery_rate was 70 of 1274 over 3 days.\"}]",
+    "rationale": "Based on the verified metrics, delivery_1072 (ad_50, scope_498) generated a higher net value ($7,403.70) compared to delivery_1073 ($5,063.70). The paid, fulfilled orders that customers keep through the return window are 390 for 1072 and 300 for 1073, confirming 1072’s superior performance. Therefore, the next $125 should be allocated to ad_50, scope_498. Additional evidence such as return rates or customer retention beyond the return window could refine this recommendation."
+  }
+}

@@ -16,6 +16,7 @@ from analysis.uncertainty_analyzer import UncertaintyReport
 from config import AppConfig
 from retrieval.brief_retriever import RetrievedBriefContext
 from retrieval.performance_retriever import RetrievedPerformance
+from utils.helpers import parse_rate_limit_reset
 from utils.logging_config import get_logger
 
 from .budget_allocator import AllocationPlan
@@ -54,9 +55,13 @@ class GroqChatClient:
     def __init__(
         self,
         api_key: str,
-        model: str = "llama-3.3-70b-versatile",
+        model: str = "openai/gpt-oss-120b",
         timeout_seconds: float = 60.0,
-        max_retries: int = 3,
+        max_retries: int = 10,
+        pool_models: tuple[str, ...] = (
+            "openai/gpt-oss-120b",
+            "openai/gpt-oss-20b",
+        ),
     ) -> None:
         if not api_key:
             raise ValueError("Groq API key must be non-empty")
@@ -64,51 +69,107 @@ class GroqChatClient:
         self._model = model
         self._timeout = timeout_seconds
         self._max_retries = max_retries
+        ordered = [model, *(m for m in pool_models if m != model)]
+        self._models = tuple(ordered)
+        self._call_index = 0
+        self._cooldown_until: dict[str, float] = {}
+        self._tpd_exhausted: set[str] = set()
 
     @property
     def model(self) -> str:
         return self._model
 
     def generate_json(self, system_prompt: str, user_prompt: str) -> LLMCallResult:
-        """Send a JSON-mode chat completion request with exponential backoff on 429/5xx."""
-        payload = {
-            "model": self._model,
-            "messages": [
-                {"role": "system", "content": system_prompt},
-                {"role": "user", "content": user_prompt},
-            ],
-            "temperature": 0.1,
-            "max_tokens": 1400,
-            "response_format": {"type": "json_object"},
-        }
+        """Send a JSON-mode chat completion request across pooled Groq models with pacing."""
+        if len(self._tpd_exhausted) >= len(self._models):
+            raise RuntimeError("All Groq models in pool reached daily token limit (TPD).")
+
         headers = {
             "Authorization": f"Bearer {self._api_key}",
             "Content-Type": "application/json",
         }
 
         last_exc: Optional[Exception] = None
+        num_models = len(self._models)
+        start_idx = self._call_index % num_models
+        self._call_index += 1
+
         for attempt in range(self._max_retries):
+            available = [m for m in self._models if m not in self._tpd_exhausted]
+            if not available:
+                raise RuntimeError("All Groq models in pool reached daily token limit (TPD).")
+
+            model_name = self._models[(start_idx + attempt) % num_models]
+            if model_name in self._tpd_exhausted:
+                model_name = available[0]
+
+            now = time.monotonic()
+            cool_until = self._cooldown_until.get(model_name, 0.0)
+            if cool_until > now:
+                alt_found = False
+                for cand in available:
+                    if self._cooldown_until.get(cand, 0.0) <= now:
+                        model_name = cand
+                        alt_found = True
+                        break
+                if not alt_found:
+                    time.sleep(min(cool_until - now, 25.0))
+
+            payload: dict[str, Any] = {
+                "model": model_name,
+                "messages": [
+                    {"role": "system", "content": system_prompt},
+                    {"role": "user", "content": user_prompt},
+                ],
+                "temperature": 0.1,
+                "max_tokens": 950,
+                "response_format": {"type": "json_object"},
+            }
+            if model_name.startswith("openai/gpt-oss"):
+                payload["reasoning_effort"] = "low"
+
             try:
                 with httpx.Client(timeout=self._timeout) as client:
                     resp = client.post(self.API_URL, json=payload, headers=headers)
                     if resp.status_code in (429, 500, 502, 503, 504):
-                        retry_after = float(resp.headers.get("retry-after", 2 ** attempt))
-                        logger.warning(
-                            "Groq API HTTP %d on attempt %d; retrying in %.1fs",
-                            resp.status_code,
-                            attempt + 1,
-                            retry_after,
+                        body_lower = resp.text.lower()
+                        if resp.status_code == 429 and (
+                            "tokens per day" in body_lower or "tpd" in body_lower
+                        ):
+                            self._tpd_exhausted.add(model_name)
+                            self._cooldown_until[model_name] = time.monotonic() + 3600.0
+                            logger.warning("Groq model %s hit TPD limit; disabling for this run.", model_name)
+                            continue
+                        retry_after = float(resp.headers.get("retry-after", 0.0))
+                        reset_wait = parse_rate_limit_reset(
+                            resp.headers.get("x-ratelimit-reset-tokens"),
+                            default_seconds=2.5 * (attempt + 1),
                         )
-                        time.sleep(min(retry_after, 15.0))
+                        wait_s = min(max(retry_after, reset_wait, 1.5), 35.0)
+                        self._cooldown_until[model_name] = time.monotonic() + wait_s
+                        logger.warning(
+                            "Groq API HTTP %d on %s (attempt %d); cooldown %.1fs",
+                            resp.status_code,
+                            model_name,
+                            attempt + 1,
+                            wait_s,
+                        )
                         continue
                     resp.raise_for_status()
                     data = resp.json()
+                    rem_tok = resp.headers.get("x-ratelimit-remaining-tokens")
+                    if rem_tok is not None and int(rem_tok) < 1400:
+                        pace_s = parse_rate_limit_reset(
+                            resp.headers.get("x-ratelimit-reset-tokens"),
+                            default_seconds=2.0,
+                        )
+                        self._cooldown_until[model_name] = time.monotonic() + min(pace_s + 0.3, 25.0)
                     choices = data.get("choices") or []
                     content = choices[0]["message"]["content"] if choices else "{}"
                     usage = data.get("usage") or {}
                     return LLMCallResult(
                         content=content,
-                        model=data.get("model", self._model),
+                        model=data.get("model", model_name),
                         prompt_tokens=int(usage.get("prompt_tokens", 0)),
                         completion_tokens=int(usage.get("completion_tokens", 0)),
                     )
@@ -134,28 +195,13 @@ class DecisionOutput:
     completion_tokens: int = 0
 
 
-SYSTEM_PROMPT = """You are a rigorous marketing analytics decision assistant.
-You receive pre-computed, verified metrics, uncertainty flags, A/B test analyses, creative copy/visual summaries, and a fixed budget allocation plan.
-
-STRICT RULES:
-1. NEVER invent or alter metric numbers, dates, spend caps, ad_ids, scope_ids, comparison_ids, or source_ids.
-2. NEVER change the provided allocations or unallocated_budget_usd.
-3. Only describe visual attributes if media_summary.status == "inspected" and visual_description is present. If status is "not_inspected", "text_only", or "failed", cite ONLY ad_copy, CTA, and video_segments.
-4. For every completed A/B test in ab_tests, emit one entry in "comparisons" with status="analyzed", the exact comparison_id, arms, varied, held_fixed, and a concise finding citing exact arm spend, outcomes, and secondary limit checks.
-5. Propose a future A/B test (status="proposed", comparison_id=null) ONLY when the client question asks for a creative/follow-up test or when pending/insufficient evidence warrants testing. If test pricing/dates appear in question or ad_limit.reason, include estimated_cost_usd, available_for_test_usd, fits_budget, and fits_deadline (if a deadline for the test result is given).
-6. Output valid JSON matching this exact top-level schema:
-{
-  "creative_recommendations": [
-    {"ad_variant_id": "ad_XX or null", "element": "...", "proposed_change": "...", "reference": "optional exact quote or MM:SS-MM:SS", "reason": "...", "source_id": "valid source_id"}
-  ],
-  "comparisons": [
-    {"status": "analyzed|proposed", "comparison_id": "ab-test_XX or null", "arms": ["..."], "varied": ["..."], "held_fixed": ["..."], "finding": "for analyzed", "decision_rule": "for proposed"}
-  ],
-  "extra_evidence_refs": [
-    {"source_id": "valid source_id", "detail": "concise factual claim"}
-  ],
-  "rationale": "Concise 2-4 sentence explanation covering budget allocation, secondary guardrail, any requested sensitivity/benchmark/test answer, and what additional evidence would change the plan."
-}"""
+SYSTEM_PROMPT = """You are a grounded marketing analyst. Receive verified metrics, uncertainty flags, A/B tests, creatives, and fixed allocations.
+RULES:
+1. NEVER alter numbers, allocations, unallocated_budget_usd, or invent IDs.
+2. Only cite visual details if med_st=="inspected" and vis exists.
+3. For every test in ab, output status="analyzed", comparison_id, arms, varied, held_fixed, and concise finding.
+4. Output status="proposed" (comparison_id=null, arms, varied, held_fixed, decision_rule) ONLY when the question asks for a creative/follow-up test or pending/low-N evidence calls for one. Include estimated_cost_usd, available_for_test_usd, fits_budget, and fits_deadline if test pricing/dates appear.
+5. Return compact JSON with keys: creative_recommendations (array), comparisons (array), extra_evidence_refs (array of {source_id,detail} ONLY for extra ad/segment IDs not already in dels), rationale (2-3 crisp sentences answering the question, constraints, and what evidence would change the plan)."""
 
 
 class DecisionEngine:
@@ -214,6 +260,8 @@ class DecisionEngine:
                 )
                 res = self._llm_client.generate_json(SYSTEM_PROMPT, user_prompt)
                 parsed = json.loads(res.content)
+                if not isinstance(parsed, dict):
+                    raise ValueError(f"Expected JSON object from LLM, got {type(parsed).__name__}")
                 sanitized = _sanitize_llm_output(
                     parsed=parsed,
                     valid_ids=valid_ids,
@@ -270,87 +318,91 @@ def build_evidence_packet(
 ) -> dict[str, Any]:
     """Build a compact, strictly verified evidence dictionary for LLM consumption."""
     req = brief_ctx.request
+    q_lower = req.question.lower()
     bundles_by_del = {b.delivery.delivery_id: b for b in performance.delivery_bundles}
-    comp_engine = ComparisonEngine()
+
+    include_funnel = any(
+        kw in q_lower for kw in ("funnel", "start", "click", "install", "signup", "scheduled", "form")
+    )
+    include_sens = any(
+        kw in q_lower
+        for kw in ("tolerate", "additional", "reversal", "reversed", "cushion", "margin", "room", "drop", "second")
+    )
+    include_creatives = (
+        brief_ctx.mentions_test_constraints
+        or len(ab_analyses) > 0
+        or len(peer_evaluations) > 0
+        or any(
+            kw in q_lower
+            for kw in ("creative", "copy", "video", "image", "still", "opening", "caption", "message", "parlour", "peer", "framing", "scene", "clip", "artwork", "cta")
+        )
+    )
 
     deliveries_payload = []
+    ineligible_summary = []
     for m in analyzed_metrics:
         b = bundles_by_del[m.delivery_id]
-        sens = uncertainty_report.sensitivities.get(m.delivery_id)
-        deliveries_payload.append(
-            {
-                "delivery_id": m.delivery_id,
-                "ad_id": m.ad_id,
-                "scope_id": m.scope_id,
-                "region": b.scope.region,
-                "audience": b.scope.audience,
-                "channel": b.scope.channel,
-                "eligible": m.eligible,
-                "scope_cap_usd": m.effective_scope_cap_usd,
-                "ad_limit": (
-                    {
-                        "limit_id": b.effective_ad_limit.limit_id,
-                        "max_spend_usd": b.effective_ad_limit.max_spend_usd,
-                        "reason": b.effective_ad_limit.reason,
-                    }
-                    if b.effective_ad_limit
-                    else None
-                ),
-                "spend_usd": m.spend_usd,
-                "qualifying_outcomes": m.qualifying_outcomes,
-                "funnel_counts": m.funnel_counts,
-                "primary": {
-                    "name": m.primary.name,
-                    "value": m.primary.value,
-                    "unit": m.primary.unit,
-                    "status": m.primary.status,
-                },
-                "secondary": {
-                    "name": m.secondary.name,
-                    "value": m.secondary.value,
-                    "numerator": m.secondary.numerator,
-                    "denominator": m.secondary.denominator,
-                    "status": m.secondary.status,
-                    "operator": m.secondary.operator,
-                    "limit": m.secondary.limit,
-                    "meets_limit": m.secondary.meets_limit,
-                    "settles_on": str(m.secondary.settles_on) if m.secondary.settles_on else None,
-                },
-                "sensitivity": (
-                    {
-                        "margin_pct": sens.margin_pct,
-                        "perturbed_rate_pct": sens.perturbed_rate_pct,
-                        "perturbed_meets_limit": sens.perturbed_meets_limit,
-                        "max_tolerable_numerator": sens.max_tolerable_numerator,
-                    }
-                    if sens
-                    else None
-                ),
+        if m.eligible is not True and not include_creatives and not include_funnel:
+            ineligible_summary.append(
+                f"{m.delivery_id}:{m.ad_id}@{m.scope_id}({b.scope.region},elig={m.eligible},out={m.qualifying_outcomes},p={m.primary.value})"
+            )
+            continue
+        entry: dict[str, Any] = {
+            "del": m.delivery_id,
+            "ad": m.ad_id,
+            "sc": m.scope_id,
+            "reg": b.scope.region,
+            "elig": m.eligible,
+            "sc_cap": m.effective_scope_cap_usd,
+            "spend": m.spend_usd,
+            "out": m.qualifying_outcomes,
+            "p": m.primary.value,
+            "p_st": m.primary.status,
+            "s": m.secondary.value,
+            "s_nd": f"{m.secondary.numerator}/{m.secondary.denominator}",
+            "s_st": m.secondary.status,
+            "s_ok": m.secondary.meets_limit,
+        }
+        if m.secondary.settles_on:
+            entry["s_set"] = str(m.secondary.settles_on)
+        if b.effective_ad_limit:
+            entry["ad_lim"] = {
+                "id": b.effective_ad_limit.limit_id,
+                "cap": b.effective_ad_limit.max_spend_usd,
+                "why": b.effective_ad_limit.reason,
             }
-        )
+        if include_funnel and m.funnel_counts:
+            entry["fun"] = m.funnel_counts
+        if include_sens:
+            sens = uncertainty_report.sensitivities.get(m.delivery_id)
+            if sens and sens.margin_pct is not None:
+                entry["sens"] = {
+                    "margin": sens.margin_pct,
+                    "pert": sens.perturbed_rate_pct,
+                    "pert_ok": sens.perturbed_meets_limit,
+                    "max_num": sens.max_tolerable_numerator,
+                }
+        deliveries_payload.append(entry)
 
     ab_payload = [
         {
-            "comparison_id": ab.comparison_id,
-            "is_clean_comparison": ab.is_clean_comparison,
-            "isolates_single_change": ab.isolates_single_change,
-            "validity_issues": list(ab.validity_issues),
-            "held_fixed_notes": list(ab.held_fixed_notes),
+            "id": ab.comparison_id,
+            "clean": ab.is_clean_comparison,
+            "single": ab.isolates_single_change,
+            "issues": list(ab.validity_issues),
+            "fixed": list(ab.held_fixed_notes),
             "arms": [
                 {
-                    "arm_id": arm.arm_id,
-                    "ad_ids": list(arm.ad_ids),
-                    "delivery_ids": list(arm.delivery_ids),
-                    "can_pool": arm.can_pool,
-                    "spend_usd": arm.spend_usd,
-                    "qualifying_outcomes": arm.qualifying_outcomes,
-                    "primary_value": arm.primary_value,
-                    "secondary_numerator": arm.secondary_numerator,
-                    "secondary_denominator": arm.secondary_denominator,
-                    "secondary_rate_pct": arm.secondary_rate_pct,
-                    "secondary_status": arm.secondary_status,
-                    "meets_limit": arm.meets_limit,
-                    "changed_elements": list(arm.changed_elements),
+                    "arm": arm.arm_id,
+                    "ads": list(arm.ad_ids),
+                    "dels": list(arm.delivery_ids),
+                    "pool": arm.can_pool,
+                    "spend": arm.spend_usd,
+                    "out": arm.qualifying_outcomes,
+                    "p": arm.primary_value,
+                    "s": f"{arm.secondary_rate_pct}% ({arm.secondary_numerator}/{arm.secondary_denominator})",
+                    "s_ok": arm.meets_limit,
+                    "chg": list(arm.changed_elements),
                 }
                 for arm in ab.arms
             ],
@@ -359,72 +411,81 @@ def build_evidence_packet(
     ]
 
     creatives_payload = []
-    for ad_id, rep in creative_reports.items():
-        seg_summary = []
-        for del_id, segs in rep.video_segments.items():
-            for s in segs:
-                seg_summary.append(
-                    {
-                        "segment_report_id": s.segment_report_id,
-                        "delivery_id": del_id,
-                        "window": s.timestamp_label,
-                        "starts": s.playbacks_at_start,
-                        "ends": s.playbacks_at_end,
-                        "cta_clicks": s.cta_clicks,
-                        "cta_per_100": s.cta_clicks_per_100_starts,
-                    }
-                )
-        creatives_payload.append(
-            {
-                "ad_id": ad_id,
-                "ad_source": rep.ad_source,
-                "brand": rep.brand,
-                "ad_copy": rep.ad_copy,
-                "cta": rep.cta,
-                "incentives": list(rep.detected_incentives),
-                "media_status": rep.media_summary.status,
-                "visual_description": rep.media_summary.visual_description,
-                "video_segments": seg_summary,
-            }
+    if include_creatives:
+        focus_ads = (
+            {a.ad_variant_id for a in allocation_plan.allocations}
+            | set(brief_ctx.referenced_ad_ids)
+            | {ad_id for ab in ab_analyses for arm in ab.arms for ad_id in arm.ad_ids}
+            | {p.ad_id for p in peer_evaluations}
         )
-
-    return {
-        "case_id": req.case_id,
-        "campaign_id": req.campaign_id,
-        "question": req.question,
-        "as_of": str(req.as_of),
-        "decision_deadline": str(req.decision_deadline),
-        "budget_usd": req.budget_usd,
-        "objective": req.objective,
-        "success_event": req.success_event,
-        "secondary_limit": f"{req.secondary_metric} {req.secondary_operator} {req.secondary_limit_pct}%",
-        "brief_qualifying_outcome": brief_ctx.brief.qualifying_outcome,
-        "fixed_allocations": [
-            {
-                "ad_variant_id": a.ad_variant_id,
-                "scope_id": a.scope_id,
-                "allocation_usd": a.allocation_usd,
+        for ad_id, rep in creative_reports.items():
+            seg_summary = [
+                {
+                    "id": s.segment_report_id,
+                    "del": del_id,
+                    "win": s.timestamp_label,
+                    "st": s.playbacks_at_start,
+                    "cta": s.cta_clicks,
+                    "per100": s.cta_clicks_per_100_starts,
+                }
+                for del_id, segs in rep.video_segments.items()
+                for s in segs
+            ]
+            if focus_ads and ad_id not in focus_ads and not seg_summary and rep.ad_source != "peer":
+                continue
+            c_entry: dict[str, Any] = {
+                "ad": ad_id,
+                "src": rep.ad_source,
+                "copy": rep.ad_copy,
+                "cta": rep.cta,
+                "med_st": rep.media_summary.status,
             }
+            if rep.media_summary.visual_description:
+                c_entry["vis"] = rep.media_summary.visual_description
+            if seg_summary:
+                c_entry["segs"] = seg_summary
+            creatives_payload.append(c_entry)
+
+    important_flags = [
+        {"cat": f.category, "src": f.source_id, "msg": f.message}
+        for f in uncertainty_report.flags
+        if f.category in ("pending_outcome", "pending_secondary", "zero_outcomes", "small_sample", "near_limit")
+        and f.severity in ("blocking", "info")
+    ]
+
+    payload: dict[str, Any] = {
+        "case": req.case_id,
+        "q": req.question,
+        "as_of": str(req.as_of),
+        "deadline": str(req.decision_deadline),
+        "budget": req.budget_usd,
+        "obj": req.objective,
+        "sec_lim": f"{req.secondary_metric} {req.secondary_operator} {req.secondary_limit_pct}%",
+        "alloc": [
+            {"ad": a.ad_variant_id, "sc": a.scope_id, "usd": a.allocation_usd}
             for a in allocation_plan.allocations
         ],
-        "unallocated_budget_usd": allocation_plan.unallocated_budget_usd,
-        "deliveries": deliveries_payload,
-        "uncertainty_flags": [
-            {"category": f.category, "severity": f.severity, "source_id": f.source_id, "message": f.message}
-            for f in uncertainty_report.flags
-        ],
-        "ab_tests": ab_payload,
-        "peer_evaluations": [
+        "unalloc": allocation_plan.unallocated_budget_usd,
+        "dels": deliveries_payload,
+        "flags": important_flags,
+    }
+    if ineligible_summary:
+        payload["inelig_dels"] = ineligible_summary
+    if ab_payload:
+        payload["ab"] = ab_payload
+    if peer_evaluations:
+        payload["peers"] = [
             {
-                "delivery_id": p.delivery_id,
-                "ad_id": p.ad_id,
-                "is_valid_benchmark": p.is_valid_benchmark,
-                "reasons": list(p.reasons),
+                "del": p.delivery_id,
+                "ad": p.ad_id,
+                "valid": p.is_valid_benchmark,
+                "why": list(p.reasons),
             }
             for p in peer_evaluations
-        ],
-        "creatives": creatives_payload,
-    }
+        ]
+    if creatives_payload:
+        payload["creatives"] = creatives_payload
+    return payload
 
 
 def _collect_valid_ids(
@@ -506,6 +567,17 @@ def _sanitize_llm_output(
             rec["source_id"] = src_id
         creative_recs.append(rec)
 
+    def _as_str_list(val: Any) -> list[str]:
+        if isinstance(val, str):
+            return [val.strip()] if val.strip() else []
+        if isinstance(val, list):
+            return [str(x).strip() for x in val if str(x).strip()]
+        return []
+
+    fb_analyzed_by_id = {
+        c["comparison_id"]: c for c in fallback["comparisons"] if c["status"] == "analyzed"
+    }
+
     comparisons: list[dict[str, Any]] = []
     seen_analyzed_ids: set[str] = set()
     for comp in parsed.get("comparisons") or []:
@@ -519,19 +591,31 @@ def _sanitize_llm_output(
             if comp_id not in valid_ids["comparison_ids"]:
                 continue
             seen_analyzed_ids.add(comp_id)
-        else:
-            comp_id = None
+            # Enforce deterministic arms & exact numeric finding from ABTestAnalysis
+            fb_ab = fb_analyzed_by_id.get(comp_id)
+            arms_list = fb_ab["arms"] if fb_ab else _as_str_list(comp.get("arms"))
+            varied_list = _as_str_list(comp.get("varied")) or (fb_ab["varied"] if fb_ab else [])
+            fixed_list = _as_str_list(comp.get("held_fixed")) or (fb_ab["held_fixed"] if fb_ab else [])
+            finding_str = fb_ab["finding"] if fb_ab else str(comp.get("finding", "")).strip()
+            cleaned = {
+                "status": "analyzed",
+                "comparison_id": comp_id,
+                "arms": arms_list,
+                "varied": varied_list,
+                "held_fixed": fixed_list,
+                "finding": finding_str,
+            }
+            comparisons.append(cleaned)
+            continue
 
-        cleaned: dict[str, Any] = {
-            "status": status,
-            "comparison_id": comp_id,
-            "arms": [str(x) for x in (comp.get("arms") or [])],
-            "varied": [str(x) for x in (comp.get("varied") or [])],
-            "held_fixed": [str(x) for x in (comp.get("held_fixed") or [])],
+        cleaned = {
+            "status": "proposed",
+            "comparison_id": None,
+            "arms": _as_str_list(comp.get("arms")),
+            "varied": _as_str_list(comp.get("varied")),
+            "held_fixed": _as_str_list(comp.get("held_fixed")),
         }
-        if status == "analyzed" and comp.get("finding"):
-            cleaned["finding"] = str(comp["finding"]).strip()
-        elif status == "proposed" and comp.get("decision_rule"):
+        if comp.get("decision_rule"):
             cleaned["decision_rule"] = str(comp["decision_rule"]).strip()
 
         for opt_key in (

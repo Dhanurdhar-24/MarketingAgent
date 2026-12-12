@@ -1,0 +1,69 @@
+{
+  "case_id": "case_384",
+  "campaign_id": "campaign_20",
+  "as_of": "2026-09-27",
+  "decision_deadline": "2026-09-30",
+  "retrieved": {
+    "scope_ids": [
+      "scope_1271",
+      "scope_1272"
+    ],
+    "delivery_ids": [
+      "delivery_2224",
+      "delivery_2222",
+      "delivery_2223"
+    ],
+    "referenced_delivery_ids": [
+      "delivery_2225"
+    ],
+    "ab_test_ids": [],
+    "ad_ids": [
+      "ad_173",
+      "ad_218",
+      "ad_219",
+      "ad_92",
+      "ad_93",
+      "ad_94",
+      "ad_95",
+      "ad_96"
+    ]
+  },
+  "allocation_mode": "efficiency_waterfall",
+  "allocations": [
+    {
+      "ad_variant_id": "ad_92",
+      "scope_id": "scope_1271",
+      "allocation_usd": 125.0,
+      "rationale_note": "Ranked eligible placement (cost_per_outcome=4.72, secondary=6.25% <= 10.0%)."
+    }
+  ],
+  "unallocated_budget_usd": 0.0,
+  "uncertainty_flags": [
+    {
+      "category": "ineligible_scope",
+      "severity": "blocking",
+      "delivery_id": "delivery_2224",
+      "ad_id": "ad_93",
+      "scope_id": "scope_1272",
+      "source_id": "scope_1272",
+      "message": "Scope scope_1272 (New York) is marked ineligible.",
+      "settles_before_deadline": null
+    }
+  ],
+  "llm": {
+    "used_llm": false,
+    "model_used": null,
+    "prompt_tokens": 0,
+    "completion_tokens": 0
+  },
+  "output_row": {
+    "case_id": "case_384",
+    "allocations_json": "[{\"ad_variant_id\":\"ad_92\",\"scope\":{\"scope_id\":\"scope_1271\"},\"allocation_usd\":125}]",
+    "unallocated_budget_usd": 0,
+    "decision_metrics_json": "[{\"ad_variant_id\":\"ad_93\",\"scope\":{\"scope_id\":\"scope_1272\"},\"spend_usd\":1250.55,\"qualifying_outcomes\":375,\"primary\":{\"name\":\"cost_per_outcome\",\"value\":3.33,\"unit\":\"USD\",\"status\":\"confirmed\"},\"secondary\":{\"name\":\"eligible_air_monarch_iv_return_rate\",\"value\":8.0,\"unit\":\"percent\",\"numerator\":98,\"denominator\":1225,\"status\":\"confirmed\",\"operator\":\"<=\",\"limit\":10,\"meets_limit\":true}},{\"ad_variant_id\":\"ad_92\",\"scope\":{\"scope_id\":\"scope_1271\"},\"spend_usd\":1061.7,\"qualifying_outcomes\":225,\"primary\":{\"name\":\"cost_per_outcome\",\"value\":4.72,\"unit\":\"USD\",\"status\":\"confirmed\"},\"secondary\":{\"name\":\"eligible_air_monarch_iv_return_rate\",\"value\":6.25,\"unit\":\"percent\",\"numerator\":30,\"denominator\":480,\"status\":\"confirmed\",\"operator\":\"<=\",\"limit\":10,\"meets_limit\":true}},{\"ad_variant_id\":\"ad_93\",\"scope\":{\"scope_id\":\"scope_1271\"},\"spend_usd\":1061.7,\"qualifying_outcomes\":165,\"primary\":{\"name\":\"cost_per_outcome\",\"value\":6.43,\"unit\":\"USD\",\"status\":\"confirmed\"},\"secondary\":{\"name\":\"eligible_air_monarch_iv_return_rate\",\"value\":7.35,\"unit\":\"percent\",\"numerator\":55,\"denominator\":748,\"status\":\"confirmed\",\"operator\":\"<=\",\"limit\":10,\"meets_limit\":true}}]",
+    "creative_recommendations_json": "[]",
+    "comparisons_json": "[]",
+    "evidence_refs_json": "[{\"source_id\":\"case_384\",\"detail\":\"Objective cost_per_outcome on retained_eligible_air_monarch_iv_order; budget $125; cutoff 2026-09-27; secondary eligible_air_monarch_iv_return_rate <= 10%.\"},{\"source_id\":\"scope_1271\",\"detail\":\"Eligible placement in California. Spend cap $125.\"},{\"source_id\":\"scope_1272\",\"detail\":\"Ineligible placement in New York. Spend cap uncapped.\"},{\"source_id\":\"outcome-report_4674\",\"detail\":\"New York outcome report for ad_93: 375 (retained_eligible_air_monarch_iv_order).\"},{\"source_id\":\"secondary-report_2253\",\"detail\":\"eligible_air_monarch_iv_return_rate was 98 of 1225 over 7 days.\"},{\"source_id\":\"outcome-report_4670\",\"detail\":\"California outcome report for ad_92: 225 (retained_eligible_air_monarch_iv_order).\"},{\"source_id\":\"secondary-report_2251\",\"detail\":\"eligible_air_monarch_iv_return_rate was 30 of 480 over 7 days.\"},{\"source_id\":\"delivery_2222\",\"detail\":\"ad_92 ran in California on 2026-09-16 and spent $1061.7.\"},{\"source_id\":\"outcome-report_4672\",\"detail\":\"California outcome report for ad_93: 165 (retained_eligible_air_monarch_iv_order).\"},{\"source_id\":\"secondary-report_2252\",\"detail\":\"eligible_air_monarch_iv_return_rate was 55 of 748 over 7 days.\"},{\"source_id\":\"delivery_2225\",\"detail\":\"Referenced delivery delivery_2225 (ad_95, peer, California).\"}]",
+    "rationale": "Allocated budget to eligible passing placements: ad_92 in scope_1271 ($125)."
+  }
+}

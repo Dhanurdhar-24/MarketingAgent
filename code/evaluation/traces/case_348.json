@@ -1,0 +1,52 @@
+{
+  "case_id": "case_348",
+  "campaign_id": "campaign_07",
+  "as_of": "2026-05-13",
+  "decision_deadline": "2026-05-15",
+  "retrieved": {
+    "scope_ids": [
+      "scope_506"
+    ],
+    "delivery_ids": [
+      "delivery_1084",
+      "delivery_1085"
+    ],
+    "referenced_delivery_ids": [],
+    "ab_test_ids": [],
+    "ad_ids": [
+      "ad_153",
+      "ad_32",
+      "ad_33",
+      "ad_34",
+      "ad_35",
+      "ad_36"
+    ]
+  },
+  "allocation_mode": "efficiency_waterfall",
+  "allocations": [
+    {
+      "ad_variant_id": "ad_33",
+      "scope_id": "scope_506",
+      "allocation_usd": 150.0,
+      "rationale_note": "Ranked eligible placement (cost_per_outcome=6.16, secondary=7.41% <= 10.0%)."
+    }
+  ],
+  "unallocated_budget_usd": 0.0,
+  "uncertainty_flags": [],
+  "llm": {
+    "used_llm": true,
+    "model_used": "openai/gpt-oss-120b",
+    "prompt_tokens": 672,
+    "completion_tokens": 269
+  },
+  "output_row": {
+    "case_id": "case_348",
+    "allocations_json": "[{\"ad_variant_id\":\"ad_33\",\"scope\":{\"scope_id\":\"scope_506\"},\"allocation_usd\":150}]",
+    "unallocated_budget_usd": 0,
+    "decision_metrics_json": "[{\"ad_variant_id\":\"ad_33\",\"scope\":{\"scope_id\":\"scope_506\"},\"spend_usd\":135.61,\"qualifying_outcomes\":22,\"primary\":{\"name\":\"cost_per_outcome\",\"value\":6.16,\"unit\":\"USD\",\"status\":\"confirmed\"},\"secondary\":{\"name\":\"eligible_case_return_rate\",\"value\":7.41,\"unit\":\"percent\",\"numerator\":8,\"denominator\":108,\"status\":\"confirmed\",\"operator\":\"<=\",\"limit\":10,\"meets_limit\":true}},{\"ad_variant_id\":\"ad_34\",\"scope\":{\"scope_id\":\"scope_506\"},\"spend_usd\":135.61,\"qualifying_outcomes\":13,\"primary\":{\"name\":\"cost_per_outcome\",\"value\":10.43,\"unit\":\"USD\",\"status\":\"confirmed\"},\"secondary\":{\"name\":\"eligible_case_return_rate\",\"value\":8.0,\"unit\":\"percent\",\"numerator\":8,\"denominator\":100,\"status\":\"confirmed\",\"operator\":\"<=\",\"limit\":10,\"meets_limit\":true}}]",
+    "creative_recommendations_json": "[]",
+    "comparisons_json": "[]",
+    "evidence_refs_json": "[{\"source_id\":\"case_348\",\"detail\":\"Objective cost_per_outcome on retained_eligible_stack_case_order; budget $150; cutoff 2026-05-13; secondary eligible_case_return_rate <= 10%.\"},{\"source_id\":\"scope_506\",\"detail\":\"Eligible placement in Mumbai. Spend cap uncapped.\"},{\"source_id\":\"outcome-report_2254\",\"detail\":\"Mumbai outcome report for ad_33: 22 (retained_eligible_stack_case_order).\"},{\"source_id\":\"secondary-report_1153\",\"detail\":\"eligible_case_return_rate was 8 of 108 over 7 days.\"},{\"source_id\":\"delivery_1084\",\"detail\":\"ad_33 ran in Mumbai on 2026-05-02 and spent $135.61.\"},{\"source_id\":\"outcome-report_2252\",\"detail\":\"Mumbai outcome report for ad_34: 13 (retained_eligible_stack_case_order).\"},{\"source_id\":\"secondary-report_1154\",\"detail\":\"eligible_case_return_rate was 8 of 100 over 7 days.\"},{\"source_id\":\"ad-limit_105\",\"detail\":\"Ad limit $75: Current approved ceiling for this delivery line.\"}]",
+    "rationale": "Both deliveries have confirmed outcomes (22 + 13 = 35), exceeding the required 11 confirmed outcomes. The full $150 budget is already allocated to ad_33/scope_506, matching the client’s request to commit the remaining funds. Assuming the eligible case return rate stays within the 10% limit (no violation flagged), we can safely commit the $150 today."
+  }
+}

@@ -1,0 +1,68 @@
+{
+  "case_id": "case_164",
+  "campaign_id": "campaign_01",
+  "as_of": "2026-01-29",
+  "decision_deadline": "2026-02-01",
+  "retrieved": {
+    "scope_ids": [
+      "scope_400",
+      "scope_401"
+    ],
+    "delivery_ids": [
+      "delivery_923",
+      "delivery_924",
+      "delivery_925"
+    ],
+    "referenced_delivery_ids": [],
+    "ab_test_ids": [],
+    "ad_ids": [
+      "ad_01",
+      "ad_02",
+      "ad_03",
+      "ad_04",
+      "ad_05",
+      "ad_143",
+      "ad_144",
+      "ad_212",
+      "ad_213"
+    ]
+  },
+  "allocation_mode": "efficiency_waterfall",
+  "allocations": [
+    {
+      "ad_variant_id": "ad_01",
+      "scope_id": "scope_400",
+      "allocation_usd": 120.0,
+      "rationale_note": "Ranked eligible placement (cost_per_outcome=4.14, secondary=9.3% <= 12.0%)."
+    }
+  ],
+  "unallocated_budget_usd": 0.0,
+  "uncertainty_flags": [
+    {
+      "category": "ineligible_scope",
+      "severity": "blocking",
+      "delivery_id": "delivery_925",
+      "ad_id": "ad_01",
+      "scope_id": "scope_401",
+      "source_id": "scope_401",
+      "message": "Scope scope_401 (Toronto) is marked ineligible.",
+      "settles_before_deadline": null
+    }
+  ],
+  "llm": {
+    "used_llm": true,
+    "model_used": "openai/gpt-oss-120b",
+    "prompt_tokens": 996,
+    "completion_tokens": 312
+  },
+  "output_row": {
+    "case_id": "case_164",
+    "allocations_json": "[{\"ad_variant_id\":\"ad_01\",\"scope\":{\"scope_id\":\"scope_400\"},\"allocation_usd\":120}]",
+    "unallocated_budget_usd": 0,
+    "decision_metrics_json": "[{\"ad_variant_id\":\"ad_01\",\"scope\":{\"scope_id\":\"scope_400\"},\"spend_usd\":111.83,\"qualifying_outcomes\":27,\"primary\":{\"name\":\"cost_per_outcome\",\"value\":4.14,\"unit\":\"USD\",\"status\":\"confirmed\"},\"secondary\":{\"name\":\"kit_eligibility_rejection_rate\",\"value\":9.3,\"unit\":\"percent\",\"numerator\":12,\"denominator\":129,\"status\":\"confirmed\",\"operator\":\"<=\",\"limit\":12,\"meets_limit\":true}},{\"ad_variant_id\":\"ad_05\",\"scope\":{\"scope_id\":\"scope_400\"},\"spend_usd\":111.83,\"qualifying_outcomes\":17,\"primary\":{\"name\":\"cost_per_outcome\",\"value\":6.58,\"unit\":\"USD\",\"status\":\"confirmed\"},\"secondary\":{\"name\":\"kit_eligibility_rejection_rate\",\"value\":9.62,\"unit\":\"percent\",\"numerator\":10,\"denominator\":104,\"status\":\"confirmed\",\"operator\":\"<=\",\"limit\":12,\"meets_limit\":true}},{\"ad_variant_id\":\"ad_01\",\"scope\":{\"scope_id\":\"scope_401\"},\"spend_usd\":111.83,\"qualifying_outcomes\":28,\"primary\":{\"name\":\"cost_per_outcome\",\"value\":3.99,\"unit\":\"USD\",\"status\":\"confirmed\"},\"secondary\":{\"name\":\"kit_eligibility_rejection_rate\",\"value\":9.68,\"unit\":\"percent\",\"numerator\":9,\"denominator\":93,\"status\":\"confirmed\",\"operator\":\"<=\",\"limit\":12,\"meets_limit\":true}}]",
+    "creative_recommendations_json": "[]",
+    "comparisons_json": "[]",
+    "evidence_refs_json": "[{\"source_id\":\"case_164\",\"detail\":\"Objective cost_per_outcome on confirmed_eligible_kit_request; budget $120; cutoff 2026-01-29; secondary kit_eligibility_rejection_rate <= 12%.\"},{\"source_id\":\"scope_400\",\"detail\":\"Eligible placement in New York City. Spend cap $120.\"},{\"source_id\":\"scope_401\",\"detail\":\"Ineligible placement in Toronto. Spend cap uncapped.\"},{\"source_id\":\"outcome-report_5212\",\"detail\":\"New York City outcome report for ad_01: 27 (confirmed_eligible_kit_request).\"},{\"source_id\":\"secondary-report_992\",\"detail\":\"kit_eligibility_rejection_rate was 12 of 129 over 3 days.\"},{\"source_id\":\"delivery_923\",\"detail\":\"ad_01 ran in New York City on 2026-01-18 and spent $111.83.\"},{\"source_id\":\"outcome-report_1881\",\"detail\":\"New York City outcome report for ad_05: 17 (confirmed_eligible_kit_request).\"},{\"source_id\":\"secondary-report_993\",\"detail\":\"kit_eligibility_rejection_rate was 10 of 104 over 3 days.\"},{\"source_id\":\"outcome-report_1884\",\"detail\":\"Toronto outcome report for ad_01: 28 (confirmed_eligible_kit_request).\"},{\"source_id\":\"secondary-report_994\",\"detail\":\"kit_eligibility_rejection_rate was 9 of 93 over 3 days.\"}]",
+    "rationale": "Allocate the remaining $120 to creative ad_01, as its NYC delivery record shows 27 confirmed kit requests within budget and satisfies the <=12% rejection rate rule. No additional A/B tests or evidence are needed; further data would only be required if eligibility or rejection metrics changed."
+  }
+}

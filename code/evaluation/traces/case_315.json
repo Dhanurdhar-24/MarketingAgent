@@ -1,0 +1,66 @@
+{
+  "case_id": "case_315",
+  "campaign_id": "campaign_25",
+  "as_of": "2026-07-14",
+  "decision_deadline": "2026-07-17",
+  "retrieved": {
+    "scope_ids": [
+      "scope_487"
+    ],
+    "delivery_ids": [
+      "delivery_1056",
+      "delivery_1057"
+    ],
+    "referenced_delivery_ids": [],
+    "ab_test_ids": [],
+    "ad_ids": [
+      "ad_117",
+      "ad_118",
+      "ad_119",
+      "ad_120",
+      "ad_121",
+      "ad_122",
+      "ad_181",
+      "ad_200",
+      "ad_201"
+    ]
+  },
+  "allocation_mode": "efficiency_waterfall",
+  "allocations": [
+    {
+      "ad_variant_id": "ad_117",
+      "scope_id": "scope_487",
+      "allocation_usd": 150.0,
+      "rationale_note": "Ranked eligible placement (cost_per_outcome=4.26, secondary=7.14% <= 10.0%)."
+    }
+  ],
+  "unallocated_budget_usd": 0.0,
+  "uncertainty_flags": [
+    {
+      "category": "near_limit",
+      "severity": "info",
+      "delivery_id": "delivery_1056",
+      "ad_id": "ad_117",
+      "scope_id": "scope_487",
+      "source_id": "secondary-report_1125",
+      "message": "ad_117 in scope_487 passes at 7.14% (2/28), but a 1-event shift moves it to 10.71% (breaches 10.0%).",
+      "settles_before_deadline": null
+    }
+  ],
+  "llm": {
+    "used_llm": true,
+    "model_used": "openai/gpt-oss-120b",
+    "prompt_tokens": 1276,
+    "completion_tokens": 398
+  },
+  "output_row": {
+    "case_id": "case_315",
+    "allocations_json": "[{\"ad_variant_id\":\"ad_117\",\"scope\":{\"scope_id\":\"scope_487\"},\"allocation_usd\":150}]",
+    "unallocated_budget_usd": 0,
+    "decision_metrics_json": "[{\"ad_variant_id\":\"ad_117\",\"scope\":{\"scope_id\":\"scope_487\"},\"spend_usd\":85.12,\"qualifying_outcomes\":20,\"primary\":{\"name\":\"cost_per_outcome\",\"value\":4.26,\"unit\":\"USD\",\"status\":\"confirmed\"},\"secondary\":{\"name\":\"eligible_soundgear_clips_return_rate\",\"value\":7.14,\"unit\":\"percent\",\"numerator\":2,\"denominator\":28,\"status\":\"confirmed\",\"operator\":\"<=\",\"limit\":10,\"meets_limit\":true}},{\"ad_variant_id\":\"ad_118\",\"scope\":{\"scope_id\":\"scope_487\"},\"spend_usd\":85.12,\"qualifying_outcomes\":11,\"primary\":{\"name\":\"cost_per_outcome\",\"value\":7.74,\"unit\":\"USD\",\"status\":\"confirmed\"},\"secondary\":{\"name\":\"eligible_soundgear_clips_return_rate\",\"value\":8.0,\"unit\":\"percent\",\"numerator\":4,\"denominator\":50,\"status\":\"confirmed\",\"operator\":\"<=\",\"limit\":10,\"meets_limit\":true}}]",
+    "creative_recommendations_json": "[]",
+    "comparisons_json": "[]",
+    "evidence_refs_json": "[{\"source_id\":\"case_315\",\"detail\":\"Objective cost_per_outcome on retained_eligible_soundgear_clips_order; budget $150; cutoff 2026-07-14; secondary eligible_soundgear_clips_return_rate <= 10%.\"},{\"source_id\":\"scope_487\",\"detail\":\"Eligible placement in California. Spend cap $150.\"},{\"source_id\":\"outcome-report_2189\",\"detail\":\"California outcome report for ad_117: 20 (retained_eligible_soundgear_clips_order).\"},{\"source_id\":\"secondary-report_1125\",\"detail\":\"eligible_soundgear_clips_return_rate was 2 of 28 over 7 days.\"},{\"source_id\":\"delivery_1056\",\"detail\":\"ad_117 ran in California on 2026-07-03 and spent $85.12.\"},{\"source_id\":\"outcome-report_2187\",\"detail\":\"California outcome report for ad_118: 11 (retained_eligible_soundgear_clips_order).\"},{\"source_id\":\"secondary-report_1126\",\"detail\":\"eligible_soundgear_clips_return_rate was 4 of 50 over 7 days.\"},{\"source_id\":\"ad-limit_103\",\"detail\":\"Ad limit $75: Current approved ceiling for this delivery line.\"}]",
+    "rationale": "The allocated $150 for ad_117 (scope_487) already yields 20 confirmed Soundgear Clips outcomes, exceeding the required 9. The current return rate is 7.14%, safely under the 10% limit, and even a single additional return would still keep the rate within the threshold. With $64.88 of the budget unspent, the client can safely commit the remaining funds to continue the proven delivery without needing a new test or creative."
+  }
+}

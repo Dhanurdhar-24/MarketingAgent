@@ -1,0 +1,101 @@
+{
+  "case_id": "case_342",
+  "campaign_id": "campaign_22",
+  "as_of": "2026-07-25",
+  "decision_deadline": "2026-07-27",
+  "retrieved": {
+    "scope_ids": [
+      "scope_859",
+      "scope_860",
+      "scope_861"
+    ],
+    "delivery_ids": [
+      "delivery_1630",
+      "delivery_1631",
+      "delivery_1632",
+      "delivery_1633",
+      "delivery_1634",
+      "delivery_1635"
+    ],
+    "referenced_delivery_ids": [],
+    "ab_test_ids": [],
+    "ad_ids": [
+      "ad_101",
+      "ad_102",
+      "ad_103",
+      "ad_104",
+      "ad_105",
+      "ad_106",
+      "ad_175",
+      "ad_176"
+    ]
+  },
+  "allocation_mode": "efficiency_waterfall",
+  "allocations": [
+    {
+      "ad_variant_id": "ad_101",
+      "scope_id": "scope_860",
+      "allocation_usd": 135.0,
+      "rationale_note": "Ranked eligible placement (cost_per_outcome=6.62, secondary=5.58% <= 8.0%)."
+    }
+  ],
+  "unallocated_budget_usd": 0.0,
+  "uncertainty_flags": [
+    {
+      "category": "zero_cap",
+      "severity": "blocking",
+      "delivery_id": "delivery_1630",
+      "ad_id": "ad_102",
+      "scope_id": "scope_859",
+      "source_id": "scope_859",
+      "message": "Scope scope_859 has a $0 spend cap.",
+      "settles_before_deadline": null
+    },
+    {
+      "category": "zero_cap",
+      "severity": "blocking",
+      "delivery_id": "delivery_1631",
+      "ad_id": "ad_101",
+      "scope_id": "scope_859",
+      "source_id": "scope_859",
+      "message": "Scope scope_859 has a $0 spend cap.",
+      "settles_before_deadline": null
+    },
+    {
+      "category": "ineligible_scope",
+      "severity": "blocking",
+      "delivery_id": "delivery_1634",
+      "ad_id": "ad_102",
+      "scope_id": "scope_861",
+      "source_id": "scope_861",
+      "message": "Scope scope_861 (Orange County) is marked ineligible.",
+      "settles_before_deadline": null
+    },
+    {
+      "category": "ineligible_scope",
+      "severity": "blocking",
+      "delivery_id": "delivery_1635",
+      "ad_id": "ad_101",
+      "scope_id": "scope_861",
+      "source_id": "scope_861",
+      "message": "Scope scope_861 (Orange County) is marked ineligible.",
+      "settles_before_deadline": null
+    }
+  ],
+  "llm": {
+    "used_llm": true,
+    "model_used": "openai/gpt-oss-20b",
+    "prompt_tokens": 869,
+    "completion_tokens": 693
+  },
+  "output_row": {
+    "case_id": "case_342",
+    "allocations_json": "[{\"ad_variant_id\":\"ad_101\",\"scope\":{\"scope_id\":\"scope_860\"},\"allocation_usd\":135}]",
+    "unallocated_budget_usd": 0,
+    "decision_metrics_json": "[{\"ad_variant_id\":\"ad_102\",\"scope\":{\"scope_id\":\"scope_859\"},\"spend_usd\":1006.48,\"qualifying_outcomes\":120,\"primary\":{\"name\":\"cost_per_outcome\",\"value\":8.39,\"unit\":\"USD\",\"status\":\"confirmed\"},\"secondary\":{\"name\":\"paid_pickup_cancellation_rate\",\"value\":5.08,\"unit\":\"percent\",\"numerator\":24,\"denominator\":472,\"status\":\"confirmed\",\"operator\":\"<=\",\"limit\":8,\"meets_limit\":true}},{\"ad_variant_id\":\"ad_101\",\"scope\":{\"scope_id\":\"scope_859\"},\"spend_usd\":1006.48,\"qualifying_outcomes\":56,\"primary\":{\"name\":\"cost_per_outcome\",\"value\":17.97,\"unit\":\"USD\",\"status\":\"confirmed\"},\"secondary\":{\"name\":\"paid_pickup_cancellation_rate\",\"value\":5.5,\"unit\":\"percent\",\"numerator\":66,\"denominator\":1200,\"status\":\"confirmed\",\"operator\":\"<=\",\"limit\":8,\"meets_limit\":true}},{\"ad_variant_id\":\"ad_102\",\"scope\":{\"scope_id\":\"scope_860\"},\"spend_usd\":1006.48,\"qualifying_outcomes\":48,\"primary\":{\"name\":\"cost_per_outcome\",\"value\":20.97,\"unit\":\"USD\",\"status\":\"confirmed\"},\"secondary\":{\"name\":\"paid_pickup_cancellation_rate\",\"value\":5.17,\"unit\":\"percent\",\"numerator\":24,\"denominator\":464,\"status\":\"confirmed\",\"operator\":\"<=\",\"limit\":8,\"meets_limit\":true}},{\"ad_variant_id\":\"ad_101\",\"scope\":{\"scope_id\":\"scope_860\"},\"spend_usd\":1006.48,\"qualifying_outcomes\":152,\"primary\":{\"name\":\"cost_per_outcome\",\"value\":6.62,\"unit\":\"USD\",\"status\":\"confirmed\"},\"secondary\":{\"name\":\"paid_pickup_cancellation_rate\",\"value\":5.58,\"unit\":\"percent\",\"numerator\":65,\"denominator\":1165,\"status\":\"confirmed\",\"operator\":\"<=\",\"limit\":8,\"meets_limit\":true}},{\"ad_variant_id\":\"ad_102\",\"scope\":{\"scope_id\":\"scope_861\"},\"spend_usd\":2683.84,\"qualifying_outcomes\":144,\"primary\":{\"name\":\"cost_per_outcome\",\"value\":18.64,\"unit\":\"USD\",\"status\":\"confirmed\"},\"secondary\":{\"name\":\"paid_pickup_cancellation_rate\",\"value\":4.76,\"unit\":\"percent\",\"numerator\":24,\"denominator\":504,\"status\":\"confirmed\",\"operator\":\"<=\",\"limit\":8,\"meets_limit\":true}},{\"ad_variant_id\":\"ad_101\",\"scope\":{\"scope_id\":\"scope_861\"},\"spend_usd\":1901.04,\"qualifying_outcomes\":216,\"primary\":{\"name\":\"cost_per_outcome\",\"value\":8.8,\"unit\":\"USD\",\"status\":\"confirmed\"},\"secondary\":{\"name\":\"paid_pickup_cancellation_rate\",\"value\":3.92,\"unit\":\"percent\",\"numerator\":16,\"denominator\":408,\"status\":\"confirmed\",\"operator\":\"<=\",\"limit\":8,\"meets_limit\":true}}]",
+    "creative_recommendations_json": "[]",
+    "comparisons_json": "[]",
+    "evidence_refs_json": "[{\"source_id\":\"case_342\",\"detail\":\"Objective cost_per_outcome on fulfilled_paid_featured_tiramisu_drink_order; budget $135; cutoff 2026-07-25; secondary paid_pickup_cancellation_rate <= 8%.\"},{\"source_id\":\"scope_859\",\"detail\":\"Eligible placement in Los Angeles. Spend cap $0.\"},{\"source_id\":\"scope_860\",\"detail\":\"Eligible placement in Los Angeles. Spend cap $135.\"},{\"source_id\":\"scope_861\",\"detail\":\"Ineligible placement in Orange County. Spend cap uncapped.\"},{\"source_id\":\"outcome-report_3429\",\"detail\":\"Los Angeles outcome report for ad_102: 120 (fulfilled_paid_featured_tiramisu_drink_order).\"},{\"source_id\":\"secondary-report_1699\",\"detail\":\"paid_pickup_cancellation_rate was 24 of 472 over 3 days.\"},{\"source_id\":\"outcome-report_3431\",\"detail\":\"Los Angeles outcome report for ad_101: 56 (fulfilled_paid_featured_tiramisu_drink_order).\"},{\"source_id\":\"secondary-report_1700\",\"detail\":\"paid_pickup_cancellation_rate was 66 of 1200 over 3 days.\"},{\"source_id\":\"outcome-report_3433\",\"detail\":\"Los Angeles outcome report for ad_102: 48 (fulfilled_paid_featured_tiramisu_drink_order).\"},{\"source_id\":\"secondary-report_1701\",\"detail\":\"paid_pickup_cancellation_rate was 24 of 464 over 3 days.\"},{\"source_id\":\"outcome-report_3435\",\"detail\":\"Los Angeles outcome report for ad_101: 152 (fulfilled_paid_featured_tiramisu_drink_order).\"},{\"source_id\":\"secondary-report_1702\",\"detail\":\"paid_pickup_cancellation_rate was 65 of 1165 over 3 days.\"},{\"source_id\":\"delivery_1633\",\"detail\":\"ad_101 ran in Los Angeles on 2026-07-08 and spent $1006.48.\"},{\"source_id\":\"outcome-report_3437\",\"detail\":\"Orange County outcome report for ad_102: 144 (fulfilled_paid_featured_tiramisu_drink_order).\"},{\"source_id\":\"secondary-report_1703\",\"detail\":\"paid_pickup_cancellation_rate was 24 of 504 over 3 days.\"},{\"source_id\":\"outcome-report_3439\",\"detail\":\"Orange County outcome report for ad_101: 216 (fulfilled_paid_featured_tiramisu_drink_order).\"},{\"source_id\":\"secondary-report_1704\",\"detail\":\"paid_pickup_cancellation_rate was 16 of 408 over 3 days.\"}]",
+    "rationale": "The most efficient qualified delivery is delivery_1633 (ad_101, scope_860) with a cost per outcome of 6.62 USD. Allocate the remaining 135 USD to this delivery to maximize fulfilled paid featured-drink orders while staying within the budget and meeting the cancellation rate constraint. Future evidence that changes the cost per outcome or eligibility would alter this recommendation."
+  }
+}

@@ -1,0 +1,87 @@
+{
+  "case_id": "case_172",
+  "campaign_id": "campaign_17",
+  "as_of": "2026-04-22",
+  "decision_deadline": "2026-04-26",
+  "retrieved": {
+    "scope_ids": [
+      "scope_406",
+      "scope_407"
+    ],
+    "delivery_ids": [
+      "delivery_934",
+      "delivery_932",
+      "delivery_933"
+    ],
+    "referenced_delivery_ids": [],
+    "ab_test_ids": [],
+    "ad_ids": [
+      "ad_168",
+      "ad_169",
+      "ad_75",
+      "ad_76",
+      "ad_77",
+      "ad_78",
+      "ad_79",
+      "ad_80"
+    ]
+  },
+  "allocation_mode": "efficiency_waterfall",
+  "allocations": [
+    {
+      "ad_variant_id": "ad_76",
+      "scope_id": "scope_406",
+      "allocation_usd": 77.0,
+      "rationale_note": "Ranked eligible placement (cost_per_outcome=12.11, secondary=15.93% <= 18.0%)."
+    }
+  ],
+  "unallocated_budget_usd": 78.0,
+  "uncertainty_flags": [
+    {
+      "category": "ineligible_scope",
+      "severity": "blocking",
+      "delivery_id": "delivery_934",
+      "ad_id": "ad_75",
+      "scope_id": "scope_407",
+      "source_id": "scope_407",
+      "message": "Scope scope_407 (West Midlands) is marked ineligible.",
+      "settles_before_deadline": null
+    },
+    {
+      "category": "small_sample",
+      "severity": "warning",
+      "delivery_id": "delivery_934",
+      "ad_id": "ad_75",
+      "scope_id": "scope_407",
+      "source_id": "outcome-report_1905",
+      "message": "ad_75 in scope_407 has a small outcome sample (8 outcomes).",
+      "settles_before_deadline": null
+    },
+    {
+      "category": "zero_outcomes",
+      "severity": "blocking",
+      "delivery_id": "delivery_932",
+      "ad_id": "ad_75",
+      "scope_id": "scope_406",
+      "source_id": "outcome-report_1903",
+      "message": "ad_75 in scope_406 recorded 0 confirmed qualifying outcomes.",
+      "settles_before_deadline": null
+    }
+  ],
+  "llm": {
+    "used_llm": true,
+    "model_used": "openai/gpt-oss-120b",
+    "prompt_tokens": 1011,
+    "completion_tokens": 515
+  },
+  "output_row": {
+    "case_id": "case_172",
+    "allocations_json": "[{\"ad_variant_id\":\"ad_76\",\"scope\":{\"scope_id\":\"scope_406\"},\"allocation_usd\":77}]",
+    "unallocated_budget_usd": 78,
+    "decision_metrics_json": "[{\"ad_variant_id\":\"ad_75\",\"scope\":{\"scope_id\":\"scope_407\"},\"spend_usd\":224.44,\"qualifying_outcomes\":8,\"primary\":{\"name\":\"cost_per_outcome\",\"value\":28.05,\"unit\":\"USD\",\"status\":\"confirmed\"},\"secondary\":{\"name\":\"dealer_no_show_rate\",\"value\":16.0,\"unit\":\"percent\",\"numerator\":28,\"denominator\":175,\"status\":\"confirmed\",\"operator\":\"<=\",\"limit\":18,\"meets_limit\":true}},{\"ad_variant_id\":\"ad_75\",\"scope\":{\"scope_id\":\"scope_406\"},\"spend_usd\":448.88,\"qualifying_outcomes\":0,\"primary\":{\"name\":\"cost_per_outcome\",\"value\":null,\"unit\":\"USD\",\"status\":\"unavailable\"},\"secondary\":{\"name\":\"dealer_no_show_rate\",\"value\":15.57,\"unit\":\"percent\",\"numerator\":38,\"denominator\":244,\"status\":\"confirmed\",\"operator\":\"<=\",\"limit\":18,\"meets_limit\":true}},{\"ad_variant_id\":\"ad_76\",\"scope\":{\"scope_id\":\"scope_406\"},\"spend_usd\":533.04,\"qualifying_outcomes\":44,\"primary\":{\"name\":\"cost_per_outcome\",\"value\":12.11,\"unit\":\"USD\",\"status\":\"confirmed\"},\"secondary\":{\"name\":\"dealer_no_show_rate\",\"value\":15.93,\"unit\":\"percent\",\"numerator\":72,\"denominator\":452,\"status\":\"confirmed\",\"operator\":\"<=\",\"limit\":18,\"meets_limit\":true}}]",
+    "creative_recommendations_json": "[]",
+    "comparisons_json": "[]",
+    "evidence_refs_json": "[{\"source_id\":\"case_172\",\"detail\":\"Objective cost_per_outcome on attended_eligible_kangoo_e_tech_test_drive; budget $155; cutoff 2026-04-22; secondary dealer_no_show_rate <= 18%.\"},{\"source_id\":\"scope_406\",\"detail\":\"Eligible placement in Greater London. Spend cap $155.\"},{\"source_id\":\"scope_407\",\"detail\":\"Ineligible placement in West Midlands. Spend cap uncapped.\"},{\"source_id\":\"outcome-report_1905\",\"detail\":\"West Midlands outcome report for ad_75: 8 (attended_eligible_kangoo_e_tech_test_drive).\"},{\"source_id\":\"secondary-report_1003\",\"detail\":\"dealer_no_show_rate was 28 of 175 over 3 days.\"},{\"source_id\":\"outcome-report_1903\",\"detail\":\"Greater London outcome report for ad_75: 0 (attended_eligible_kangoo_e_tech_test_drive).\"},{\"source_id\":\"secondary-report_1001\",\"detail\":\"dealer_no_show_rate was 38 of 244 over 3 days.\"},{\"source_id\":\"outcome-report_1901\",\"detail\":\"Greater London outcome report for ad_76: 44 (attended_eligible_kangoo_e_tech_test_drive).\"},{\"source_id\":\"secondary-report_1002\",\"detail\":\"dealer_no_show_rate was 72 of 452 over 3 days.\"},{\"source_id\":\"ad-limit_88\",\"detail\":\"Ad limit $77: Current approved ceiling for this delivery line.\"},{\"source_id\":\"delivery_933\",\"detail\":\"ad_76 ran in Greater London on 2026-04-09 and spent $533.04.\"}]",
+    "rationale": "ad_75 delivered zero qualified test‑drive outcomes despite eligibility, so a follow‑up creative test is warranted. We can allocate the unspent $78 to a new copy variant for ad_75 while keeping audience and objective constant. Evidence of a settled zero‑outcome cohort triggers the recommendation; additional outcome data would be needed to confirm any change before committing further spend."
+  }
+}

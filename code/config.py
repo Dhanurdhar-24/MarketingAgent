@@ -41,8 +41,8 @@ class AppConfig:
     evaluation_dir: Path = field(init=False)
     cache_dir: Path = field(init=False)
     groq_api_key: Optional[str] = field(default=None, repr=False)
-    groq_text_model: str = "llama-3.3-70b-versatile"
-    groq_vision_model: str = "meta-llama/llama-4-scout-17b-16e-instruct"
+    groq_text_model: str = "openai/gpt-oss-20b"
+    groq_vision_model: str = "qwen/qwen3.8-27b"
     log_level: str = "INFO"
 
     SQLITE_TABLES: tuple[str, ...] = (
@@ -89,10 +89,10 @@ class AppConfig:
         return cls(
             repo_root=root,
             groq_api_key=os.getenv("GROQ_API_KEY") or None,
-            groq_text_model=os.getenv("GROQ_TEXT_MODEL", "llama-3.3-70b-versatile"),
+            groq_text_model=os.getenv("GROQ_TEXT_MODEL", "openai/gpt-oss-20b"),
             groq_vision_model=os.getenv(
                 "GROQ_VISION_MODEL",
-                "meta-llama/llama-4-scout-17b-16e-instruct",
+                "qwen/qwen3.8-27b",
             ),
             log_level=os.getenv("LOG_LEVEL", "INFO").upper(),
         )

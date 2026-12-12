@@ -1,0 +1,101 @@
+{
+  "case_id": "case_362",
+  "campaign_id": "campaign_08",
+  "as_of": "2026-11-07",
+  "decision_deadline": "2026-11-11",
+  "retrieved": {
+    "scope_ids": [
+      "scope_874",
+      "scope_875",
+      "scope_876"
+    ],
+    "delivery_ids": [
+      "delivery_1656",
+      "delivery_1657",
+      "delivery_1658",
+      "delivery_1659",
+      "delivery_1660",
+      "delivery_1661"
+    ],
+    "referenced_delivery_ids": [],
+    "ab_test_ids": [],
+    "ad_ids": [
+      "ad_154",
+      "ad_155",
+      "ad_214",
+      "ad_215",
+      "ad_37",
+      "ad_38",
+      "ad_39",
+      "ad_40"
+    ]
+  },
+  "allocation_mode": "efficiency_waterfall",
+  "allocations": [
+    {
+      "ad_variant_id": "ad_37",
+      "scope_id": "scope_874",
+      "allocation_usd": 155.0,
+      "rationale_note": "Ranked eligible placement (cost_per_outcome=5.7, secondary=5.67% <= 8.0%)."
+    }
+  ],
+  "unallocated_budget_usd": 0.0,
+  "uncertainty_flags": [
+    {
+      "category": "ineligible_scope",
+      "severity": "blocking",
+      "delivery_id": "delivery_1658",
+      "ad_id": "ad_37",
+      "scope_id": "scope_875",
+      "source_id": "scope_875",
+      "message": "Scope scope_875 (California) is marked ineligible.",
+      "settles_before_deadline": null
+    },
+    {
+      "category": "ineligible_scope",
+      "severity": "blocking",
+      "delivery_id": "delivery_1659",
+      "ad_id": "ad_38",
+      "scope_id": "scope_875",
+      "source_id": "scope_875",
+      "message": "Scope scope_875 (California) is marked ineligible.",
+      "settles_before_deadline": null
+    },
+    {
+      "category": "ineligible_scope",
+      "severity": "blocking",
+      "delivery_id": "delivery_1660",
+      "ad_id": "ad_37",
+      "scope_id": "scope_876",
+      "source_id": "scope_876",
+      "message": "Scope scope_876 (New York) is marked ineligible.",
+      "settles_before_deadline": null
+    },
+    {
+      "category": "ineligible_scope",
+      "severity": "blocking",
+      "delivery_id": "delivery_1661",
+      "ad_id": "ad_38",
+      "scope_id": "scope_876",
+      "source_id": "scope_876",
+      "message": "Scope scope_876 (New York) is marked ineligible.",
+      "settles_before_deadline": null
+    }
+  ],
+  "llm": {
+    "used_llm": true,
+    "model_used": "openai/gpt-oss-120b",
+    "prompt_tokens": 745,
+    "completion_tokens": 322
+  },
+  "output_row": {
+    "case_id": "case_362",
+    "allocations_json": "[{\"ad_variant_id\":\"ad_37\",\"scope\":{\"scope_id\":\"scope_874\"},\"allocation_usd\":155}]",
+    "unallocated_budget_usd": 0,
+    "decision_metrics_json": "[{\"ad_variant_id\":\"ad_37\",\"scope\":{\"scope_id\":\"scope_874\"},\"spend_usd\":684.08,\"qualifying_outcomes\":120,\"primary\":{\"name\":\"cost_per_outcome\",\"value\":5.7,\"unit\":\"USD\",\"status\":\"confirmed\"},\"secondary\":{\"name\":\"invalid_estimate_rate\",\"value\":5.67,\"unit\":\"percent\",\"numerator\":40,\"denominator\":705,\"status\":\"confirmed\",\"operator\":\"<=\",\"limit\":8,\"meets_limit\":true}},{\"ad_variant_id\":\"ad_38\",\"scope\":{\"scope_id\":\"scope_874\"},\"spend_usd\":684.08,\"qualifying_outcomes\":56,\"primary\":{\"name\":\"cost_per_outcome\",\"value\":12.22,\"unit\":\"USD\",\"status\":\"confirmed\"},\"secondary\":{\"name\":\"invalid_estimate_rate\",\"value\":5.13,\"unit\":\"percent\",\"numerator\":28,\"denominator\":546,\"status\":\"confirmed\",\"operator\":\"<=\",\"limit\":8,\"meets_limit\":true}},{\"ad_variant_id\":\"ad_37\",\"scope\":{\"scope_id\":\"scope_875\"},\"spend_usd\":684.08,\"qualifying_outcomes\":48,\"primary\":{\"name\":\"cost_per_outcome\",\"value\":14.25,\"unit\":\"USD\",\"status\":\"confirmed\"},\"secondary\":{\"name\":\"invalid_estimate_rate\",\"value\":5.3,\"unit\":\"percent\",\"numerator\":35,\"denominator\":660,\"status\":\"confirmed\",\"operator\":\"<=\",\"limit\":8,\"meets_limit\":true}},{\"ad_variant_id\":\"ad_38\",\"scope\":{\"scope_id\":\"scope_875\"},\"spend_usd\":684.08,\"qualifying_outcomes\":152,\"primary\":{\"name\":\"cost_per_outcome\",\"value\":4.5,\"unit\":\"USD\",\"status\":\"confirmed\"},\"secondary\":{\"name\":\"invalid_estimate_rate\",\"value\":6.06,\"unit\":\"percent\",\"numerator\":18,\"denominator\":297,\"status\":\"confirmed\",\"operator\":\"<=\",\"limit\":8,\"meets_limit\":true}},{\"ad_variant_id\":\"ad_37\",\"scope\":{\"scope_id\":\"scope_876\"},\"spend_usd\":1824.24,\"qualifying_outcomes\":144,\"primary\":{\"name\":\"cost_per_outcome\",\"value\":12.67,\"unit\":\"USD\",\"status\":\"confirmed\"},\"secondary\":{\"name\":\"invalid_estimate_rate\",\"value\":3.7,\"unit\":\"percent\",\"numerator\":8,\"denominator\":216,\"status\":\"confirmed\",\"operator\":\"<=\",\"limit\":8,\"meets_limit\":true}},{\"ad_variant_id\":\"ad_38\",\"scope\":{\"scope_id\":\"scope_876\"},\"spend_usd\":1292.24,\"qualifying_outcomes\":216,\"primary\":{\"name\":\"cost_per_outcome\",\"value\":5.98,\"unit\":\"USD\",\"status\":\"confirmed\"},\"secondary\":{\"name\":\"invalid_estimate_rate\",\"value\":5.95,\"unit\":\"percent\",\"numerator\":35,\"denominator\":588,\"status\":\"confirmed\",\"operator\":\"<=\",\"limit\":8,\"meets_limit\":true}}]",
+    "creative_recommendations_json": "[]",
+    "comparisons_json": "[]",
+    "evidence_refs_json": "[{\"source_id\":\"case_362\",\"detail\":\"Objective cost_per_outcome on first_completed_eligible_trade_in_estimate; budget $155; cutoff 2026-11-07; secondary invalid_estimate_rate <= 8%.\"},{\"source_id\":\"scope_874\",\"detail\":\"Eligible placement in California. Spend cap $155.\"},{\"source_id\":\"scope_875\",\"detail\":\"Ineligible placement in California. Spend cap uncapped.\"},{\"source_id\":\"scope_876\",\"detail\":\"Ineligible placement in New York. Spend cap uncapped.\"},{\"source_id\":\"outcome-report_3483\",\"detail\":\"California outcome report for ad_37: 120 (first_completed_eligible_trade_in_estimate).\"},{\"source_id\":\"secondary-report_1725\",\"detail\":\"invalid_estimate_rate was 40 of 705 over 3 days.\"},{\"source_id\":\"delivery_1656\",\"detail\":\"ad_37 ran in California on 2026-10-23 and spent $684.08.\"},{\"source_id\":\"outcome-report_3485\",\"detail\":\"California outcome report for ad_38: 56 (first_completed_eligible_trade_in_estimate).\"},{\"source_id\":\"secondary-report_1726\",\"detail\":\"invalid_estimate_rate was 28 of 546 over 3 days.\"},{\"source_id\":\"outcome-report_3487\",\"detail\":\"California outcome report for ad_37: 48 (first_completed_eligible_trade_in_estimate).\"},{\"source_id\":\"secondary-report_1727\",\"detail\":\"invalid_estimate_rate was 35 of 660 over 3 days.\"},{\"source_id\":\"outcome-report_3489\",\"detail\":\"California outcome report for ad_38: 152 (first_completed_eligible_trade_in_estimate).\"},{\"source_id\":\"secondary-report_1728\",\"detail\":\"invalid_estimate_rate was 18 of 297 over 3 days.\"},{\"source_id\":\"outcome-report_3491\",\"detail\":\"New York outcome report for ad_37: 144 (first_completed_eligible_trade_in_estimate).\"},{\"source_id\":\"secondary-report_1729\",\"detail\":\"invalid_estimate_rate was 8 of 216 over 3 days.\"},{\"source_id\":\"outcome-report_3493\",\"detail\":\"New York outcome report for ad_38: 216 (first_completed_eligible_trade_in_estimate).\"},{\"source_id\":\"secondary-report_1730\",\"detail\":\"invalid_estimate_rate was 35 of 588 over 3 days.\"}]",
+    "rationale": "Delivery_1656 (ad_37, scope_874, California) delivers the cheapest qualified trade‑in at $5.7 per outcome, well under the 8% invalid estimate limit. Allocating the remaining $155 budget here maximizes efficiency; additional spend elsewhere would raise cost per outcome."
+  }
+}

@@ -1,0 +1,75 @@
+{
+  "case_id": "case_70",
+  "campaign_id": "campaign_20",
+  "as_of": "2026-09-23",
+  "decision_deadline": "2026-09-26",
+  "retrieved": {
+    "scope_ids": [
+      "scope_351"
+    ],
+    "delivery_ids": [
+      "delivery_846",
+      "delivery_847"
+    ],
+    "referenced_delivery_ids": [],
+    "ab_test_ids": [],
+    "ad_ids": [
+      "ad_173",
+      "ad_218",
+      "ad_219",
+      "ad_92",
+      "ad_93",
+      "ad_94",
+      "ad_95",
+      "ad_96"
+    ]
+  },
+  "allocation_mode": "efficiency_waterfall",
+  "allocations": [
+    {
+      "ad_variant_id": "ad_92",
+      "scope_id": "scope_351",
+      "allocation_usd": 125.0,
+      "rationale_note": "Ranked eligible placement (cost_per_outcome=4.18, secondary=7.89% <= 10.0%)."
+    }
+  ],
+  "unallocated_budget_usd": 0.0,
+  "uncertainty_flags": [
+    {
+      "category": "near_limit",
+      "severity": "info",
+      "delivery_id": "delivery_846",
+      "ad_id": "ad_92",
+      "scope_id": "scope_351",
+      "source_id": "secondary-report_915",
+      "message": "ad_92 in scope_351 passes at 7.89% (3/38), but a 1-event shift moves it to 10.53% (breaches 10.0%).",
+      "settles_before_deadline": null
+    },
+    {
+      "category": "near_limit",
+      "severity": "info",
+      "delivery_id": "delivery_847",
+      "ad_id": "ad_93",
+      "scope_id": "scope_351",
+      "source_id": "secondary-report_916",
+      "message": "ad_93 in scope_351 passes at 7.69% (3/39), but a 1-event shift moves it to 10.26% (breaches 10.0%).",
+      "settles_before_deadline": null
+    }
+  ],
+  "llm": {
+    "used_llm": false,
+    "model_used": null,
+    "prompt_tokens": 0,
+    "completion_tokens": 0
+  },
+  "output_row": {
+    "case_id": "case_70",
+    "allocations_json": "[{\"ad_variant_id\":\"ad_92\",\"scope\":{\"scope_id\":\"scope_351\"},\"allocation_usd\":125}]",
+    "unallocated_budget_usd": 0,
+    "decision_metrics_json": "[{\"ad_variant_id\":\"ad_92\",\"scope\":{\"scope_id\":\"scope_351\"},\"spend_usd\":79.45,\"qualifying_outcomes\":19,\"primary\":{\"name\":\"cost_per_outcome\",\"value\":4.18,\"unit\":\"USD\",\"status\":\"confirmed\"},\"secondary\":{\"name\":\"eligible_air_monarch_iv_return_rate\",\"value\":7.89,\"unit\":\"percent\",\"numerator\":3,\"denominator\":38,\"status\":\"confirmed\",\"operator\":\"<=\",\"limit\":10,\"meets_limit\":true}},{\"ad_variant_id\":\"ad_93\",\"scope\":{\"scope_id\":\"scope_351\"},\"spend_usd\":79.45,\"qualifying_outcomes\":10,\"primary\":{\"name\":\"cost_per_outcome\",\"value\":7.95,\"unit\":\"USD\",\"status\":\"confirmed\"},\"secondary\":{\"name\":\"eligible_air_monarch_iv_return_rate\",\"value\":7.69,\"unit\":\"percent\",\"numerator\":3,\"denominator\":39,\"status\":\"confirmed\",\"operator\":\"<=\",\"limit\":10,\"meets_limit\":true}}]",
+    "creative_recommendations_json": "[]",
+    "comparisons_json": "[]",
+    "evidence_refs_json": "[{\"source_id\":\"case_70\",\"detail\":\"Objective cost_per_outcome on retained_eligible_air_monarch_iv_order; budget $125; cutoff 2026-09-23; secondary eligible_air_monarch_iv_return_rate <= 10%.\"},{\"source_id\":\"scope_351\",\"detail\":\"Eligible placement in California. Spend cap uncapped.\"},{\"source_id\":\"outcome-report_1703\",\"detail\":\"California outcome report for ad_92: 19 (retained_eligible_air_monarch_iv_order).\"},{\"source_id\":\"secondary-report_915\",\"detail\":\"eligible_air_monarch_iv_return_rate was 3 of 38 over 7 days.\"},{\"source_id\":\"delivery_846\",\"detail\":\"ad_92 ran in California on 2026-09-12 and spent $79.45.\"},{\"source_id\":\"outcome-report_1701\",\"detail\":\"California outcome report for ad_93: 10 (retained_eligible_air_monarch_iv_order).\"},{\"source_id\":\"secondary-report_916\",\"detail\":\"eligible_air_monarch_iv_return_rate was 3 of 39 over 7 days.\"},{\"source_id\":\"ad-limit_73\",\"detail\":\"Ad limit $62: Current approved ceiling for this delivery line.\"}]",
+    "rationale": "Allocated budget to eligible passing placements: ad_92 in scope_351 ($125)."
+  }
+}

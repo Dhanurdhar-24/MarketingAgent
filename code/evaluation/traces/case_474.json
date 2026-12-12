@@ -1,0 +1,66 @@
+{
+  "case_id": "case_474",
+  "campaign_id": "campaign_26",
+  "as_of": "2026-06-20",
+  "decision_deadline": "2026-06-23",
+  "retrieved": {
+    "scope_ids": [
+      "scope_231",
+      "scope_232"
+    ],
+    "delivery_ids": [
+      "delivery_681",
+      "delivery_682",
+      "delivery_683"
+    ],
+    "referenced_delivery_ids": [],
+    "ab_test_ids": [
+      "ab-test_474"
+    ],
+    "ad_ids": [
+      "ad_123",
+      "ad_124",
+      "ad_125",
+      "ad_126",
+      "ad_182"
+    ]
+  },
+  "allocation_mode": "efficiency_waterfall",
+  "allocations": [
+    {
+      "ad_variant_id": "ad_182",
+      "scope_id": "scope_231",
+      "allocation_usd": 155.0,
+      "rationale_note": "Ranked eligible placement (net_value=6749.68, secondary=7.53% <= 8.0%)."
+    }
+  ],
+  "unallocated_budget_usd": 0.0,
+  "uncertainty_flags": [
+    {
+      "category": "ineligible_scope",
+      "severity": "blocking",
+      "delivery_id": "delivery_683",
+      "ad_id": "ad_124",
+      "scope_id": "scope_232",
+      "source_id": "scope_232",
+      "message": "Scope scope_232 (Massachusetts) is marked ineligible.",
+      "settles_before_deadline": null
+    }
+  ],
+  "llm": {
+    "used_llm": false,
+    "model_used": null,
+    "prompt_tokens": 0,
+    "completion_tokens": 0
+  },
+  "output_row": {
+    "case_id": "case_474",
+    "allocations_json": "[{\"ad_variant_id\":\"ad_182\",\"scope\":{\"scope_id\":\"scope_231\"},\"allocation_usd\":155}]",
+    "unallocated_budget_usd": 0,
+    "decision_metrics_json": "[{\"ad_variant_id\":\"ad_123\",\"scope\":{\"scope_id\":\"scope_231\"},\"spend_usd\":642.32,\"qualifying_outcomes\":104,\"primary\":{\"name\":\"net_value\",\"value\":3725.68,\"unit\":\"USD\",\"status\":\"confirmed\"},\"secondary\":{\"name\":\"coastal_collection_return_rate\",\"value\":6.61,\"unit\":\"percent\",\"numerator\":40,\"denominator\":605,\"status\":\"confirmed\",\"operator\":\"<=\",\"limit\":8,\"meets_limit\":true}},{\"ad_variant_id\":\"ad_182\",\"scope\":{\"scope_id\":\"scope_231\"},\"spend_usd\":642.32,\"qualifying_outcomes\":176,\"primary\":{\"name\":\"net_value\",\"value\":6749.68,\"unit\":\"USD\",\"status\":\"confirmed\"},\"secondary\":{\"name\":\"coastal_collection_return_rate\",\"value\":7.53,\"unit\":\"percent\",\"numerator\":56,\"denominator\":744,\"status\":\"confirmed\",\"operator\":\"<=\",\"limit\":8,\"meets_limit\":true}},{\"ad_variant_id\":\"ad_124\",\"scope\":{\"scope_id\":\"scope_232\"},\"spend_usd\":546,\"qualifying_outcomes\":216,\"primary\":{\"name\":\"net_value\",\"value\":8526.0,\"unit\":\"USD\",\"status\":\"confirmed\"},\"secondary\":{\"name\":\"coastal_collection_return_rate\",\"value\":7.23,\"unit\":\"percent\",\"numerator\":48,\"denominator\":664,\"status\":\"confirmed\",\"operator\":\"<=\",\"limit\":8,\"meets_limit\":true}}]",
+    "creative_recommendations_json": "[]",
+    "comparisons_json": "[{\"status\":\"analyzed\",\"comparison_id\":\"ab-test_474\",\"arms\":[\"arm_01\",\"arm_02\"],\"varied\":[\"This is the Bose control in New York. Arm B contains the change. Added an opening line to the existing ad copy. The caption opens with “Looking for the open-ear option? Check availability for Bose Sport Open Earbuds in the Coastal…” The button reads “Shop Now”.\",\"This is the Bose treatment in New York. Added an opening line to the existing ad copy. The caption opens with “Check availability for the Coastal Collection open earbuds first.” The button reads “Shop Now”.\"],\"held_fixed\":[\"Both arms shared audience eligibility, platform and placement, delivery dates, media asset, offer, original body copy, CTA label, and total arm spend. The Bose control ran on Instagram feed in New York on 2026-06-03.\",\"Both arms shared audience eligibility, platform and placement, delivery dates, media asset, offer, original body copy, CTA label, and total arm spend. The Bose treatment ran on Instagram feed in New York on 2026-06-03.\"],\"finding\":\"arm_01 ($642, outcomes=104, primary=3725.68, secondary=6.61% (40/605), meets_limit=True); arm_02 ($642, outcomes=176, primary=6749.68, secondary=7.53% (56/744), meets_limit=True).\"}]",
+    "evidence_refs_json": "[{\"source_id\":\"case_474\",\"detail\":\"Objective net_value on retained_eligible_coastal_collection_order; budget $155; cutoff 2026-06-20; secondary coastal_collection_return_rate <= 8%.\"},{\"source_id\":\"scope_231\",\"detail\":\"Eligible placement in New York. Spend cap $155.\"},{\"source_id\":\"scope_232\",\"detail\":\"Ineligible placement in Massachusetts. Spend cap uncapped.\"},{\"source_id\":\"outcome-report_1418\",\"detail\":\"New York outcome report for ad_123: 104 (retained_eligible_coastal_collection_order).\"},{\"source_id\":\"secondary-report_777\",\"detail\":\"coastal_collection_return_rate was 40 of 605 over 7 days.\"},{\"source_id\":\"outcome-report_1420\",\"detail\":\"New York outcome report for ad_182: 176 (retained_eligible_coastal_collection_order).\"},{\"source_id\":\"secondary-report_778\",\"detail\":\"coastal_collection_return_rate was 56 of 744 over 7 days.\"},{\"source_id\":\"delivery_682\",\"detail\":\"ad_182 ran in New York on 2026-06-03 and spent $642.32.\"},{\"source_id\":\"outcome-report_1422\",\"detail\":\"Massachusetts outcome report for ad_124: 216 (retained_eligible_coastal_collection_order).\"},{\"source_id\":\"secondary-report_779\",\"detail\":\"coastal_collection_return_rate was 48 of 664 over 7 days.\"},{\"source_id\":\"ab-test_474\",\"detail\":\"Completed comparison ab-test_474 retrieved at cutoff 2026-06-20.\"}]",
+    "rationale": "Allocated budget to eligible passing placements: ad_182 in scope_231 ($155)."
+  }
+}

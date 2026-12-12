@@ -1,0 +1,65 @@
+{
+  "case_id": "case_258",
+  "campaign_id": "campaign_23",
+  "as_of": "2026-10-22",
+  "decision_deadline": "2026-10-25",
+  "retrieved": {
+    "scope_ids": [
+      "scope_802",
+      "scope_803"
+    ],
+    "delivery_ids": [
+      "delivery_1548",
+      "delivery_1549",
+      "delivery_1550"
+    ],
+    "referenced_delivery_ids": [],
+    "ab_test_ids": [],
+    "ad_ids": [
+      "ad_107",
+      "ad_108",
+      "ad_109",
+      "ad_110",
+      "ad_111",
+      "ad_112",
+      "ad_177",
+      "ad_178",
+      "ad_191",
+      "ad_204",
+      "ad_205"
+    ]
+  },
+  "allocation_mode": "efficiency_waterfall",
+  "allocations": [
+    {
+      "ad_variant_id": "ad_108",
+      "scope_id": "scope_802",
+      "allocation_usd": 70.0,
+      "rationale_note": "Ranked eligible placement (cost_per_outcome=6.04, secondary=0.0% <= 2.0%)."
+    },
+    {
+      "ad_variant_id": "ad_108",
+      "scope_id": "scope_803",
+      "allocation_usd": 35.0,
+      "rationale_note": "Ranked eligible placement (cost_per_outcome=14.67, secondary=0.0% <= 2.0%)."
+    }
+  ],
+  "unallocated_budget_usd": 35.0,
+  "uncertainty_flags": [],
+  "llm": {
+    "used_llm": true,
+    "model_used": "openai/gpt-oss-120b",
+    "prompt_tokens": 1550,
+    "completion_tokens": 447
+  },
+  "output_row": {
+    "case_id": "case_258",
+    "allocations_json": "[{\"ad_variant_id\":\"ad_108\",\"scope\":{\"scope_id\":\"scope_802\"},\"allocation_usd\":70},{\"ad_variant_id\":\"ad_108\",\"scope\":{\"scope_id\":\"scope_803\"},\"allocation_usd\":35}]",
+    "unallocated_budget_usd": 35,
+    "decision_metrics_json": "[{\"ad_variant_id\":\"ad_107\",\"scope\":{\"scope_id\":\"scope_802\"},\"spend_usd\":483.2,\"qualifying_outcomes\":50,\"primary\":{\"name\":\"cost_per_outcome\",\"value\":9.66,\"unit\":\"USD\",\"status\":\"confirmed\"},\"secondary\":{\"name\":\"live_mode_misrouting_rate\",\"value\":0.0,\"unit\":\"percent\",\"numerator\":0,\"denominator\":360,\"status\":\"confirmed\",\"operator\":\"<=\",\"limit\":2,\"meets_limit\":true}},{\"ad_variant_id\":\"ad_108\",\"scope\":{\"scope_id\":\"scope_802\"},\"spend_usd\":483.2,\"qualifying_outcomes\":80,\"primary\":{\"name\":\"cost_per_outcome\",\"value\":6.04,\"unit\":\"USD\",\"status\":\"confirmed\"},\"secondary\":{\"name\":\"live_mode_misrouting_rate\",\"value\":0.0,\"unit\":\"percent\",\"numerator\":0,\"denominator\":330,\"status\":\"confirmed\",\"operator\":\"<=\",\"limit\":2,\"meets_limit\":true}},{\"ad_variant_id\":\"ad_108\",\"scope\":{\"scope_id\":\"scope_803\"},\"spend_usd\":513.4,\"qualifying_outcomes\":35,\"primary\":{\"name\":\"cost_per_outcome\",\"value\":14.67,\"unit\":\"USD\",\"status\":\"confirmed\"},\"secondary\":{\"name\":\"live_mode_misrouting_rate\",\"value\":0.0,\"unit\":\"percent\",\"numerator\":0,\"denominator\":330,\"status\":\"confirmed\",\"operator\":\"<=\",\"limit\":2,\"meets_limit\":true}}]",
+    "creative_recommendations_json": "[]",
+    "comparisons_json": "[]",
+    "evidence_refs_json": "[{\"source_id\":\"case_258\",\"detail\":\"Objective cost_per_outcome on first_completed_assigned_test_mode_checkout; budget $140; cutoff 2026-10-22; secondary live_mode_misrouting_rate <= 2%.\"},{\"source_id\":\"scope_802\",\"detail\":\"Eligible placement in US Eastern. Spend cap $70.\"},{\"source_id\":\"scope_803\",\"detail\":\"Eligible placement in US Pacific. Spend cap $35.\"},{\"source_id\":\"outcome-report_3255\",\"detail\":\"US Eastern outcome report for ad_107: 50 (first_completed_assigned_test_mode_checkout).\"},{\"source_id\":\"secondary-report_1617\",\"detail\":\"live_mode_misrouting_rate was 0 of 360 over 3 days.\"},{\"source_id\":\"ad-limit_232\",\"detail\":\"Ad limit $70: Placement approval for this variant and segment.\"},{\"source_id\":\"outcome-report_3257\",\"detail\":\"US Eastern outcome report for ad_108: 80 (first_completed_assigned_test_mode_checkout).\"},{\"source_id\":\"secondary-report_1618\",\"detail\":\"live_mode_misrouting_rate was 0 of 330 over 3 days.\"},{\"source_id\":\"ad-limit_233\",\"detail\":\"Ad limit $70: Placement approval for this variant and segment.\"},{\"source_id\":\"delivery_1549\",\"detail\":\"ad_108 ran in US Eastern on 2026-08-10 and spent $483.2.\"},{\"source_id\":\"outcome-report_3259\",\"detail\":\"US Pacific outcome report for ad_108: 35 (first_completed_assigned_test_mode_checkout).\"},{\"source_id\":\"secondary-report_1619\",\"detail\":\"live_mode_misrouting_rate was 0 of 330 over 3 days.\"},{\"source_id\":\"delivery_1550\",\"detail\":\"ad_108 ran in US Pacific on 2026-08-10 and spent $513.4.\"}]",
+    "rationale": "The credited creative is ad_108, which drove the first assigned test-mode checkout. All approved markets (US Eastern for scope_802 and US Pacific for scope_803) are already at their allocated caps (70 USD and 35 USD respectively), leaving no remaining budget room to fund additional spend for this creative. With the unallocated 35 USD unable to be placed in any eligible market, no further funding can be assigned at this time."
+  }
+}

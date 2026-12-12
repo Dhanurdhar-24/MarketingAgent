@@ -1,0 +1,66 @@
+{
+  "case_id": "case_370",
+  "campaign_id": "campaign_09",
+  "as_of": "2026-03-25",
+  "decision_deadline": "2026-03-28",
+  "retrieved": {
+    "scope_ids": [
+      "scope_883",
+      "scope_884"
+    ],
+    "delivery_ids": [
+      "delivery_1668",
+      "delivery_1669"
+    ],
+    "referenced_delivery_ids": [],
+    "ab_test_ids": [],
+    "ad_ids": [
+      "ad_156",
+      "ad_194",
+      "ad_195",
+      "ad_41",
+      "ad_42",
+      "ad_43",
+      "ad_44",
+      "ad_45"
+    ]
+  },
+  "allocation_mode": "efficiency_waterfall",
+  "allocations": [
+    {
+      "ad_variant_id": "ad_42",
+      "scope_id": "scope_884",
+      "allocation_usd": 80.0,
+      "rationale_note": "Ranked eligible placement (cost_per_outcome=5.67, secondary=4.88% <= 10.0%)."
+    }
+  ],
+  "unallocated_budget_usd": 80.0,
+  "uncertainty_flags": [
+    {
+      "category": "zero_cap",
+      "severity": "blocking",
+      "delivery_id": "delivery_1668",
+      "ad_id": "ad_41",
+      "scope_id": "scope_883",
+      "source_id": "ad-limit_309",
+      "message": "Ad ad_41 in scope_883 has $0 cap: Updated operations approval for inventory for eligible Fold8 switchers. Availability is local and cannot be transferred.",
+      "settles_before_deadline": null
+    }
+  ],
+  "llm": {
+    "used_llm": true,
+    "model_used": "openai/gpt-oss-120b",
+    "prompt_tokens": 741,
+    "completion_tokens": 335
+  },
+  "output_row": {
+    "case_id": "case_370",
+    "allocations_json": "[{\"ad_variant_id\":\"ad_42\",\"scope\":{\"scope_id\":\"scope_884\"},\"allocation_usd\":80}]",
+    "unallocated_budget_usd": 80,
+    "decision_metrics_json": "[{\"ad_variant_id\":\"ad_41\",\"scope\":{\"scope_id\":\"scope_883\"},\"spend_usd\":679.84,\"qualifying_outcomes\":168,\"primary\":{\"name\":\"cost_per_outcome\",\"value\":4.05,\"unit\":\"USD\",\"status\":\"confirmed\"},\"secondary\":{\"name\":\"eligible_fold8_return_rate\",\"value\":7.94,\"unit\":\"percent\",\"numerator\":25,\"denominator\":315,\"status\":\"confirmed\",\"operator\":\"<=\",\"limit\":10,\"meets_limit\":true}},{\"ad_variant_id\":\"ad_42\",\"scope\":{\"scope_id\":\"scope_884\"},\"spend_usd\":679.84,\"qualifying_outcomes\":120,\"primary\":{\"name\":\"cost_per_outcome\",\"value\":5.67,\"unit\":\"USD\",\"status\":\"confirmed\"},\"secondary\":{\"name\":\"eligible_fold8_return_rate\",\"value\":4.88,\"unit\":\"percent\",\"numerator\":16,\"denominator\":328,\"status\":\"confirmed\",\"operator\":\"<=\",\"limit\":10,\"meets_limit\":true}}]",
+    "creative_recommendations_json": "[]",
+    "comparisons_json": "[]",
+    "evidence_refs_json": "[{\"source_id\":\"case_370\",\"detail\":\"Objective cost_per_outcome on retained_eligible_fold8_switcher_order; budget $160; cutoff 2026-03-25; secondary eligible_fold8_return_rate <= 10%.\"},{\"source_id\":\"scope_883\",\"detail\":\"Eligible placement in California. Spend cap uncapped.\"},{\"source_id\":\"scope_884\",\"detail\":\"Eligible placement in Texas. Spend cap uncapped.\"},{\"source_id\":\"outcome-report_3507\",\"detail\":\"California outcome report for ad_41: 168 (retained_eligible_fold8_switcher_order).\"},{\"source_id\":\"secondary-report_1737\",\"detail\":\"eligible_fold8_return_rate was 25 of 315 over 7 days.\"},{\"source_id\":\"ad-limit_309\",\"detail\":\"Ad limit $0: Updated operations approval for inventory for eligible Fold8 switchers. Availability is local and cannot be transferred.\"},{\"source_id\":\"outcome-report_3509\",\"detail\":\"Texas outcome report for ad_42: 120 (retained_eligible_fold8_switcher_order).\"},{\"source_id\":\"secondary-report_1738\",\"detail\":\"eligible_fold8_return_rate was 16 of 328 over 7 days.\"},{\"source_id\":\"ad-limit_311\",\"detail\":\"Ad limit $80: Approved local backup capacity.\"},{\"source_id\":\"delivery_1669\",\"detail\":\"ad_42 ran in Texas on 2026-02-19 and spent $679.84.\"}]",
+    "rationale": "We have $80 of unallocated budget and the only remaining capacity is the $80 cap on ad_42 (delivery_1669). Therefore the maximum additional spend that can be used for retained Fold8 switcher orders is $80. No further evidence or tests are required unless new capacity or budget becomes available."
+  }
+}

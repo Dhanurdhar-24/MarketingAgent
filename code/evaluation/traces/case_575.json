@@ -1,0 +1,60 @@
+{
+  "case_id": "case_575",
+  "campaign_id": "campaign_07",
+  "as_of": "2026-05-14",
+  "decision_deadline": "2026-05-16",
+  "retrieved": {
+    "scope_ids": [
+      "scope_1029",
+      "scope_1030"
+    ],
+    "delivery_ids": [
+      "delivery_1877",
+      "delivery_1878",
+      "delivery_1879"
+    ],
+    "referenced_delivery_ids": [],
+    "ab_test_ids": [],
+    "ad_ids": [
+      "ad_153",
+      "ad_32",
+      "ad_33",
+      "ad_34",
+      "ad_35",
+      "ad_36"
+    ]
+  },
+  "allocation_mode": "efficiency_waterfall",
+  "allocations": [
+    {
+      "ad_variant_id": "ad_34",
+      "scope_id": "scope_1029",
+      "allocation_usd": 75.0,
+      "rationale_note": "Ranked eligible placement (cost_per_outcome=3.26, secondary=8.51% <= 10.0%)."
+    },
+    {
+      "ad_variant_id": "ad_34",
+      "scope_id": "scope_1030",
+      "allocation_usd": 35.0,
+      "rationale_note": "Ranked eligible placement (cost_per_outcome=6.29, secondary=7.76% <= 10.0%)."
+    }
+  ],
+  "unallocated_budget_usd": 40.0,
+  "uncertainty_flags": [],
+  "llm": {
+    "used_llm": false,
+    "model_used": null,
+    "prompt_tokens": 0,
+    "completion_tokens": 0
+  },
+  "output_row": {
+    "case_id": "case_575",
+    "allocations_json": "[{\"ad_variant_id\":\"ad_34\",\"scope\":{\"scope_id\":\"scope_1029\"},\"allocation_usd\":75},{\"ad_variant_id\":\"ad_34\",\"scope\":{\"scope_id\":\"scope_1030\"},\"allocation_usd\":35}]",
+    "unallocated_budget_usd": 40,
+    "decision_metrics_json": "[{\"ad_variant_id\":\"ad_34\",\"scope\":{\"scope_id\":\"scope_1029\"},\"spend_usd\":521.36,\"qualifying_outcomes\":160,\"primary\":{\"name\":\"cost_per_outcome\",\"value\":3.26,\"unit\":\"USD\",\"status\":\"confirmed\"},\"secondary\":{\"name\":\"eligible_case_return_rate\",\"value\":8.51,\"unit\":\"percent\",\"numerator\":32,\"denominator\":376,\"status\":\"confirmed\",\"operator\":\"<=\",\"limit\":10,\"meets_limit\":true}},{\"ad_variant_id\":\"ad_33\",\"scope\":{\"scope_id\":\"scope_1029\"},\"spend_usd\":521.36,\"qualifying_outcomes\":112,\"primary\":{\"name\":\"cost_per_outcome\",\"value\":4.66,\"unit\":\"USD\",\"status\":\"confirmed\"},\"secondary\":{\"name\":\"eligible_case_return_rate\",\"value\":7.55,\"unit\":\"percent\",\"numerator\":80,\"denominator\":1060,\"status\":\"confirmed\",\"operator\":\"<=\",\"limit\":10,\"meets_limit\":true}},{\"ad_variant_id\":\"ad_34\",\"scope\":{\"scope_id\":\"scope_1030\"},\"spend_usd\":553.92,\"qualifying_outcomes\":88,\"primary\":{\"name\":\"cost_per_outcome\",\"value\":6.29,\"unit\":\"USD\",\"status\":\"confirmed\"},\"secondary\":{\"name\":\"eligible_case_return_rate\",\"value\":7.76,\"unit\":\"percent\",\"numerator\":108,\"denominator\":1392,\"status\":\"confirmed\",\"operator\":\"<=\",\"limit\":10,\"meets_limit\":true}}]",
+    "creative_recommendations_json": "[]",
+    "comparisons_json": "[]",
+    "evidence_refs_json": "[{\"source_id\":\"case_575\",\"detail\":\"Objective cost_per_outcome on retained_eligible_stack_case_order; budget $150; cutoff 2026-05-14; secondary eligible_case_return_rate <= 10%.\"},{\"source_id\":\"scope_1029\",\"detail\":\"Eligible placement in Mumbai. Spend cap $75.\"},{\"source_id\":\"scope_1030\",\"detail\":\"Eligible placement in Delhi NCR. Spend cap $35.\"},{\"source_id\":\"outcome-report_3946\",\"detail\":\"Mumbai outcome report for ad_34: 160 (retained_eligible_stack_case_order).\"},{\"source_id\":\"secondary-report_1946\",\"detail\":\"eligible_case_return_rate was 32 of 376 over 7 days.\"},{\"source_id\":\"ad-limit_450\",\"detail\":\"Ad limit $75: Placement approval for this variant and segment.\"},{\"source_id\":\"delivery_1877\",\"detail\":\"ad_34 ran in Mumbai on 2025-11-10 and spent $521.36.\"},{\"source_id\":\"outcome-report_3948\",\"detail\":\"Mumbai outcome report for ad_33: 112 (retained_eligible_stack_case_order).\"},{\"source_id\":\"secondary-report_1947\",\"detail\":\"eligible_case_return_rate was 80 of 1060 over 7 days.\"},{\"source_id\":\"ad-limit_451\",\"detail\":\"Ad limit $75: Placement approval for this variant and segment.\"},{\"source_id\":\"outcome-report_3950\",\"detail\":\"Delhi NCR outcome report for ad_34: 88 (retained_eligible_stack_case_order).\"},{\"source_id\":\"secondary-report_1948\",\"detail\":\"eligible_case_return_rate was 108 of 1392 over 7 days.\"},{\"source_id\":\"delivery_1879\",\"detail\":\"ad_34 ran in Delhi NCR on 2025-11-10 and spent $553.92.\"}]",
+    "rationale": "Allocated budget to eligible passing placements: ad_34 in scope_1029 ($75), ad_34 in scope_1030 ($35). Left $40 unallocated due to caps or unconfirmed evidence."
+  }
+}

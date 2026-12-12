@@ -1,0 +1,96 @@
+{
+  "case_id": "case_606",
+  "campaign_id": "campaign_11",
+  "as_of": "2026-12-20",
+  "decision_deadline": "2026-12-23",
+  "retrieved": {
+    "scope_ids": [
+      "scope_1363",
+      "scope_1364",
+      "scope_1365"
+    ],
+    "delivery_ids": [
+      "delivery_2351",
+      "delivery_2352",
+      "delivery_2349",
+      "delivery_2350"
+    ],
+    "referenced_delivery_ids": [],
+    "ab_test_ids": [],
+    "ad_ids": [
+      "ad_159",
+      "ad_50",
+      "ad_51",
+      "ad_52",
+      "ad_53"
+    ]
+  },
+  "allocation_mode": "efficiency_waterfall",
+  "allocations": [
+    {
+      "ad_variant_id": "ad_50",
+      "scope_id": "scope_1364",
+      "allocation_usd": 125.0,
+      "rationale_note": "Ranked eligible placement (net_value=3359.5, secondary=4.44% <= 8.0%)."
+    }
+  ],
+  "unallocated_budget_usd": 0.0,
+  "uncertainty_flags": [
+    {
+      "category": "ineligible_scope",
+      "severity": "blocking",
+      "delivery_id": "delivery_2351",
+      "ad_id": "ad_51",
+      "scope_id": "scope_1365",
+      "source_id": "scope_1365",
+      "message": "Scope scope_1365 (Midwest) is marked ineligible.",
+      "settles_before_deadline": null
+    },
+    {
+      "category": "ineligible_scope",
+      "severity": "blocking",
+      "delivery_id": "delivery_2352",
+      "ad_id": "ad_50",
+      "scope_id": "scope_1363",
+      "source_id": "scope_1363",
+      "message": "Scope scope_1363 (Northeast) is marked ineligible.",
+      "settles_before_deadline": null
+    },
+    {
+      "category": "unavailable_metric",
+      "severity": "blocking",
+      "delivery_id": "delivery_2352",
+      "ad_id": "ad_50",
+      "scope_id": "scope_1363",
+      "source_id": "delivery_2352",
+      "message": "Primary metric is unavailable for ad_50 in scope_1363.",
+      "settles_before_deadline": null
+    },
+    {
+      "category": "unavailable_metric",
+      "severity": "blocking",
+      "delivery_id": "delivery_2352",
+      "ad_id": "ad_50",
+      "scope_id": "scope_1363",
+      "source_id": "delivery_2352",
+      "message": "Secondary metric late_gift_delivery_rate is unavailable for ad_50.",
+      "settles_before_deadline": null
+    }
+  ],
+  "llm": {
+    "used_llm": false,
+    "model_used": null,
+    "prompt_tokens": 0,
+    "completion_tokens": 0
+  },
+  "output_row": {
+    "case_id": "case_606",
+    "allocations_json": "[{\"ad_variant_id\":\"ad_50\",\"scope\":{\"scope_id\":\"scope_1364\"},\"allocation_usd\":125}]",
+    "unallocated_budget_usd": 0,
+    "decision_metrics_json": "[{\"ad_variant_id\":\"ad_51\",\"scope\":{\"scope_id\":\"scope_1365\"},\"spend_usd\":1555.2,\"qualifying_outcomes\":280,\"primary\":{\"name\":\"net_value\",\"value\":5724.8,\"unit\":\"USD\",\"status\":\"confirmed\"},\"secondary\":{\"name\":\"late_gift_delivery_rate\",\"value\":5.51,\"unit\":\"percent\",\"numerator\":49,\"denominator\":889,\"status\":\"confirmed\",\"operator\":\"<=\",\"limit\":8,\"meets_limit\":true}},{\"ad_variant_id\":\"ad_50\",\"scope\":{\"scope_id\":\"scope_1363\"},\"spend_usd\":1247.2,\"qualifying_outcomes\":null,\"primary\":{\"name\":\"net_value\",\"value\":null,\"unit\":\"USD\",\"status\":\"unavailable\"},\"secondary\":{\"name\":\"late_gift_delivery_rate\",\"value\":null,\"unit\":\"percent\",\"numerator\":null,\"denominator\":0,\"status\":\"unavailable\",\"operator\":\"<=\",\"limit\":8,\"meets_limit\":null}},{\"ad_variant_id\":\"ad_50\",\"scope\":{\"scope_id\":\"scope_1364\"},\"spend_usd\":1320.5,\"qualifying_outcomes\":180,\"primary\":{\"name\":\"net_value\",\"value\":3359.5,\"unit\":\"USD\",\"status\":\"confirmed\"},\"secondary\":{\"name\":\"late_gift_delivery_rate\",\"value\":4.44,\"unit\":\"percent\",\"numerator\":12,\"denominator\":270,\"status\":\"confirmed\",\"operator\":\"<=\",\"limit\":8,\"meets_limit\":true}},{\"ad_variant_id\":\"ad_51\",\"scope\":{\"scope_id\":\"scope_1364\"},\"spend_usd\":1320.5,\"qualifying_outcomes\":140,\"primary\":{\"name\":\"net_value\",\"value\":2319.5,\"unit\":\"USD\",\"status\":\"confirmed\"},\"secondary\":{\"name\":\"late_gift_delivery_rate\",\"value\":6.52,\"unit\":\"percent\",\"numerator\":27,\"denominator\":414,\"status\":\"confirmed\",\"operator\":\"<=\",\"limit\":8,\"meets_limit\":true}}]",
+    "creative_recommendations_json": "[]",
+    "comparisons_json": "[]",
+    "evidence_refs_json": "[{\"source_id\":\"case_606\",\"detail\":\"Objective net_value on retained_eligible_playset_order; budget $125; cutoff 2026-12-20; secondary late_gift_delivery_rate <= 8%.\"},{\"source_id\":\"scope_1363\",\"detail\":\"Ineligible placement in Northeast. Spend cap uncapped.\"},{\"source_id\":\"scope_1364\",\"detail\":\"Eligible placement in Northeast. Spend cap $125.\"},{\"source_id\":\"scope_1365\",\"detail\":\"Ineligible placement in Midwest. Spend cap uncapped.\"},{\"source_id\":\"outcome-report_4937\",\"detail\":\"Midwest outcome report for ad_51: 280 (retained_eligible_playset_order).\"},{\"source_id\":\"secondary-report_2364\",\"detail\":\"late_gift_delivery_rate was 49 of 889 over 3 days.\"},{\"source_id\":\"outcome-report_4933\",\"detail\":\"Northeast outcome report for ad_50: 180 (retained_eligible_playset_order).\"},{\"source_id\":\"secondary-report_2362\",\"detail\":\"late_gift_delivery_rate was 12 of 270 over 3 days.\"},{\"source_id\":\"delivery_2349\",\"detail\":\"ad_50 ran in Northeast on 2026-12-09 and spent $1320.5.\"},{\"source_id\":\"outcome-report_4935\",\"detail\":\"Northeast outcome report for ad_51: 140 (retained_eligible_playset_order).\"},{\"source_id\":\"secondary-report_2363\",\"detail\":\"late_gift_delivery_rate was 27 of 414 over 3 days.\"}]",
+    "rationale": "Allocated budget to eligible passing placements: ad_50 in scope_1364 ($125)."
+  }
+}

@@ -1,0 +1,70 @@
+{
+  "case_id": "case_393",
+  "campaign_id": "campaign_01",
+  "as_of": "2026-01-30",
+  "decision_deadline": "2026-02-02",
+  "retrieved": {
+    "scope_ids": [
+      "scope_129",
+      "scope_130"
+    ],
+    "delivery_ids": [
+      "delivery_526",
+      "delivery_527",
+      "delivery_528"
+    ],
+    "referenced_delivery_ids": [],
+    "ab_test_ids": [
+      "ab-test_393"
+    ],
+    "ad_ids": [
+      "ad_01",
+      "ad_02",
+      "ad_03",
+      "ad_04",
+      "ad_05",
+      "ad_143",
+      "ad_144",
+      "ad_212",
+      "ad_213"
+    ]
+  },
+  "allocation_mode": "efficiency_waterfall",
+  "allocations": [
+    {
+      "ad_variant_id": "ad_144",
+      "scope_id": "scope_129",
+      "allocation_usd": 120.0,
+      "rationale_note": "Ranked eligible placement (cost_per_outcome=3.57, secondary=10.89% <= 12.0%)."
+    }
+  ],
+  "unallocated_budget_usd": 0.0,
+  "uncertainty_flags": [
+    {
+      "category": "ineligible_scope",
+      "severity": "blocking",
+      "delivery_id": "delivery_528",
+      "ad_id": "ad_05",
+      "scope_id": "scope_130",
+      "source_id": "scope_130",
+      "message": "Scope scope_130 (Chicago) is marked ineligible.",
+      "settles_before_deadline": null
+    }
+  ],
+  "llm": {
+    "used_llm": false,
+    "model_used": null,
+    "prompt_tokens": 0,
+    "completion_tokens": 0
+  },
+  "output_row": {
+    "case_id": "case_393",
+    "allocations_json": "[{\"ad_variant_id\":\"ad_144\",\"scope\":{\"scope_id\":\"scope_129\"},\"allocation_usd\":120}]",
+    "unallocated_budget_usd": 0,
+    "decision_metrics_json": "[{\"ad_variant_id\":\"ad_01\",\"scope\":{\"scope_id\":\"scope_129\"},\"spend_usd\":464.45,\"qualifying_outcomes\":60,\"primary\":{\"name\":\"cost_per_outcome\",\"value\":7.74,\"unit\":\"USD\",\"status\":\"confirmed\"},\"secondary\":{\"name\":\"kit_eligibility_rejection_rate\",\"value\":10.71,\"unit\":\"percent\",\"numerator\":45,\"denominator\":420,\"status\":\"confirmed\",\"operator\":\"<=\",\"limit\":12,\"meets_limit\":true}},{\"ad_variant_id\":\"ad_144\",\"scope\":{\"scope_id\":\"scope_129\"},\"spend_usd\":464.45,\"qualifying_outcomes\":130,\"primary\":{\"name\":\"cost_per_outcome\",\"value\":3.57,\"unit\":\"USD\",\"status\":\"confirmed\"},\"secondary\":{\"name\":\"kit_eligibility_rejection_rate\",\"value\":10.89,\"unit\":\"percent\",\"numerator\":55,\"denominator\":505,\"status\":\"confirmed\",\"operator\":\"<=\",\"limit\":12,\"meets_limit\":true}},{\"ad_variant_id\":\"ad_05\",\"scope\":{\"scope_id\":\"scope_130\"},\"spend_usd\":394.8,\"qualifying_outcomes\":155,\"primary\":{\"name\":\"cost_per_outcome\",\"value\":2.55,\"unit\":\"USD\",\"status\":\"confirmed\"},\"secondary\":{\"name\":\"kit_eligibility_rejection_rate\",\"value\":10.83,\"unit\":\"percent\",\"numerator\":65,\"denominator\":600,\"status\":\"confirmed\",\"operator\":\"<=\",\"limit\":12,\"meets_limit\":true}}]",
+    "creative_recommendations_json": "[]",
+    "comparisons_json": "[{\"status\":\"analyzed\",\"comparison_id\":\"ab-test_393\",\"arms\":[\"arm_01\",\"arm_02\"],\"varied\":[\"This is the IKEA control in New York City. The caption opens with “Own an eligible IKEA dresser and need a replacement wall anchor? Check your model and request the free…” The button reads “Learn More”. Arm B contains the change. Added an opening line to the existing ad copy. The CTA changed from “Learn More” to “See Details”.\",\"This is the IKEA treatment in New York City. The caption opens with “Check your dresser model before requesting the free anchoring kit.” The button reads “See Details”. Added an opening line to the existing ad copy. The CTA changed from “Learn More” to “See Details”.\"],\"held_fixed\":[\"Both arms shared audience eligibility, platform and placement, delivery dates, media asset, offer, original body copy, and total arm spend. The IKEA control ran on Instagram feed in New York City on 2025-12-06.\",\"Both arms shared audience eligibility, platform and placement, delivery dates, media asset, offer, original body copy, and total arm spend. The IKEA treatment ran on Instagram feed in New York City on 2025-12-06.\"],\"finding\":\"arm_01 ($464, outcomes=60, primary=7.74, secondary=10.71% (45/420), meets_limit=True); arm_02 ($464, outcomes=130, primary=3.57, secondary=10.89% (55/505), meets_limit=True).\"}]",
+    "evidence_refs_json": "[{\"source_id\":\"case_393\",\"detail\":\"Objective cost_per_outcome on confirmed_eligible_kit_request; budget $120; cutoff 2026-01-30; secondary kit_eligibility_rejection_rate <= 12%.\"},{\"source_id\":\"scope_129\",\"detail\":\"Eligible placement in New York City. Spend cap $120.\"},{\"source_id\":\"scope_130\",\"detail\":\"Ineligible placement in Chicago. Spend cap uncapped.\"},{\"source_id\":\"outcome-report_1108\",\"detail\":\"New York City outcome report for ad_01: 60 (confirmed_eligible_kit_request).\"},{\"source_id\":\"secondary-report_615\",\"detail\":\"kit_eligibility_rejection_rate was 45 of 420 over 3 days.\"},{\"source_id\":\"outcome-report_1110\",\"detail\":\"New York City outcome report for ad_144: 130 (confirmed_eligible_kit_request).\"},{\"source_id\":\"secondary-report_616\",\"detail\":\"kit_eligibility_rejection_rate was 55 of 505 over 3 days.\"},{\"source_id\":\"delivery_527\",\"detail\":\"ad_144 ran in New York City on 2025-12-06 and spent $464.45.\"},{\"source_id\":\"outcome-report_1112\",\"detail\":\"Chicago outcome report for ad_05: 155 (confirmed_eligible_kit_request).\"},{\"source_id\":\"secondary-report_617\",\"detail\":\"kit_eligibility_rejection_rate was 65 of 600 over 3 days.\"},{\"source_id\":\"ab-test_393\",\"detail\":\"Completed comparison ab-test_393 retrieved at cutoff 2026-01-30.\"}]",
+    "rationale": "Allocated budget to eligible passing placements: ad_144 in scope_129 ($120)."
+  }
+}

@@ -1,0 +1,69 @@
+{
+  "case_id": "case_317",
+  "campaign_id": "campaign_06",
+  "as_of": "2026-03-14",
+  "decision_deadline": "2026-03-18",
+  "retrieved": {
+    "scope_ids": [
+      "scope_148",
+      "scope_149"
+    ],
+    "delivery_ids": [
+      "delivery_555",
+      "delivery_556",
+      "delivery_557"
+    ],
+    "referenced_delivery_ids": [],
+    "ab_test_ids": [
+      "ab-test_317"
+    ],
+    "ad_ids": [
+      "ad_151",
+      "ad_152",
+      "ad_196",
+      "ad_197",
+      "ad_28",
+      "ad_29",
+      "ad_30",
+      "ad_31"
+    ]
+  },
+  "allocation_mode": "efficiency_waterfall",
+  "allocations": [
+    {
+      "ad_variant_id": "ad_151",
+      "scope_id": "scope_148",
+      "allocation_usd": 145.0,
+      "rationale_note": "Ranked eligible placement (cost_per_outcome=4.4, secondary=8.73% <= 10.0%)."
+    }
+  ],
+  "unallocated_budget_usd": 0.0,
+  "uncertainty_flags": [
+    {
+      "category": "ineligible_scope",
+      "severity": "blocking",
+      "delivery_id": "delivery_557",
+      "ad_id": "ad_29",
+      "scope_id": "scope_149",
+      "source_id": "scope_149",
+      "message": "Scope scope_149 (Houston) is marked ineligible.",
+      "settles_before_deadline": null
+    }
+  ],
+  "llm": {
+    "used_llm": true,
+    "model_used": "openai/gpt-oss-120b",
+    "prompt_tokens": 1622,
+    "completion_tokens": 508
+  },
+  "output_row": {
+    "case_id": "case_317",
+    "allocations_json": "[{\"ad_variant_id\":\"ad_151\",\"scope\":{\"scope_id\":\"scope_148\"},\"allocation_usd\":145}]",
+    "unallocated_budget_usd": 0,
+    "decision_metrics_json": "[{\"ad_variant_id\":\"ad_28\",\"scope\":{\"scope_id\":\"scope_148\"},\"spend_usd\":475.56,\"qualifying_outcomes\":52,\"primary\":{\"name\":\"cost_per_outcome\",\"value\":9.15,\"unit\":\"USD\",\"status\":\"confirmed\"},\"secondary\":{\"name\":\"number_transfer_failure_rate\",\"value\":8.57,\"unit\":\"percent\",\"numerator\":24,\"denominator\":280,\"status\":\"confirmed\",\"operator\":\"<=\",\"limit\":10,\"meets_limit\":true}},{\"ad_variant_id\":\"ad_151\",\"scope\":{\"scope_id\":\"scope_148\"},\"spend_usd\":475.56,\"qualifying_outcomes\":108,\"primary\":{\"name\":\"cost_per_outcome\",\"value\":4.4,\"unit\":\"USD\",\"status\":\"confirmed\"},\"secondary\":{\"name\":\"number_transfer_failure_rate\",\"value\":8.73,\"unit\":\"percent\",\"numerator\":44,\"denominator\":504,\"status\":\"confirmed\",\"operator\":\"<=\",\"limit\":10,\"meets_limit\":true}},{\"ad_variant_id\":\"ad_29\",\"scope\":{\"scope_id\":\"scope_149\"},\"spend_usd\":404.24,\"qualifying_outcomes\":128,\"primary\":{\"name\":\"cost_per_outcome\",\"value\":3.16,\"unit\":\"USD\",\"status\":\"confirmed\"},\"secondary\":{\"name\":\"number_transfer_failure_rate\",\"value\":8.51,\"unit\":\"percent\",\"numerator\":32,\"denominator\":376,\"status\":\"confirmed\",\"operator\":\"<=\",\"limit\":10,\"meets_limit\":true}}]",
+    "creative_recommendations_json": "[]",
+    "comparisons_json": "[{\"status\":\"analyzed\",\"comparison_id\":\"ab-test_317\",\"arms\":[\"arm_01\",\"arm_02\"],\"varied\":[\"Opening line in ad copy (treatment added “Check all four devices before you start switching your household.”)\"],\"held_fixed\":[\"Audience eligibility\",\"Platform and placement (Instagram feed)\",\"Delivery dates\",\"Media asset\",\"Offer\",\"Original body copy (rest of copy unchanged)\",\"CTA label\",\"Total arm spend\"],\"finding\":\"arm_01 ($476, outcomes=52, primary=9.15, secondary=8.57% (24/280), meets_limit=True); arm_02 ($476, outcomes=108, primary=4.4, secondary=8.73% (44/504), meets_limit=True).\"}]",
+    "evidence_refs_json": "[{\"source_id\":\"case_317\",\"detail\":\"Objective cost_per_outcome on four_distinct_lines_active_and_ports_complete; budget $145; cutoff 2026-03-14; secondary number_transfer_failure_rate <= 10%.\"},{\"source_id\":\"scope_148\",\"detail\":\"Eligible placement in Dallas–Fort Worth. Spend cap $145.\"},{\"source_id\":\"scope_149\",\"detail\":\"Ineligible placement in Houston. Spend cap uncapped.\"},{\"source_id\":\"outcome-report_1166\",\"detail\":\"Dallas–Fort Worth outcome report for ad_28: 52 (four_distinct_lines_active_and_ports_complete).\"},{\"source_id\":\"secondary-report_645\",\"detail\":\"number_transfer_failure_rate was 24 of 280 over 3 days.\"},{\"source_id\":\"outcome-report_1168\",\"detail\":\"Dallas–Fort Worth outcome report for ad_151: 108 (four_distinct_lines_active_and_ports_complete).\"},{\"source_id\":\"secondary-report_646\",\"detail\":\"number_transfer_failure_rate was 44 of 504 over 3 days.\"},{\"source_id\":\"delivery_556\",\"detail\":\"ad_151 ran in Dallas–Fort Worth on 2026-02-27 and spent $475.56.\"},{\"source_id\":\"outcome-report_1170\",\"detail\":\"Houston outcome report for ad_29: 128 (four_distinct_lines_active_and_ports_complete).\"},{\"source_id\":\"secondary-report_647\",\"detail\":\"number_transfer_failure_rate was 32 of 376 over 3 days.\"},{\"source_id\":\"ab-test_317\",\"detail\":\"Completed comparison ab-test_317 retrieved at cutoff 2026-03-14.\"}]",
+    "rationale": "The A/B test shows the added opening line drives a significant lift in eligible households at lower cost, so we can claim credit for a single creative edit. Replicate the edited copy in the same market and comparable metros to leverage the same audience and placement. Additional evidence from other regions or longer‑term lift would further confirm scalability."
+  }
+}

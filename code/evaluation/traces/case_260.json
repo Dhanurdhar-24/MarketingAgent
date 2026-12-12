@@ -1,0 +1,85 @@
+{
+  "case_id": "case_260",
+  "campaign_id": "campaign_10",
+  "as_of": "2026-08-19",
+  "decision_deadline": "2026-08-22",
+  "retrieved": {
+    "scope_ids": [
+      "scope_457",
+      "scope_458"
+    ],
+    "delivery_ids": [
+      "delivery_1012",
+      "delivery_1010",
+      "delivery_1011"
+    ],
+    "referenced_delivery_ids": [],
+    "ab_test_ids": [],
+    "ad_ids": [
+      "ad_157",
+      "ad_158",
+      "ad_46",
+      "ad_47",
+      "ad_48",
+      "ad_49"
+    ]
+  },
+  "allocation_mode": "efficiency_waterfall",
+  "allocations": [
+    {
+      "ad_variant_id": "ad_47",
+      "scope_id": "scope_457",
+      "allocation_usd": 60.0,
+      "rationale_note": "Ranked eligible placement (cost_per_outcome=5.29, secondary=5.31% <= 8.0%)."
+    }
+  ],
+  "unallocated_budget_usd": 60.0,
+  "uncertainty_flags": [
+    {
+      "category": "ineligible_scope",
+      "severity": "blocking",
+      "delivery_id": "delivery_1012",
+      "ad_id": "ad_46",
+      "scope_id": "scope_458",
+      "source_id": "scope_458",
+      "message": "Scope scope_458 (West Coast) is marked ineligible.",
+      "settles_before_deadline": null
+    },
+    {
+      "category": "small_sample",
+      "severity": "warning",
+      "delivery_id": "delivery_1012",
+      "ad_id": "ad_46",
+      "scope_id": "scope_458",
+      "source_id": "outcome-report_2085",
+      "message": "ad_46 in scope_458 has a small outcome sample (6 outcomes).",
+      "settles_before_deadline": null
+    },
+    {
+      "category": "pending_outcome",
+      "severity": "blocking",
+      "delivery_id": "delivery_1010",
+      "ad_id": "ad_46",
+      "scope_id": "scope_457",
+      "source_id": "outcome-report_2082",
+      "message": "Primary outcome for ad_46 in scope_457 is pending (expected 2026-08-23).",
+      "settles_before_deadline": false
+    }
+  ],
+  "llm": {
+    "used_llm": true,
+    "model_used": "openai/gpt-oss-120b",
+    "prompt_tokens": 1370,
+    "completion_tokens": 707
+  },
+  "output_row": {
+    "case_id": "case_260",
+    "allocations_json": "[{\"ad_variant_id\":\"ad_47\",\"scope\":{\"scope_id\":\"scope_457\"},\"allocation_usd\":60}]",
+    "unallocated_budget_usd": 60,
+    "decision_metrics_json": "[{\"ad_variant_id\":\"ad_46\",\"scope\":{\"scope_id\":\"scope_458\"},\"spend_usd\":80.16,\"qualifying_outcomes\":6,\"primary\":{\"name\":\"cost_per_outcome\",\"value\":13.36,\"unit\":\"USD\",\"status\":\"confirmed\"},\"secondary\":{\"name\":\"failed_guide_delivery_rate\",\"value\":5.17,\"unit\":\"percent\",\"numerator\":9,\"denominator\":174,\"status\":\"confirmed\",\"operator\":\"<=\",\"limit\":8,\"meets_limit\":true}},{\"ad_variant_id\":\"ad_46\",\"scope\":{\"scope_id\":\"scope_457\"},\"spend_usd\":160.35,\"qualifying_outcomes\":null,\"primary\":{\"name\":\"cost_per_outcome\",\"value\":null,\"unit\":\"USD\",\"status\":\"pending\"},\"secondary\":{\"name\":\"failed_guide_delivery_rate\",\"value\":5.52,\"unit\":\"percent\",\"numerator\":16,\"denominator\":290,\"status\":\"confirmed\",\"operator\":\"<=\",\"limit\":8,\"meets_limit\":true}},{\"ad_variant_id\":\"ad_47\",\"scope\":{\"scope_id\":\"scope_457\"},\"spend_usd\":190.41,\"qualifying_outcomes\":36,\"primary\":{\"name\":\"cost_per_outcome\",\"value\":5.29,\"unit\":\"USD\",\"status\":\"confirmed\"},\"secondary\":{\"name\":\"failed_guide_delivery_rate\",\"value\":5.31,\"unit\":\"percent\",\"numerator\":12,\"denominator\":226,\"status\":\"confirmed\",\"operator\":\"<=\",\"limit\":8,\"meets_limit\":true}}]",
+    "creative_recommendations_json": "[]",
+    "comparisons_json": "[]",
+    "evidence_refs_json": "[{\"source_id\":\"case_260\",\"detail\":\"Objective cost_per_outcome on unique_confirmed_ai_factory_guide_download; budget $120; cutoff 2026-08-19; secondary failed_guide_delivery_rate <= 8%.\"},{\"source_id\":\"scope_457\",\"detail\":\"Eligible placement in Northeast. Spend cap $120.\"},{\"source_id\":\"scope_458\",\"detail\":\"Ineligible placement in West Coast. Spend cap uncapped.\"},{\"source_id\":\"outcome-report_2085\",\"detail\":\"West Coast outcome report for ad_46: 6 (unique_confirmed_ai_factory_guide_download).\"},{\"source_id\":\"secondary-report_1081\",\"detail\":\"failed_guide_delivery_rate was 9 of 174 over 3 days.\"},{\"source_id\":\"outcome-report_2082\",\"detail\":\"Northeast outcome report for ad_46: pending (unique_confirmed_ai_factory_guide_download).\"},{\"source_id\":\"secondary-report_1079\",\"detail\":\"failed_guide_delivery_rate was 16 of 290 over 3 days.\"},{\"source_id\":\"outcome-report_2081\",\"detail\":\"Northeast outcome report for ad_47: 36 (unique_confirmed_ai_factory_guide_download).\"},{\"source_id\":\"secondary-report_1080\",\"detail\":\"failed_guide_delivery_rate was 12 of 226 over 3 days.\"},{\"source_id\":\"ad-limit_98\",\"detail\":\"Ad limit $60: Current approved ceiling for this delivery line.\"},{\"source_id\":\"delivery_1011\",\"detail\":\"ad_47 ran in Northeast on 2026-08-06 and spent $190.41.\"}]",
+    "rationale": "We cannot credit any guide delivery for ad_46 until the pending outcome resolves, so no immediate revision is warranted. Because the current ad_46 cohort has zero settled conversions, a follow‑up creative test is justified. We propose allocating the unspent $60 to a new variant of ad_46, keeping other variables fixed and evaluating by cost_per_outcome under the 8% failed guide delivery rate constraint."
+  }
+}

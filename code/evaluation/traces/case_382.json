@@ -1,0 +1,90 @@
+{
+  "case_id": "case_382",
+  "campaign_id": "campaign_23",
+  "as_of": "2026-10-23",
+  "decision_deadline": "2026-10-26",
+  "retrieved": {
+    "scope_ids": [
+      "scope_525",
+      "scope_526"
+    ],
+    "delivery_ids": [
+      "delivery_1113",
+      "delivery_1114",
+      "delivery_1115"
+    ],
+    "referenced_delivery_ids": [],
+    "ab_test_ids": [],
+    "ad_ids": [
+      "ad_107",
+      "ad_108",
+      "ad_109",
+      "ad_110",
+      "ad_111",
+      "ad_112",
+      "ad_177",
+      "ad_178",
+      "ad_191",
+      "ad_204",
+      "ad_205"
+    ]
+  },
+  "allocation_mode": "efficiency_waterfall",
+  "allocations": [
+    {
+      "ad_variant_id": "ad_107",
+      "scope_id": "scope_525",
+      "allocation_usd": 140.0,
+      "rationale_note": "Ranked eligible placement (cost_per_outcome=6.95, secondary=95.0% >= 95.0%)."
+    }
+  ],
+  "unallocated_budget_usd": 0.0,
+  "uncertainty_flags": [
+    {
+      "category": "near_limit",
+      "severity": "info",
+      "delivery_id": "delivery_1113",
+      "ad_id": "ad_107",
+      "scope_id": "scope_525",
+      "source_id": "secondary-report_2522",
+      "message": "ad_107 in scope_525 passes at 95.0% (95/100), but a 1-event shift moves it to 94.0% (breaches 95.0%).",
+      "settles_before_deadline": null
+    },
+    {
+      "category": "ineligible_scope",
+      "severity": "blocking",
+      "delivery_id": "delivery_1115",
+      "ad_id": "ad_107",
+      "scope_id": "scope_526",
+      "source_id": "scope_526",
+      "message": "Scope scope_526 (São Paulo) is marked ineligible.",
+      "settles_before_deadline": null
+    },
+    {
+      "category": "unavailable_metric",
+      "severity": "blocking",
+      "delivery_id": "delivery_1115",
+      "ad_id": "ad_107",
+      "scope_id": "scope_526",
+      "source_id": "delivery_1115",
+      "message": "Secondary metric first_attempt_assigned_test_link_share is unavailable for ad_107.",
+      "settles_before_deadline": null
+    }
+  ],
+  "llm": {
+    "used_llm": false,
+    "model_used": null,
+    "prompt_tokens": 0,
+    "completion_tokens": 0
+  },
+  "output_row": {
+    "case_id": "case_382",
+    "allocations_json": "[{\"ad_variant_id\":\"ad_107\",\"scope\":{\"scope_id\":\"scope_525\"},\"allocation_usd\":140}]",
+    "unallocated_budget_usd": 0,
+    "decision_metrics_json": "[{\"ad_variant_id\":\"ad_107\",\"scope\":{\"scope_id\":\"scope_525\"},\"spend_usd\":632.03,\"qualifying_outcomes\":91,\"primary\":{\"name\":\"cost_per_outcome\",\"value\":6.95,\"unit\":\"USD\",\"status\":\"confirmed\"},\"secondary\":{\"name\":\"first_attempt_assigned_test_link_share\",\"value\":95.0,\"unit\":\"percent\",\"numerator\":95,\"denominator\":100,\"status\":\"confirmed\",\"operator\":\">=\",\"limit\":95,\"meets_limit\":true}},{\"ad_variant_id\":\"ad_108\",\"scope\":{\"scope_id\":\"scope_525\"},\"spend_usd\":632.03,\"qualifying_outcomes\":119,\"primary\":{\"name\":\"cost_per_outcome\",\"value\":5.31,\"unit\":\"USD\",\"status\":\"confirmed\"},\"secondary\":{\"name\":\"first_attempt_assigned_test_link_share\",\"value\":91.0,\"unit\":\"percent\",\"numerator\":91,\"denominator\":100,\"status\":\"confirmed\",\"operator\":\">=\",\"limit\":95,\"meets_limit\":false}},{\"ad_variant_id\":\"ad_107\",\"scope\":{\"scope_id\":\"scope_526\"},\"spend_usd\":632.03,\"qualifying_outcomes\":196,\"primary\":{\"name\":\"cost_per_outcome\",\"value\":3.22,\"unit\":\"USD\",\"status\":\"confirmed\"},\"secondary\":{\"name\":\"first_attempt_assigned_test_link_share\",\"value\":null,\"unit\":\"percent\",\"numerator\":null,\"denominator\":0,\"status\":\"unavailable\",\"operator\":\">=\",\"limit\":95,\"meets_limit\":null}}]",
+    "creative_recommendations_json": "[]",
+    "comparisons_json": "[]",
+    "evidence_refs_json": "[{\"source_id\":\"case_382\",\"detail\":\"Objective cost_per_outcome on first_completed_assigned_test_mode_checkout; budget $140; cutoff 2026-10-23; secondary first_attempt_assigned_test_link_share >= 95%.\"},{\"source_id\":\"scope_525\",\"detail\":\"Eligible placement in US Eastern. Spend cap $140.\"},{\"source_id\":\"scope_526\",\"detail\":\"Ineligible placement in São Paulo. Spend cap uncapped.\"},{\"source_id\":\"outcome-report_2320\",\"detail\":\"US Eastern outcome report for ad_107: 91 (first_completed_assigned_test_mode_checkout).\"},{\"source_id\":\"secondary-report_2522\",\"detail\":\"first_attempt_assigned_test_link_share was 95 of 100 over 7 days.\"},{\"source_id\":\"delivery_1113\",\"detail\":\"ad_107 ran in US Eastern on 2026-07-15 and spent $632.03.\"},{\"source_id\":\"outcome-report_2319\",\"detail\":\"US Eastern outcome report for ad_108: 119 (first_completed_assigned_test_mode_checkout).\"},{\"source_id\":\"secondary-report_2523\",\"detail\":\"first_attempt_assigned_test_link_share was 91 of 100 over 7 days.\"},{\"source_id\":\"outcome-report_2322\",\"detail\":\"São Paulo outcome report for ad_107: 196 (first_completed_assigned_test_mode_checkout).\"}]",
+    "rationale": "Allocated budget to eligible passing placements: ad_107 in scope_525 ($140)."
+  }
+}

@@ -99,8 +99,10 @@ class TestFileRegistry(unittest.TestCase):
 
             registry = FileRegistry(dataset_dir)
 
-            with self.assertRaisesRegex(ValueError, "escapes dataset directory"):
+            with self.assertRaisesRegex(ValueError, "inside dataset/media|escapes dataset/media"):
                 registry.resolve_media_path("../outside.txt")
+            with self.assertRaisesRegex(ValueError, "inside dataset/media"):
+                registry.resolve_media_path("campaign_briefs/secret.md")
 
             ads = [
                 AdRecord(
@@ -157,6 +159,9 @@ class TestDataLoader(unittest.TestCase):
             with self.assertRaisesRegex(DataLoadError, "missing columns"):
                 loader.load_requests("marketing_requests.csv")
 
+            with self.assertRaisesRegex(DataLoadError, "single file inside dataset"):
+                loader.load_requests("../outside.csv")
+
             with self.assertRaisesRegex(DataLoadError, "not found in ads.sqlite"):
                 loader.load_sqlite_table("ads.sqlite", "ads", AdRecord)
 
@@ -168,8 +173,8 @@ class TestDataLoader(unittest.TestCase):
                 DataLoader.parse_campaign_brief(brief_path)
 
     def test_config_masks_api_key_in_repr(self) -> None:
-        cfg = AppConfig(groq_api_key="gsk_secret_value_12345")
-        self.assertNotIn("gsk_secret_value_12345", repr(cfg))
+        cfg = AppConfig(groq_api_key="test_key_value_never_secret")
+        self.assertNotIn("test_key_value_never_secret", repr(cfg))
 
     def test_load_full_scored_corpus(self) -> None:
         cfg = AppConfig.from_env()

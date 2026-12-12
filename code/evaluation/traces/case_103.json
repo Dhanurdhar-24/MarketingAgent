@@ -1,0 +1,71 @@
+{
+  "case_id": "case_103",
+  "campaign_id": "campaign_12",
+  "as_of": "2026-01-15",
+  "decision_deadline": "2026-01-19",
+  "retrieved": {
+    "scope_ids": [
+      "scope_1115",
+      "scope_1116"
+    ],
+    "delivery_ids": [
+      "delivery_2010",
+      "delivery_2008",
+      "delivery_2009"
+    ],
+    "referenced_delivery_ids": [],
+    "ab_test_ids": [],
+    "ad_ids": [
+      "ad_160",
+      "ad_161",
+      "ad_54",
+      "ad_55",
+      "ad_56",
+      "ad_57"
+    ]
+  },
+  "allocation_mode": "efficiency_waterfall",
+  "allocations": [
+    {
+      "ad_variant_id": "ad_55",
+      "scope_id": "scope_1115",
+      "allocation_usd": 108.0,
+      "rationale_note": "Ranked eligible placement (cost_per_outcome=13.15, secondary=16.98% <= 20.0%)."
+    },
+    {
+      "ad_variant_id": "ad_54",
+      "scope_id": "scope_1115",
+      "allocation_usd": 22.0,
+      "rationale_note": "Ranked eligible placement (cost_per_outcome=13.15, secondary=17.74% <= 20.0%)."
+    }
+  ],
+  "unallocated_budget_usd": 0.0,
+  "uncertainty_flags": [
+    {
+      "category": "ineligible_scope",
+      "severity": "blocking",
+      "delivery_id": "delivery_2010",
+      "ad_id": "ad_161",
+      "scope_id": "scope_1116",
+      "source_id": "scope_1116",
+      "message": "Scope scope_1116 (West Coast) is marked ineligible.",
+      "settles_before_deadline": null
+    }
+  ],
+  "llm": {
+    "used_llm": false,
+    "model_used": null,
+    "prompt_tokens": 0,
+    "completion_tokens": 0
+  },
+  "output_row": {
+    "case_id": "case_103",
+    "allocations_json": "[{\"ad_variant_id\":\"ad_55\",\"scope\":{\"scope_id\":\"scope_1115\"},\"allocation_usd\":108},{\"ad_variant_id\":\"ad_54\",\"scope\":{\"scope_id\":\"scope_1115\"},\"allocation_usd\":22}]",
+    "unallocated_budget_usd": 0,
+    "decision_metrics_json": "[{\"ad_variant_id\":\"ad_161\",\"scope\":{\"scope_id\":\"scope_1116\"},\"spend_usd\":340.74,\"qualifying_outcomes\":42,\"primary\":{\"name\":\"cost_per_outcome\",\"value\":8.11,\"unit\":\"USD\",\"status\":\"confirmed\"},\"secondary\":{\"name\":\"qualified_demo_no_show_rate\",\"value\":17.35,\"unit\":\"percent\",\"numerator\":17,\"denominator\":98,\"status\":\"confirmed\",\"operator\":\"<=\",\"limit\":20,\"meets_limit\":true}},{\"ad_variant_id\":\"ad_54\",\"scope\":{\"scope_id\":\"scope_1115\"},\"spend_usd\":315.6,\"qualifying_outcomes\":24,\"primary\":{\"name\":\"cost_per_outcome\",\"value\":13.15,\"unit\":\"USD\",\"status\":\"confirmed\"},\"secondary\":{\"name\":\"qualified_demo_no_show_rate\",\"value\":17.74,\"unit\":\"percent\",\"numerator\":11,\"denominator\":62,\"status\":\"confirmed\",\"operator\":\"<=\",\"limit\":20,\"meets_limit\":true}},{\"ad_variant_id\":\"ad_55\",\"scope\":{\"scope_id\":\"scope_1115\"},\"spend_usd\":315.6,\"qualifying_outcomes\":24,\"primary\":{\"name\":\"cost_per_outcome\",\"value\":13.15,\"unit\":\"USD\",\"status\":\"confirmed\"},\"secondary\":{\"name\":\"qualified_demo_no_show_rate\",\"value\":16.98,\"unit\":\"percent\",\"numerator\":18,\"denominator\":106,\"status\":\"confirmed\",\"operator\":\"<=\",\"limit\":20,\"meets_limit\":true}}]",
+    "creative_recommendations_json": "[]",
+    "comparisons_json": "[]",
+    "evidence_refs_json": "[{\"source_id\":\"case_103\",\"detail\":\"Objective cost_per_outcome on attended_qualified_token_spend_demo; budget $130; cutoff 2026-01-15; secondary qualified_demo_no_show_rate <= 20%.\"},{\"source_id\":\"scope_1115\",\"detail\":\"Eligible placement in Northeast. Spend cap $130.\"},{\"source_id\":\"scope_1116\",\"detail\":\"Ineligible placement in West Coast. Spend cap uncapped.\"},{\"source_id\":\"outcome-report_4223\",\"detail\":\"West Coast outcome report for ad_161: 42 (attended_qualified_token_spend_demo).\"},{\"source_id\":\"secondary-report_2073\",\"detail\":\"qualified_demo_no_show_rate was 17 of 98 over 3 days.\"},{\"source_id\":\"outcome-report_4219\",\"detail\":\"Northeast outcome report for ad_54: 24 (attended_qualified_token_spend_demo).\"},{\"source_id\":\"secondary-report_2071\",\"detail\":\"qualified_demo_no_show_rate was 11 of 62 over 3 days.\"},{\"source_id\":\"ad-limit_647\",\"detail\":\"Ad limit $130: Cross-check this unit against the same placement sign-off. Provider-monitoring follow-up only. The artwork must explicitly use provider and model as the dimensions for tracing AI spend. The reserved destination requires Request a demo.\"},{\"source_id\":\"delivery_2008\",\"detail\":\"ad_54 ran in Northeast on 2025-07-22 and spent $315.6.\"},{\"source_id\":\"outcome-report_4221\",\"detail\":\"Northeast outcome report for ad_55: 24 (attended_qualified_token_spend_demo).\"},{\"source_id\":\"secondary-report_2072\",\"detail\":\"qualified_demo_no_show_rate was 18 of 106 over 3 days.\"},{\"source_id\":\"ad-limit_644\",\"detail\":\"Ad limit $108: Provider-monitoring follow-up only. The artwork must explicitly use provider and model as the dimensions for tracing AI spend. The reserved destination requires Request a demo.\"},{\"source_id\":\"delivery_2009\",\"detail\":\"ad_55 ran in Northeast on 2025-07-22 and spent $315.6.\"}]",
+    "rationale": "Allocated budget to eligible passing placements: ad_55 in scope_1115 ($108), ad_54 in scope_1115 ($22)."
+  }
+}

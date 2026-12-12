@@ -1,0 +1,70 @@
+{
+  "case_id": "case_327",
+  "campaign_id": "campaign_19",
+  "as_of": "2026-11-17",
+  "decision_deadline": "2026-11-20",
+  "retrieved": {
+    "scope_ids": [
+      "scope_492"
+    ],
+    "delivery_ids": [
+      "delivery_1064",
+      "delivery_1065"
+    ],
+    "referenced_delivery_ids": [],
+    "ab_test_ids": [],
+    "ad_ids": [
+      "ad_171",
+      "ad_172",
+      "ad_189",
+      "ad_190",
+      "ad_216",
+      "ad_217",
+      "ad_85",
+      "ad_86",
+      "ad_87",
+      "ad_88",
+      "ad_89",
+      "ad_90",
+      "ad_91"
+    ]
+  },
+  "allocation_mode": "efficiency_waterfall",
+  "allocations": [
+    {
+      "ad_variant_id": "ad_86",
+      "scope_id": "scope_492",
+      "allocation_usd": 60.0,
+      "rationale_note": "Ranked eligible placement (cost_per_outcome=6.33, secondary=8.22% <= 10.0%)."
+    }
+  ],
+  "unallocated_budget_usd": 60.0,
+  "uncertainty_flags": [
+    {
+      "category": "pending_outcome",
+      "severity": "blocking",
+      "delivery_id": "delivery_1064",
+      "ad_id": "ad_85",
+      "scope_id": "scope_492",
+      "source_id": "outcome-report_2206",
+      "message": "Primary outcome for ad_85 in scope_492 is pending (expected 2026-11-21).",
+      "settles_before_deadline": false
+    }
+  ],
+  "llm": {
+    "used_llm": true,
+    "model_used": "openai/gpt-oss-20b",
+    "prompt_tokens": 740,
+    "completion_tokens": 273
+  },
+  "output_row": {
+    "case_id": "case_327",
+    "allocations_json": "[{\"ad_variant_id\":\"ad_86\",\"scope\":{\"scope_id\":\"scope_492\"},\"allocation_usd\":60}]",
+    "unallocated_budget_usd": 60,
+    "decision_metrics_json": "[{\"ad_variant_id\":\"ad_85\",\"scope\":{\"scope_id\":\"scope_492\"},\"spend_usd\":82.23,\"qualifying_outcomes\":null,\"primary\":{\"name\":\"cost_per_outcome\",\"value\":null,\"unit\":\"USD\",\"status\":\"pending\"},\"secondary\":{\"name\":\"first_order_delivery_failure_rate\",\"value\":7.08,\"unit\":\"percent\",\"numerator\":8,\"denominator\":113,\"status\":\"confirmed\",\"operator\":\"<=\",\"limit\":10,\"meets_limit\":true}},{\"ad_variant_id\":\"ad_86\",\"scope\":{\"scope_id\":\"scope_492\"},\"spend_usd\":82.23,\"qualifying_outcomes\":13,\"primary\":{\"name\":\"cost_per_outcome\",\"value\":6.33,\"unit\":\"USD\",\"status\":\"confirmed\"},\"secondary\":{\"name\":\"first_order_delivery_failure_rate\",\"value\":8.22,\"unit\":\"percent\",\"numerator\":6,\"denominator\":73,\"status\":\"confirmed\",\"operator\":\"<=\",\"limit\":10,\"meets_limit\":true}}]",
+    "creative_recommendations_json": "[]",
+    "comparisons_json": "[]",
+    "evidence_refs_json": "[{\"source_id\":\"case_327\",\"detail\":\"Objective cost_per_outcome on first_paid_delivered_eligible_app_order; budget $120; cutoff 2026-11-17; secondary first_order_delivery_failure_rate <= 10%.\"},{\"source_id\":\"scope_492\",\"detail\":\"Eligible placement in Hyderabad. Spend cap $120.\"},{\"source_id\":\"outcome-report_2206\",\"detail\":\"Hyderabad outcome report for ad_85: pending (first_paid_delivered_eligible_app_order).\"},{\"source_id\":\"secondary-report_1133\",\"detail\":\"first_order_delivery_failure_rate was 8 of 113 over 3 days.\"},{\"source_id\":\"outcome-report_2205\",\"detail\":\"Hyderabad outcome report for ad_86: 13 (first_paid_delivered_eligible_app_order).\"},{\"source_id\":\"secondary-report_1134\",\"detail\":\"first_order_delivery_failure_rate was 6 of 73 over 3 days.\"},{\"source_id\":\"ad-limit_104\",\"detail\":\"Ad limit $60: Current approved ceiling for this delivery line.\"},{\"source_id\":\"delivery_1065\",\"detail\":\"ad_86 ran in Hyderabad on 2026-11-06 and spent $82.23.\"}]",
+    "rationale": "The only confirmed outcome data comes from delivery_1065 (ad_86) with 13 confirmed first‑app orders, satisfying the 11‑outcome threshold. However, ad_86 has a hard spend limit of $60 (ad‑limit_104), and the remaining $60 is unallocated but cannot be added to ad_86 without exceeding its ceiling. Therefore, the last $120 cannot be committed today; the budget must remain unspent or be reallocated to a different, approved delivery line that has not reached its cap."
+  }
+}

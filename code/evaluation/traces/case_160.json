@@ -1,0 +1,69 @@
+{
+  "case_id": "case_160",
+  "campaign_id": "campaign_04",
+  "as_of": "2026-12-13",
+  "decision_deadline": "2026-12-15",
+  "retrieved": {
+    "scope_ids": [
+      "scope_1144",
+      "scope_1145"
+    ],
+    "delivery_ids": [
+      "delivery_2049",
+      "delivery_2047",
+      "delivery_2048"
+    ],
+    "referenced_delivery_ids": [
+      "delivery_2050"
+    ],
+    "ab_test_ids": [],
+    "ad_ids": [
+      "ad_147",
+      "ad_148",
+      "ad_18",
+      "ad_19",
+      "ad_20",
+      "ad_21",
+      "ad_22",
+      "ad_23"
+    ]
+  },
+  "allocation_mode": "efficiency_waterfall",
+  "allocations": [
+    {
+      "ad_variant_id": "ad_21",
+      "scope_id": "scope_1144",
+      "allocation_usd": 135.0,
+      "rationale_note": "Ranked eligible placement (cost_per_outcome=8.11, secondary=4.0% <= 8.0%)."
+    }
+  ],
+  "unallocated_budget_usd": 0.0,
+  "uncertainty_flags": [
+    {
+      "category": "ineligible_scope",
+      "severity": "blocking",
+      "delivery_id": "delivery_2049",
+      "ad_id": "ad_23",
+      "scope_id": "scope_1145",
+      "source_id": "scope_1145",
+      "message": "Scope scope_1145 (West Midlands) is marked ineligible.",
+      "settles_before_deadline": null
+    }
+  ],
+  "llm": {
+    "used_llm": true,
+    "model_used": "openai/gpt-oss-120b",
+    "prompt_tokens": 1165,
+    "completion_tokens": 421
+  },
+  "output_row": {
+    "case_id": "case_160",
+    "allocations_json": "[{\"ad_variant_id\":\"ad_21\",\"scope\":{\"scope_id\":\"scope_1144\"},\"allocation_usd\":135}]",
+    "unallocated_budget_usd": 0,
+    "decision_metrics_json": "[{\"ad_variant_id\":\"ad_23\",\"scope\":{\"scope_id\":\"scope_1145\"},\"spend_usd\":1337.2,\"qualifying_outcomes\":240,\"primary\":{\"name\":\"cost_per_outcome\",\"value\":5.57,\"unit\":\"USD\",\"status\":\"confirmed\"},\"secondary\":{\"name\":\"rejected_eligible_area_claim_rate\",\"value\":5.26,\"unit\":\"percent\",\"numerator\":60,\"denominator\":1140,\"status\":\"confirmed\",\"operator\":\"<=\",\"limit\":8,\"meets_limit\":true}},{\"ad_variant_id\":\"ad_21\",\"scope\":{\"scope_id\":\"scope_1144\"},\"spend_usd\":1135.4,\"qualifying_outcomes\":140,\"primary\":{\"name\":\"cost_per_outcome\",\"value\":8.11,\"unit\":\"USD\",\"status\":\"confirmed\"},\"secondary\":{\"name\":\"rejected_eligible_area_claim_rate\",\"value\":4.0,\"unit\":\"percent\",\"numerator\":19,\"denominator\":475,\"status\":\"confirmed\",\"operator\":\"<=\",\"limit\":8,\"meets_limit\":true}},{\"ad_variant_id\":\"ad_23\",\"scope\":{\"scope_id\":\"scope_1144\"},\"spend_usd\":1135.4,\"qualifying_outcomes\":100,\"primary\":{\"name\":\"cost_per_outcome\",\"value\":11.35,\"unit\":\"USD\",\"status\":\"confirmed\"},\"secondary\":{\"name\":\"rejected_eligible_area_claim_rate\",\"value\":5.77,\"unit\":\"percent\",\"numerator\":30,\"denominator\":520,\"status\":\"confirmed\",\"operator\":\"<=\",\"limit\":8,\"meets_limit\":true}}]",
+    "creative_recommendations_json": "[]",
+    "comparisons_json": "[]",
+    "evidence_refs_json": "[{\"source_id\":\"case_160\",\"detail\":\"Objective cost_per_outcome on confirmed_eligible_gift_claim; budget $135; cutoff 2026-12-13; secondary rejected_eligible_area_claim_rate <= 8%.\"},{\"source_id\":\"scope_1144\",\"detail\":\"Eligible placement in Greater London. Spend cap $135.\"},{\"source_id\":\"scope_1145\",\"detail\":\"Ineligible placement in West Midlands. Spend cap uncapped.\"},{\"source_id\":\"outcome-report_4305\",\"detail\":\"West Midlands outcome report for ad_23: 240 (confirmed_eligible_gift_claim).\"},{\"source_id\":\"secondary-report_2106\",\"detail\":\"rejected_eligible_area_claim_rate was 60 of 1140 over 3 days.\"},{\"source_id\":\"outcome-report_4301\",\"detail\":\"Greater London outcome report for ad_21: 140 (confirmed_eligible_gift_claim).\"},{\"source_id\":\"secondary-report_2104\",\"detail\":\"rejected_eligible_area_claim_rate was 19 of 475 over 3 days.\"},{\"source_id\":\"delivery_2047\",\"detail\":\"ad_21 ran in Greater London on 2026-12-02 and spent $1135.4.\"},{\"source_id\":\"outcome-report_4303\",\"detail\":\"Greater London outcome report for ad_23: 100 (confirmed_eligible_gift_claim).\"},{\"source_id\":\"secondary-report_2105\",\"detail\":\"rejected_eligible_area_claim_rate was 30 of 520 over 3 days.\"},{\"source_id\":\"delivery_2050\",\"detail\":\"Referenced delivery delivery_2050 (ad_20, peer, Greater London).\"}]",
+    "rationale": "Lindt cannot be used to set an engagement target because its scope lacks eligibility and required client metrics. The confirmed free‑gift spend from ad_21 (USD 1135.4) remains valid for the current claim strategy. A new creative idea can borrow the gold‑logo close‑up visual from the Lindt peer."
+  }
+}

@@ -1,0 +1,52 @@
+{
+  "case_id": "case_312",
+  "campaign_id": "campaign_15",
+  "as_of": "2026-12-17",
+  "decision_deadline": "2026-12-20",
+  "retrieved": {
+    "scope_ids": [
+      "scope_838",
+      "scope_839"
+    ],
+    "delivery_ids": [
+      "delivery_1602",
+      "delivery_1603"
+    ],
+    "referenced_delivery_ids": [],
+    "ab_test_ids": [],
+    "ad_ids": [
+      "ad_166",
+      "ad_67",
+      "ad_68",
+      "ad_69",
+      "ad_70"
+    ]
+  },
+  "allocation_mode": "efficiency_waterfall",
+  "allocations": [
+    {
+      "ad_variant_id": "ad_67",
+      "scope_id": "scope_838",
+      "allocation_usd": 145.0,
+      "rationale_note": "Ranked eligible placement (cost_per_outcome=4.75, secondary=5.56% <= 8.0%)."
+    }
+  ],
+  "unallocated_budget_usd": 0.0,
+  "uncertainty_flags": [],
+  "llm": {
+    "used_llm": true,
+    "model_used": "openai/gpt-oss-20b",
+    "prompt_tokens": 734,
+    "completion_tokens": 289
+  },
+  "output_row": {
+    "case_id": "case_312",
+    "allocations_json": "[{\"ad_variant_id\":\"ad_67\",\"scope\":{\"scope_id\":\"scope_838\"},\"allocation_usd\":145}]",
+    "unallocated_budget_usd": 0,
+    "decision_metrics_json": "[{\"ad_variant_id\":\"ad_67\",\"scope\":{\"scope_id\":\"scope_838\"},\"spend_usd\":941.05,\"qualifying_outcomes\":198,\"primary\":{\"name\":\"cost_per_outcome\",\"value\":4.75,\"unit\":\"USD\",\"status\":\"confirmed\"},\"secondary\":{\"name\":\"stock_related_cancellation_rate\",\"value\":5.56,\"unit\":\"percent\",\"numerator\":44,\"denominator\":792,\"status\":\"confirmed\",\"operator\":\"<=\",\"limit\":8,\"meets_limit\":true}},{\"ad_variant_id\":\"ad_68\",\"scope\":{\"scope_id\":\"scope_839\"},\"spend_usd\":941.05,\"qualifying_outcomes\":132,\"primary\":{\"name\":\"cost_per_outcome\",\"value\":7.13,\"unit\":\"USD\",\"status\":\"confirmed\"},\"secondary\":{\"name\":\"stock_related_cancellation_rate\",\"value\":6.35,\"unit\":\"percent\",\"numerator\":44,\"denominator\":693,\"status\":\"confirmed\",\"operator\":\"<=\",\"limit\":8,\"meets_limit\":true}}]",
+    "creative_recommendations_json": "[]",
+    "comparisons_json": "[]",
+    "evidence_refs_json": "[{\"source_id\":\"case_312\",\"detail\":\"Objective cost_per_outcome on fulfilled_featured_multipack_order; budget $145; cutoff 2026-12-17; secondary stock_related_cancellation_rate <= 8%.\"},{\"source_id\":\"scope_838\",\"detail\":\"Eligible placement in Greater London. Spend cap uncapped.\"},{\"source_id\":\"scope_839\",\"detail\":\"Eligible placement in West Midlands. Spend cap uncapped.\"},{\"source_id\":\"outcome-report_3369\",\"detail\":\"Greater London outcome report for ad_67: 198 (fulfilled_featured_multipack_order).\"},{\"source_id\":\"secondary-report_1671\",\"detail\":\"stock_related_cancellation_rate was 44 of 792 over 3 days.\"},{\"source_id\":\"ad-limit_269\",\"detail\":\"Ad limit $145: Updated operations approval for featured multipacks in the local fulfillment window. Availability is local and cannot be transferred.\"},{\"source_id\":\"delivery_1602\",\"detail\":\"ad_67 ran in Greater London on 2026-11-14 and spent $941.05.\"},{\"source_id\":\"outcome-report_3371\",\"detail\":\"West Midlands outcome report for ad_68: 132 (fulfilled_featured_multipack_order).\"},{\"source_id\":\"secondary-report_1672\",\"detail\":\"stock_related_cancellation_rate was 44 of 693 over 3 days.\"},{\"source_id\":\"ad-limit_271\",\"detail\":\"Ad limit $72: Approved local backup capacity.\"}]",
+    "rationale": "The only allocation is for ad_67 with a cap of 145 USD. The delivery record shows a spend of 941.05 USD, which already exceeds the cap, so no additional spend can be applied before the 2026‑12‑20 cutoff. No further evidence or tests are required."
+  }
+}

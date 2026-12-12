@@ -1,0 +1,61 @@
+{
+  "case_id": "case_113",
+  "campaign_id": "campaign_13",
+  "as_of": "2026-04-07",
+  "decision_deadline": "2026-04-10",
+  "retrieved": {
+    "scope_ids": [
+      "scope_311",
+      "scope_312"
+    ],
+    "delivery_ids": [
+      "delivery_786",
+      "delivery_787",
+      "delivery_788"
+    ],
+    "referenced_delivery_ids": [],
+    "ab_test_ids": [],
+    "ad_ids": [
+      "ad_162",
+      "ad_163",
+      "ad_58",
+      "ad_59",
+      "ad_60",
+      "ad_61",
+      "ad_62"
+    ]
+  },
+  "allocation_mode": "efficiency_waterfall",
+  "allocations": [
+    {
+      "ad_variant_id": "ad_58",
+      "scope_id": "scope_311",
+      "allocation_usd": 45.0,
+      "rationale_note": "Ranked eligible placement (cost_per_outcome=4.19, secondary=9.43% <= 12.0%)."
+    },
+    {
+      "ad_variant_id": "ad_61",
+      "scope_id": "scope_312",
+      "allocation_usd": 64.0,
+      "rationale_note": "Ranked eligible placement (cost_per_outcome=5.45, secondary=10.0% <= 12.0%)."
+    }
+  ],
+  "unallocated_budget_usd": 65.0,
+  "uncertainty_flags": [],
+  "llm": {
+    "used_llm": true,
+    "model_used": "openai/gpt-oss-120b",
+    "prompt_tokens": 908,
+    "completion_tokens": 563
+  },
+  "output_row": {
+    "case_id": "case_113",
+    "allocations_json": "[{\"ad_variant_id\":\"ad_58\",\"scope\":{\"scope_id\":\"scope_311\"},\"allocation_usd\":45},{\"ad_variant_id\":\"ad_61\",\"scope\":{\"scope_id\":\"scope_312\"},\"allocation_usd\":64}]",
+    "unallocated_budget_usd": 65,
+    "decision_metrics_json": "[{\"ad_variant_id\":\"ad_58\",\"scope\":{\"scope_id\":\"scope_311\"},\"spend_usd\":109,\"qualifying_outcomes\":26,\"primary\":{\"name\":\"cost_per_outcome\",\"value\":4.19,\"unit\":\"USD\",\"status\":\"confirmed\"},\"secondary\":{\"name\":\"two_channel_publication_failure_rate\",\"value\":9.43,\"unit\":\"percent\",\"numerator\":5,\"denominator\":53,\"status\":\"confirmed\",\"operator\":\"<=\",\"limit\":12,\"meets_limit\":true}},{\"ad_variant_id\":\"ad_61\",\"scope\":{\"scope_id\":\"scope_312\"},\"spend_usd\":109,\"qualifying_outcomes\":20,\"primary\":{\"name\":\"cost_per_outcome\",\"value\":5.45,\"unit\":\"USD\",\"status\":\"confirmed\"},\"secondary\":{\"name\":\"two_channel_publication_failure_rate\",\"value\":10.0,\"unit\":\"percent\",\"numerator\":5,\"denominator\":50,\"status\":\"confirmed\",\"operator\":\"<=\",\"limit\":12,\"meets_limit\":true}},{\"ad_variant_id\":\"ad_61\",\"scope\":{\"scope_id\":\"scope_311\"},\"spend_usd\":109,\"qualifying_outcomes\":33,\"primary\":{\"name\":\"cost_per_outcome\",\"value\":3.3,\"unit\":\"USD\",\"status\":\"confirmed\"},\"secondary\":{\"name\":\"two_channel_publication_failure_rate\",\"value\":14.75,\"unit\":\"percent\",\"numerator\":9,\"denominator\":61,\"status\":\"confirmed\",\"operator\":\"<=\",\"limit\":12,\"meets_limit\":false}}]",
+    "creative_recommendations_json": "[]",
+    "comparisons_json": "[]",
+    "evidence_refs_json": "[{\"source_id\":\"case_113\",\"detail\":\"Objective cost_per_outcome on first_confirmed_two_channel_cross_post; budget $174; cutoff 2026-04-07; secondary two_channel_publication_failure_rate <= 12%.\"},{\"source_id\":\"scope_311\",\"detail\":\"Eligible placement in US Eastern. Spend cap $101.\"},{\"source_id\":\"scope_312\",\"detail\":\"Eligible placement in US Pacific. Spend cap $64.\"},{\"source_id\":\"outcome-report_1571\",\"detail\":\"US Eastern outcome report for ad_58: 26 (first_confirmed_two_channel_cross_post).\"},{\"source_id\":\"secondary-report_855\",\"detail\":\"two_channel_publication_failure_rate was 5 of 53 over 3 days.\"},{\"source_id\":\"ad-limit_46\",\"detail\":\"Ad limit $45: Signed placement clearance for the current rollout.\"},{\"source_id\":\"delivery_786\",\"detail\":\"ad_58 ran in US Eastern on 2026-03-27 and spent $109.\"},{\"source_id\":\"outcome-report_1573\",\"detail\":\"US Pacific outcome report for ad_61: 20 (first_confirmed_two_channel_cross_post).\"},{\"source_id\":\"secondary-report_856\",\"detail\":\"two_channel_publication_failure_rate was 5 of 50 over 3 days.\"},{\"source_id\":\"delivery_787\",\"detail\":\"ad_61 ran in US Pacific on 2026-03-27 and spent $109.\"},{\"source_id\":\"outcome-report_1575\",\"detail\":\"US Eastern outcome report for ad_61: 33 (first_confirmed_two_channel_cross_post).\"},{\"source_id\":\"secondary-report_857\",\"detail\":\"two_channel_publication_failure_rate was 9 of 61 over 3 days.\"}]",
+    "rationale": "The approved rollout placements consume $101 (US Eastern) + $64 (US Pacific) = $165 of the $174 budget, leaving only $9. A viable A/B test requires at least $24 per arm, so the remaining budget cannot support the requested test. Without additional funds or a lower‑cost design, no comparison can be launched; the budget and the 2026‑04‑10 review date do not support a new test at this time."
+  }
+}

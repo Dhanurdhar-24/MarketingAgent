@@ -1,0 +1,97 @@
+{
+  "case_id": "case_336",
+  "campaign_id": "campaign_14",
+  "as_of": "2026-09-19",
+  "decision_deadline": "2026-09-21",
+  "retrieved": {
+    "scope_ids": [
+      "scope_1245",
+      "scope_1246",
+      "scope_1247"
+    ],
+    "delivery_ids": [
+      "delivery_2190",
+      "delivery_2191",
+      "delivery_2188",
+      "delivery_2189"
+    ],
+    "referenced_delivery_ids": [],
+    "ab_test_ids": [],
+    "ad_ids": [
+      "ad_164",
+      "ad_165",
+      "ad_63",
+      "ad_64",
+      "ad_65",
+      "ad_66"
+    ]
+  },
+  "allocation_mode": "efficiency_waterfall",
+  "allocations": [
+    {
+      "ad_variant_id": "ad_63",
+      "scope_id": "scope_1246",
+      "allocation_usd": 140.0,
+      "rationale_note": "Ranked eligible placement (cost_per_outcome=4.34, secondary=2.56% <= 5.0%)."
+    }
+  ],
+  "unallocated_budget_usd": 0.0,
+  "uncertainty_flags": [
+    {
+      "category": "ineligible_scope",
+      "severity": "blocking",
+      "delivery_id": "delivery_2190",
+      "ad_id": "ad_64",
+      "scope_id": "scope_1247",
+      "source_id": "scope_1247",
+      "message": "Scope scope_1247 (designated area B) is marked ineligible.",
+      "settles_before_deadline": null
+    },
+    {
+      "category": "ineligible_scope",
+      "severity": "blocking",
+      "delivery_id": "delivery_2191",
+      "ad_id": "ad_63",
+      "scope_id": "scope_1245",
+      "source_id": "scope_1245",
+      "message": "Scope scope_1245 (designated area A) is marked ineligible.",
+      "settles_before_deadline": null
+    },
+    {
+      "category": "unavailable_metric",
+      "severity": "blocking",
+      "delivery_id": "delivery_2191",
+      "ad_id": "ad_63",
+      "scope_id": "scope_1245",
+      "source_id": "delivery_2191",
+      "message": "Primary metric is unavailable for ad_63 in scope_1245.",
+      "settles_before_deadline": null
+    },
+    {
+      "category": "unavailable_metric",
+      "severity": "blocking",
+      "delivery_id": "delivery_2191",
+      "ad_id": "ad_63",
+      "scope_id": "scope_1245",
+      "source_id": "delivery_2191",
+      "message": "Secondary metric install_eligibility_rejection_rate is unavailable for ad_63.",
+      "settles_before_deadline": null
+    }
+  ],
+  "llm": {
+    "used_llm": true,
+    "model_used": "openai/gpt-oss-20b",
+    "prompt_tokens": 871,
+    "completion_tokens": 291
+  },
+  "output_row": {
+    "case_id": "case_336",
+    "allocations_json": "[{\"ad_variant_id\":\"ad_63\",\"scope\":{\"scope_id\":\"scope_1246\"},\"allocation_usd\":140}]",
+    "unallocated_budget_usd": 0,
+    "decision_metrics_json": "[{\"ad_variant_id\":\"ad_64\",\"scope\":{\"scope_id\":\"scope_1247\"},\"spend_usd\":873.45,\"qualifying_outcomes\":261,\"primary\":{\"name\":\"cost_per_outcome\",\"value\":3.35,\"unit\":\"USD\",\"status\":\"confirmed\"},\"secondary\":{\"name\":\"install_eligibility_rejection_rate\",\"value\":2.88,\"unit\":\"percent\",\"numerator\":36,\"denominator\":1251,\"status\":\"confirmed\",\"operator\":\"<=\",\"limit\":5,\"meets_limit\":true}},{\"ad_variant_id\":\"ad_63\",\"scope\":{\"scope_id\":\"scope_1245\"},\"spend_usd\":700.38,\"qualifying_outcomes\":null,\"primary\":{\"name\":\"cost_per_outcome\",\"value\":null,\"unit\":\"USD\",\"status\":\"unavailable\"},\"secondary\":{\"name\":\"install_eligibility_rejection_rate\",\"value\":null,\"unit\":\"percent\",\"numerator\":null,\"denominator\":0,\"status\":\"unavailable\",\"operator\":\"<=\",\"limit\":5,\"meets_limit\":null}},{\"ad_variant_id\":\"ad_63\",\"scope\":{\"scope_id\":\"scope_1246\"},\"spend_usd\":741.6,\"qualifying_outcomes\":171,\"primary\":{\"name\":\"cost_per_outcome\",\"value\":4.34,\"unit\":\"USD\",\"status\":\"confirmed\"},\"secondary\":{\"name\":\"install_eligibility_rejection_rate\",\"value\":2.56,\"unit\":\"percent\",\"numerator\":9,\"denominator\":351,\"status\":\"confirmed\",\"operator\":\"<=\",\"limit\":5,\"meets_limit\":true}},{\"ad_variant_id\":\"ad_64\",\"scope\":{\"scope_id\":\"scope_1246\"},\"spend_usd\":741.6,\"qualifying_outcomes\":135,\"primary\":{\"name\":\"cost_per_outcome\",\"value\":5.49,\"unit\":\"USD\",\"status\":\"confirmed\"},\"secondary\":{\"name\":\"install_eligibility_rejection_rate\",\"value\":2.08,\"unit\":\"percent\",\"numerator\":9,\"denominator\":432,\"status\":\"confirmed\",\"operator\":\"<=\",\"limit\":5,\"meets_limit\":true}}]",
+    "creative_recommendations_json": "[]",
+    "comparisons_json": "[]",
+    "evidence_refs_json": "[{\"source_id\":\"case_336\",\"detail\":\"Objective cost_per_outcome on eligible_attributed_first_app_open; budget $140; cutoff 2026-09-19; secondary install_eligibility_rejection_rate <= 5%.\"},{\"source_id\":\"scope_1245\",\"detail\":\"Ineligible placement in designated area A. Spend cap uncapped.\"},{\"source_id\":\"scope_1246\",\"detail\":\"Eligible placement in designated area A. Spend cap $140.\"},{\"source_id\":\"scope_1247\",\"detail\":\"Ineligible placement in designated area B. Spend cap uncapped.\"},{\"source_id\":\"outcome-report_4601\",\"detail\":\"designated area B outcome report for ad_64: 261 (eligible_attributed_first_app_open).\"},{\"source_id\":\"secondary-report_2226\",\"detail\":\"install_eligibility_rejection_rate was 36 of 1251 over 3 days.\"},{\"source_id\":\"outcome-report_4597\",\"detail\":\"designated area A outcome report for ad_63: 171 (eligible_attributed_first_app_open).\"},{\"source_id\":\"secondary-report_2224\",\"detail\":\"install_eligibility_rejection_rate was 9 of 351 over 3 days.\"},{\"source_id\":\"delivery_2188\",\"detail\":\"ad_63 ran in designated area A on 2026-09-08 and spent $741.6.\"},{\"source_id\":\"outcome-report_4599\",\"detail\":\"designated area A outcome report for ad_64: 135 (eligible_attributed_first_app_open).\"},{\"source_id\":\"secondary-report_2225\",\"detail\":\"install_eligibility_rejection_rate was 9 of 432 over 3 days.\"}]",
+    "rationale": "The only delivery with confirmed cost‑per‑outcome data for ad_63 is delivery_2188, showing a $4.34 cost per eligible first app open. Delivery_2191 lacks outcome data, so it cannot serve as a benchmark. With a $140 budget and no evidence of a higher‑performing creative, the safest allocation is to spend the entire budget on ad_63 in scope_1246. The install‑eligibility rejection rate constraint cannot be evaluated from the provided data, so no further action is recommended until that metric is available."
+  }
+}

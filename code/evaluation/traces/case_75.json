@@ -1,0 +1,65 @@
+{
+  "case_id": "case_75",
+  "campaign_id": "campaign_12",
+  "as_of": "2026-01-15",
+  "decision_deadline": "2026-01-19",
+  "retrieved": {
+    "scope_ids": [
+      "scope_1102",
+      "scope_1103"
+    ],
+    "delivery_ids": [
+      "delivery_1991",
+      "delivery_1989",
+      "delivery_1990"
+    ],
+    "referenced_delivery_ids": [],
+    "ab_test_ids": [],
+    "ad_ids": [
+      "ad_160",
+      "ad_161",
+      "ad_54",
+      "ad_55",
+      "ad_56",
+      "ad_57"
+    ]
+  },
+  "allocation_mode": "efficiency_waterfall",
+  "allocations": [
+    {
+      "ad_variant_id": "ad_55",
+      "scope_id": "scope_1102",
+      "allocation_usd": 130.0,
+      "rationale_note": "Ranked eligible placement (cost_per_outcome=12.58, secondary=16.98% <= 20.0%)."
+    }
+  ],
+  "unallocated_budget_usd": 0.0,
+  "uncertainty_flags": [
+    {
+      "category": "ineligible_scope",
+      "severity": "blocking",
+      "delivery_id": "delivery_1991",
+      "ad_id": "ad_161",
+      "scope_id": "scope_1103",
+      "source_id": "scope_1103",
+      "message": "Scope scope_1103 (West Coast) is marked ineligible.",
+      "settles_before_deadline": null
+    }
+  ],
+  "llm": {
+    "used_llm": false,
+    "model_used": null,
+    "prompt_tokens": 0,
+    "completion_tokens": 0
+  },
+  "output_row": {
+    "case_id": "case_75",
+    "allocations_json": "[{\"ad_variant_id\":\"ad_55\",\"scope\":{\"scope_id\":\"scope_1102\"},\"allocation_usd\":130}]",
+    "unallocated_budget_usd": 0,
+    "decision_metrics_json": "[{\"ad_variant_id\":\"ad_161\",\"scope\":{\"scope_id\":\"scope_1103\"},\"spend_usd\":543.25,\"qualifying_outcomes\":70,\"primary\":{\"name\":\"cost_per_outcome\",\"value\":7.76,\"unit\":\"USD\",\"status\":\"confirmed\"},\"secondary\":{\"name\":\"qualified_demo_no_show_rate\",\"value\":17.35,\"unit\":\"percent\",\"numerator\":34,\"denominator\":196,\"status\":\"confirmed\",\"operator\":\"<=\",\"limit\":20,\"meets_limit\":true}},{\"ad_variant_id\":\"ad_54\",\"scope\":{\"scope_id\":\"scope_1102\"},\"spend_usd\":503.2,\"qualifying_outcomes\":40,\"primary\":{\"name\":\"cost_per_outcome\",\"value\":12.58,\"unit\":\"USD\",\"status\":\"confirmed\"},\"secondary\":{\"name\":\"qualified_demo_no_show_rate\",\"value\":17.74,\"unit\":\"percent\",\"numerator\":22,\"denominator\":124,\"status\":\"confirmed\",\"operator\":\"<=\",\"limit\":20,\"meets_limit\":true}},{\"ad_variant_id\":\"ad_55\",\"scope\":{\"scope_id\":\"scope_1102\"},\"spend_usd\":503.2,\"qualifying_outcomes\":40,\"primary\":{\"name\":\"cost_per_outcome\",\"value\":12.58,\"unit\":\"USD\",\"status\":\"confirmed\"},\"secondary\":{\"name\":\"qualified_demo_no_show_rate\",\"value\":16.98,\"unit\":\"percent\",\"numerator\":27,\"denominator\":159,\"status\":\"confirmed\",\"operator\":\"<=\",\"limit\":20,\"meets_limit\":true}}]",
+    "creative_recommendations_json": "[]",
+    "comparisons_json": "[]",
+    "evidence_refs_json": "[{\"source_id\":\"case_75\",\"detail\":\"Objective cost_per_outcome on attended_qualified_token_spend_demo; budget $130; cutoff 2026-01-15; secondary qualified_demo_no_show_rate <= 20%.\"},{\"source_id\":\"scope_1102\",\"detail\":\"Eligible placement in Northeast. Spend cap $130.\"},{\"source_id\":\"scope_1103\",\"detail\":\"Ineligible placement in West Coast. Spend cap uncapped.\"},{\"source_id\":\"outcome-report_4184\",\"detail\":\"West Coast outcome report for ad_161: 70 (attended_qualified_token_spend_demo).\"},{\"source_id\":\"secondary-report_2055\",\"detail\":\"qualified_demo_no_show_rate was 34 of 196 over 3 days.\"},{\"source_id\":\"outcome-report_4180\",\"detail\":\"Northeast outcome report for ad_54: 40 (attended_qualified_token_spend_demo).\"},{\"source_id\":\"secondary-report_2053\",\"detail\":\"qualified_demo_no_show_rate was 22 of 124 over 3 days.\"},{\"source_id\":\"ad-limit_638\",\"detail\":\"Ad limit $130: This awareness placement is for cost ownership. Artwork must show a team, project or key-level ownership breakdown. Keep the low-commitment Learn More action.\"},{\"source_id\":\"outcome-report_4182\",\"detail\":\"Northeast outcome report for ad_55: 40 (attended_qualified_token_spend_demo).\"},{\"source_id\":\"secondary-report_2054\",\"detail\":\"qualified_demo_no_show_rate was 27 of 159 over 3 days.\"},{\"source_id\":\"ad-limit_641\",\"detail\":\"Ad limit $130: Cross-check this unit against the same placement sign-off. This awareness placement is for cost ownership. Artwork must show a team, project or key-level ownership breakdown. Keep the low-commitment Learn More action.\"},{\"source_id\":\"delivery_1990\",\"detail\":\"ad_55 ran in Northeast on 2025-07-17 and spent $503.2.\"}]",
+    "rationale": "Allocated budget to eligible passing placements: ad_55 in scope_1102 ($130)."
+  }
+}

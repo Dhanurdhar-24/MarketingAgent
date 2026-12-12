@@ -1,0 +1,55 @@
+{
+  "case_id": "case_102",
+  "campaign_id": "campaign_03",
+  "as_of": "2026-06-02",
+  "decision_deadline": "2026-06-04",
+  "retrieved": {
+    "scope_ids": [
+      "scope_361"
+    ],
+    "delivery_ids": [
+      "delivery_863",
+      "delivery_864"
+    ],
+    "referenced_delivery_ids": [],
+    "ab_test_ids": [],
+    "ad_ids": [
+      "ad_12",
+      "ad_13",
+      "ad_14",
+      "ad_146",
+      "ad_15",
+      "ad_16",
+      "ad_17",
+      "ad_192",
+      "ad_193"
+    ]
+  },
+  "allocation_mode": "efficiency_waterfall",
+  "allocations": [
+    {
+      "ad_variant_id": "ad_13",
+      "scope_id": "scope_361",
+      "allocation_usd": 130.0,
+      "rationale_note": "Ranked eligible placement (cost_per_outcome=3.36, secondary=7.38% <= 10.0%)."
+    }
+  ],
+  "unallocated_budget_usd": 0.0,
+  "uncertainty_flags": [],
+  "llm": {
+    "used_llm": false,
+    "model_used": null,
+    "prompt_tokens": 0,
+    "completion_tokens": 0
+  },
+  "output_row": {
+    "case_id": "case_102",
+    "allocations_json": "[{\"ad_variant_id\":\"ad_13\",\"scope\":{\"scope_id\":\"scope_361\"},\"allocation_usd\":130}]",
+    "unallocated_budget_usd": 0,
+    "decision_metrics_json": "[{\"ad_variant_id\":\"ad_13\",\"scope\":{\"scope_id\":\"scope_361\"},\"spend_usd\":73.99,\"qualifying_outcomes\":22,\"primary\":{\"name\":\"cost_per_outcome\",\"value\":3.36,\"unit\":\"USD\",\"status\":\"confirmed\"},\"secondary\":{\"name\":\"seven_day_uninstall_rate\",\"value\":7.38,\"unit\":\"percent\",\"numerator\":9,\"denominator\":122,\"status\":\"confirmed\",\"operator\":\"<=\",\"limit\":10,\"meets_limit\":true}},{\"ad_variant_id\":\"ad_12\",\"scope\":{\"scope_id\":\"scope_361\"},\"spend_usd\":73.99,\"qualifying_outcomes\":13,\"primary\":{\"name\":\"cost_per_outcome\",\"value\":5.69,\"unit\":\"USD\",\"status\":\"confirmed\"},\"secondary\":{\"name\":\"seven_day_uninstall_rate\",\"value\":7.84,\"unit\":\"percent\",\"numerator\":4,\"denominator\":51,\"status\":\"confirmed\",\"operator\":\"<=\",\"limit\":10,\"meets_limit\":true}}]",
+    "creative_recommendations_json": "[]",
+    "comparisons_json": "[]",
+    "evidence_refs_json": "[{\"source_id\":\"case_102\",\"detail\":\"Objective cost_per_outcome on first_fulfilled_attributed_app_order; budget $130; cutoff 2026-06-02; secondary seven_day_uninstall_rate <= 10%.\"},{\"source_id\":\"scope_361\",\"detail\":\"Eligible placement in Seattle. Spend cap $130.\"},{\"source_id\":\"outcome-report_1744\",\"detail\":\"Seattle outcome report for ad_13: 22 (first_fulfilled_attributed_app_order).\"},{\"source_id\":\"secondary-report_932\",\"detail\":\"seven_day_uninstall_rate was 9 of 122 over 7 days.\"},{\"source_id\":\"delivery_863\",\"detail\":\"ad_13 ran in Seattle on 2026-05-22 and spent $73.99.\"},{\"source_id\":\"outcome-report_1742\",\"detail\":\"Seattle outcome report for ad_12: 13 (first_fulfilled_attributed_app_order).\"},{\"source_id\":\"secondary-report_933\",\"detail\":\"seven_day_uninstall_rate was 4 of 51 over 7 days.\"},{\"source_id\":\"ad-limit_78\",\"detail\":\"Ad limit $65: Current approved ceiling for this delivery line.\"}]",
+    "rationale": "Allocated budget to eligible passing placements: ad_13 in scope_361 ($130)."
+  }
+}

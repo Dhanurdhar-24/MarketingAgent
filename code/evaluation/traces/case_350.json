@@ -1,0 +1,98 @@
+{
+  "case_id": "case_350",
+  "campaign_id": "campaign_18",
+  "as_of": "2026-07-05",
+  "decision_deadline": "2026-07-09",
+  "retrieved": {
+    "scope_ids": [
+      "scope_1248",
+      "scope_1249",
+      "scope_1250"
+    ],
+    "delivery_ids": [
+      "delivery_2194",
+      "delivery_2195",
+      "delivery_2192",
+      "delivery_2193"
+    ],
+    "referenced_delivery_ids": [],
+    "ab_test_ids": [],
+    "ad_ids": [
+      "ad_170",
+      "ad_220",
+      "ad_221",
+      "ad_81",
+      "ad_82",
+      "ad_83",
+      "ad_84"
+    ]
+  },
+  "allocation_mode": "efficiency_waterfall",
+  "allocations": [
+    {
+      "ad_variant_id": "ad_81",
+      "scope_id": "scope_1249",
+      "allocation_usd": 160.0,
+      "rationale_note": "Ranked eligible placement (cost_per_outcome=3.52, secondary=6.25% <= 10.0%)."
+    }
+  ],
+  "unallocated_budget_usd": 0.0,
+  "uncertainty_flags": [
+    {
+      "category": "ineligible_scope",
+      "severity": "blocking",
+      "delivery_id": "delivery_2194",
+      "ad_id": "ad_82",
+      "scope_id": "scope_1250",
+      "source_id": "scope_1250",
+      "message": "Scope scope_1250 (Chicago) is marked ineligible.",
+      "settles_before_deadline": null
+    },
+    {
+      "category": "ineligible_scope",
+      "severity": "blocking",
+      "delivery_id": "delivery_2195",
+      "ad_id": "ad_81",
+      "scope_id": "scope_1248",
+      "source_id": "scope_1248",
+      "message": "Scope scope_1248 (Atlanta) is marked ineligible.",
+      "settles_before_deadline": null
+    },
+    {
+      "category": "unavailable_metric",
+      "severity": "blocking",
+      "delivery_id": "delivery_2195",
+      "ad_id": "ad_81",
+      "scope_id": "scope_1248",
+      "source_id": "delivery_2195",
+      "message": "Primary metric is unavailable for ad_81 in scope_1248.",
+      "settles_before_deadline": null
+    },
+    {
+      "category": "unavailable_metric",
+      "severity": "blocking",
+      "delivery_id": "delivery_2195",
+      "ad_id": "ad_81",
+      "scope_id": "scope_1248",
+      "source_id": "delivery_2195",
+      "message": "Secondary metric substitution_rate is unavailable for ad_81.",
+      "settles_before_deadline": null
+    }
+  ],
+  "llm": {
+    "used_llm": true,
+    "model_used": "openai/gpt-oss-20b",
+    "prompt_tokens": 703,
+    "completion_tokens": 319
+  },
+  "output_row": {
+    "case_id": "case_350",
+    "allocations_json": "[{\"ad_variant_id\":\"ad_81\",\"scope\":{\"scope_id\":\"scope_1249\"},\"allocation_usd\":160}]",
+    "unallocated_budget_usd": 0,
+    "decision_metrics_json": "[{\"ad_variant_id\":\"ad_82\",\"scope\":{\"scope_id\":\"scope_1250\"},\"spend_usd\":1131.26,\"qualifying_outcomes\":403,\"primary\":{\"name\":\"cost_per_outcome\",\"value\":2.81,\"unit\":\"USD\",\"status\":\"confirmed\"},\"secondary\":{\"name\":\"substitution_rate\",\"value\":7.56,\"unit\":\"percent\",\"numerator\":117,\"denominator\":1547,\"status\":\"confirmed\",\"operator\":\"<=\",\"limit\":10,\"meets_limit\":true}},{\"ad_variant_id\":\"ad_81\",\"scope\":{\"scope_id\":\"scope_1248\"},\"spend_usd\":907.14,\"qualifying_outcomes\":null,\"primary\":{\"name\":\"cost_per_outcome\",\"value\":null,\"unit\":\"USD\",\"status\":\"unavailable\"},\"secondary\":{\"name\":\"substitution_rate\",\"value\":null,\"unit\":\"percent\",\"numerator\":null,\"denominator\":0,\"status\":\"unavailable\",\"operator\":\"<=\",\"limit\":10,\"meets_limit\":null}},{\"ad_variant_id\":\"ad_81\",\"scope\":{\"scope_id\":\"scope_1249\"},\"spend_usd\":960.57,\"qualifying_outcomes\":273,\"primary\":{\"name\":\"cost_per_outcome\",\"value\":3.52,\"unit\":\"USD\",\"status\":\"confirmed\"},\"secondary\":{\"name\":\"substitution_rate\",\"value\":6.25,\"unit\":\"percent\",\"numerator\":26,\"denominator\":416,\"status\":\"confirmed\",\"operator\":\"<=\",\"limit\":10,\"meets_limit\":true}},{\"ad_variant_id\":\"ad_82\",\"scope\":{\"scope_id\":\"scope_1249\"},\"spend_usd\":960.57,\"qualifying_outcomes\":221,\"primary\":{\"name\":\"cost_per_outcome\",\"value\":4.35,\"unit\":\"USD\",\"status\":\"confirmed\"},\"secondary\":{\"name\":\"substitution_rate\",\"value\":7.94,\"unit\":\"percent\",\"numerator\":65,\"denominator\":819,\"status\":\"confirmed\",\"operator\":\"<=\",\"limit\":10,\"meets_limit\":true}}]",
+    "creative_recommendations_json": "[]",
+    "comparisons_json": "[]",
+    "evidence_refs_json": "[{\"source_id\":\"case_350\",\"detail\":\"Objective cost_per_outcome on fulfilled_eligible_first_grocery_order; budget $160; cutoff 2026-07-05; secondary substitution_rate <= 10%.\"},{\"source_id\":\"scope_1248\",\"detail\":\"Ineligible placement in Atlanta. Spend cap uncapped.\"},{\"source_id\":\"scope_1249\",\"detail\":\"Eligible placement in Atlanta. Spend cap $160.\"},{\"source_id\":\"scope_1250\",\"detail\":\"Ineligible placement in Chicago. Spend cap uncapped.\"},{\"source_id\":\"outcome-report_4610\",\"detail\":\"Chicago outcome report for ad_82: 403 (fulfilled_eligible_first_grocery_order).\"},{\"source_id\":\"secondary-report_2229\",\"detail\":\"substitution_rate was 117 of 1547 over 3 days.\"},{\"source_id\":\"outcome-report_4606\",\"detail\":\"Atlanta outcome report for ad_81: 273 (fulfilled_eligible_first_grocery_order).\"},{\"source_id\":\"secondary-report_2227\",\"detail\":\"substitution_rate was 26 of 416 over 3 days.\"},{\"source_id\":\"delivery_2192\",\"detail\":\"ad_81 ran in Atlanta on 2026-06-24 and spent $960.57.\"},{\"source_id\":\"outcome-report_4608\",\"detail\":\"Atlanta outcome report for ad_82: 221 (fulfilled_eligible_first_grocery_order).\"},{\"source_id\":\"secondary-report_2228\",\"detail\":\"substitution_rate was 65 of 819 over 3 days.\"}]",
+    "rationale": "The only eligible deliveries are delivery_2192 (ad_81) and delivery_2193 (ad_82). 2192 achieves a lower cost per fulfilled first grocery order (USD 3.52) than 2193 (USD 4.35). Delivery_2195 is ineligible, so it cannot serve as a benchmark. Therefore, to meet the cost‑per‑outcome objective within the 160 USD budget, all funds should be allocated to ad_81 (scope_1249)."
+  }
+}

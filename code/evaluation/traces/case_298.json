@@ -1,0 +1,63 @@
+{
+  "case_id": "case_298",
+  "campaign_id": "campaign_07",
+  "as_of": "2026-05-13",
+  "decision_deadline": "2026-05-15",
+  "retrieved": {
+    "scope_ids": [
+      "scope_477"
+    ],
+    "delivery_ids": [
+      "delivery_1040",
+      "delivery_1041"
+    ],
+    "referenced_delivery_ids": [],
+    "ab_test_ids": [],
+    "ad_ids": [
+      "ad_153",
+      "ad_32",
+      "ad_33",
+      "ad_34",
+      "ad_35",
+      "ad_36"
+    ]
+  },
+  "allocation_mode": "efficiency_waterfall",
+  "allocations": [
+    {
+      "ad_variant_id": "ad_34",
+      "scope_id": "scope_477",
+      "allocation_usd": 75.0,
+      "rationale_note": "Ranked eligible placement (cost_per_outcome=8.9, secondary=8.0% <= 10.0%)."
+    }
+  ],
+  "unallocated_budget_usd": 75.0,
+  "uncertainty_flags": [
+    {
+      "category": "pending_outcome",
+      "severity": "blocking",
+      "delivery_id": "delivery_1040",
+      "ad_id": "ad_33",
+      "scope_id": "scope_477",
+      "source_id": "outcome-report_2152",
+      "message": "Primary outcome for ad_33 in scope_477 is pending (expected 2026-05-16).",
+      "settles_before_deadline": false
+    }
+  ],
+  "llm": {
+    "used_llm": true,
+    "model_used": "openai/gpt-oss-20b",
+    "prompt_tokens": 711,
+    "completion_tokens": 328
+  },
+  "output_row": {
+    "case_id": "case_298",
+    "allocations_json": "[{\"ad_variant_id\":\"ad_34\",\"scope\":{\"scope_id\":\"scope_477\"},\"allocation_usd\":75}]",
+    "unallocated_budget_usd": 75,
+    "decision_metrics_json": "[{\"ad_variant_id\":\"ad_33\",\"scope\":{\"scope_id\":\"scope_477\"},\"spend_usd\":115.66,\"qualifying_outcomes\":null,\"primary\":{\"name\":\"cost_per_outcome\",\"value\":null,\"unit\":\"USD\",\"status\":\"pending\"},\"secondary\":{\"name\":\"eligible_case_return_rate\",\"value\":7.41,\"unit\":\"percent\",\"numerator\":8,\"denominator\":108,\"status\":\"confirmed\",\"operator\":\"<=\",\"limit\":10,\"meets_limit\":true}},{\"ad_variant_id\":\"ad_34\",\"scope\":{\"scope_id\":\"scope_477\"},\"spend_usd\":115.66,\"qualifying_outcomes\":13,\"primary\":{\"name\":\"cost_per_outcome\",\"value\":8.9,\"unit\":\"USD\",\"status\":\"confirmed\"},\"secondary\":{\"name\":\"eligible_case_return_rate\",\"value\":8.0,\"unit\":\"percent\",\"numerator\":8,\"denominator\":100,\"status\":\"confirmed\",\"operator\":\"<=\",\"limit\":10,\"meets_limit\":true}}]",
+    "creative_recommendations_json": "[]",
+    "comparisons_json": "[]",
+    "evidence_refs_json": "[{\"source_id\":\"case_298\",\"detail\":\"Objective cost_per_outcome on retained_eligible_stack_case_order; budget $150; cutoff 2026-05-13; secondary eligible_case_return_rate <= 10%.\"},{\"source_id\":\"scope_477\",\"detail\":\"Eligible placement in Mumbai. Spend cap uncapped.\"},{\"source_id\":\"outcome-report_2152\",\"detail\":\"Mumbai outcome report for ad_33: pending (retained_eligible_stack_case_order).\"},{\"source_id\":\"secondary-report_1109\",\"detail\":\"eligible_case_return_rate was 8 of 108 over 7 days.\"},{\"source_id\":\"outcome-report_2151\",\"detail\":\"Mumbai outcome report for ad_34: 13 (retained_eligible_stack_case_order).\"},{\"source_id\":\"secondary-report_1110\",\"detail\":\"eligible_case_return_rate was 8 of 100 over 7 days.\"},{\"source_id\":\"ad-limit_101\",\"detail\":\"Ad limit $75: Current approved ceiling for this delivery line.\"},{\"source_id\":\"delivery_1041\",\"detail\":\"ad_34 ran in Mumbai on 2026-05-02 and spent $115.66.\"}]",
+    "rationale": "The only confirmed delivery (delivery_1041) for ad_34 in scope_477 has 13 outcomes, exceeding the required 11. The pending outcome for ad_33 will not be available until 2026‑05‑16, so it cannot be used to meet the deadline. With the remaining $75 unallocated, we can fully fund ad_34’s remaining budget to secure the needed outcomes before the 2026‑05‑15 booking deadline. No new creative or A/B test is warranted at this time."
+  }
+}

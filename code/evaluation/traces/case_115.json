@@ -1,0 +1,54 @@
+{
+  "case_id": "case_115",
+  "campaign_id": "campaign_02",
+  "as_of": "2026-12-17",
+  "decision_deadline": "2026-12-20",
+  "retrieved": {
+    "scope_ids": [
+      "scope_704",
+      "scope_705"
+    ],
+    "delivery_ids": [
+      "delivery_1391",
+      "delivery_1392"
+    ],
+    "referenced_delivery_ids": [],
+    "ab_test_ids": [],
+    "ad_ids": [
+      "ad_06",
+      "ad_07",
+      "ad_08",
+      "ad_09",
+      "ad_10",
+      "ad_11",
+      "ad_145"
+    ]
+  },
+  "allocation_mode": "efficiency_waterfall",
+  "allocations": [
+    {
+      "ad_variant_id": "ad_09",
+      "scope_id": "scope_704",
+      "allocation_usd": 125.0,
+      "rationale_note": "Ranked eligible placement (max_confirmed_outcomes=128.0, secondary=1.96% <= 6.0%)."
+    }
+  ],
+  "unallocated_budget_usd": 0.0,
+  "uncertainty_flags": [],
+  "llm": {
+    "used_llm": true,
+    "model_used": "openai/gpt-oss-120b",
+    "prompt_tokens": 741,
+    "completion_tokens": 255
+  },
+  "output_row": {
+    "case_id": "case_115",
+    "allocations_json": "[{\"ad_variant_id\":\"ad_09\",\"scope\":{\"scope_id\":\"scope_704\"},\"allocation_usd\":125}]",
+    "unallocated_budget_usd": 0,
+    "decision_metrics_json": "[{\"ad_variant_id\":\"ad_09\",\"scope\":{\"scope_id\":\"scope_704\"},\"spend_usd\":801.44,\"qualifying_outcomes\":128,\"primary\":{\"name\":\"max_confirmed_outcomes\",\"value\":128.0,\"unit\":\"count\",\"status\":\"confirmed\"},\"secondary\":{\"name\":\"late_gift_fulfillment_rate\",\"value\":1.96,\"unit\":\"percent\",\"numerator\":8,\"denominator\":408,\"status\":\"confirmed\",\"operator\":\"<=\",\"limit\":6,\"meets_limit\":true}},{\"ad_variant_id\":\"ad_11\",\"scope\":{\"scope_id\":\"scope_705\"},\"spend_usd\":801.44,\"qualifying_outcomes\":80,\"primary\":{\"name\":\"max_confirmed_outcomes\",\"value\":80.0,\"unit\":\"count\",\"status\":\"confirmed\"},\"secondary\":{\"name\":\"late_gift_fulfillment_rate\",\"value\":2.53,\"unit\":\"percent\",\"numerator\":14,\"denominator\":553,\"status\":\"confirmed\",\"operator\":\"<=\",\"limit\":6,\"meets_limit\":true}}]",
+    "creative_recommendations_json": "[]",
+    "comparisons_json": "[]",
+    "evidence_refs_json": "[{\"source_id\":\"case_115\",\"detail\":\"Objective max_confirmed_outcomes on net_fulfilled_featured_apple_unit; budget $125; cutoff 2026-12-17; secondary late_gift_fulfillment_rate <= 6%.\"},{\"source_id\":\"scope_704\",\"detail\":\"Eligible placement in Twin Cities. Spend cap uncapped.\"},{\"source_id\":\"scope_705\",\"detail\":\"Eligible placement in Chicago. Spend cap uncapped.\"},{\"source_id\":\"outcome-report_2930\",\"detail\":\"Twin Cities outcome report for ad_09: 128 (net_fulfilled_featured_apple_unit).\"},{\"source_id\":\"secondary-report_1460\",\"detail\":\"late_gift_fulfillment_rate was 8 of 408 over 3 days.\"},{\"source_id\":\"ad-limit_155\",\"detail\":\"Ad limit $125: Updated operations approval for eligible SKU units with a holiday pickup promise. Availability is local and cannot be transferred.\"},{\"source_id\":\"delivery_1391\",\"detail\":\"ad_09 ran in Twin Cities on 2026-12-04 and spent $801.44.\"},{\"source_id\":\"outcome-report_2932\",\"detail\":\"Chicago outcome report for ad_11: 80 (net_fulfilled_featured_apple_unit).\"},{\"source_id\":\"secondary-report_1461\",\"detail\":\"late_gift_fulfillment_rate was 14 of 553 over 3 days.\"},{\"source_id\":\"ad-limit_157\",\"detail\":\"Ad limit $62: Approved local backup capacity.\"}]",
+    "rationale": "The allocated budget of $125 is fully committed to ad_09, matching its ad limit. No additional spend remains for further Apple unit fulfillment before the 2026-12-20 cutoff. Net confirmed featured Apple units are 128 (no cancellations or returns reported)."
+  }
+}

@@ -1,0 +1,69 @@
+{
+  "case_id": "case_228",
+  "campaign_id": "campaign_24",
+  "as_of": "2026-02-06",
+  "decision_deadline": "2026-02-09",
+  "retrieved": {
+    "scope_ids": [
+      "scope_1174",
+      "scope_1175"
+    ],
+    "delivery_ids": [
+      "delivery_2092",
+      "delivery_2090",
+      "delivery_2091"
+    ],
+    "referenced_delivery_ids": [],
+    "ab_test_ids": [
+      "ab-test_228"
+    ],
+    "ad_ids": [
+      "ad_113",
+      "ad_114",
+      "ad_115",
+      "ad_116",
+      "ad_179",
+      "ad_180",
+      "ad_198",
+      "ad_199"
+    ]
+  },
+  "allocation_mode": "efficiency_waterfall",
+  "allocations": [
+    {
+      "ad_variant_id": "ad_199",
+      "scope_id": "scope_1174",
+      "allocation_usd": 145.0,
+      "rationale_note": "Ranked eligible placement (cost_per_outcome=15.13, secondary=6.45% <= 10.0%)."
+    }
+  ],
+  "unallocated_budget_usd": 0.0,
+  "uncertainty_flags": [
+    {
+      "category": "ineligible_scope",
+      "severity": "blocking",
+      "delivery_id": "delivery_2092",
+      "ad_id": "ad_116",
+      "scope_id": "scope_1175",
+      "source_id": "scope_1175",
+      "message": "Scope scope_1175 (West Coast) is marked ineligible.",
+      "settles_before_deadline": null
+    }
+  ],
+  "llm": {
+    "used_llm": true,
+    "model_used": "openai/gpt-oss-120b",
+    "prompt_tokens": 1597,
+    "completion_tokens": 852
+  },
+  "output_row": {
+    "case_id": "case_228",
+    "allocations_json": "[{\"ad_variant_id\":\"ad_199\",\"scope\":{\"scope_id\":\"scope_1174\"},\"allocation_usd\":145}]",
+    "unallocated_budget_usd": 0,
+    "decision_metrics_json": "[{\"ad_variant_id\":\"ad_116\",\"scope\":{\"scope_id\":\"scope_1175\"},\"spend_usd\":541.75,\"qualifying_outcomes\":85,\"primary\":{\"name\":\"cost_per_outcome\",\"value\":6.37,\"unit\":\"USD\",\"status\":\"confirmed\"},\"secondary\":{\"name\":\"post_publish_verification_failure_rate\",\"value\":7.25,\"unit\":\"percent\",\"numerator\":50,\"denominator\":690,\"status\":\"confirmed\",\"operator\":\"<=\",\"limit\":10,\"meets_limit\":true}},{\"ad_variant_id\":\"ad_199\",\"scope\":{\"scope_id\":\"scope_1174\"},\"spend_usd\":801.9,\"qualifying_outcomes\":53,\"primary\":{\"name\":\"cost_per_outcome\",\"value\":15.13,\"unit\":\"USD\",\"status\":\"confirmed\"},\"secondary\":{\"name\":\"post_publish_verification_failure_rate\",\"value\":6.45,\"unit\":\"percent\",\"numerator\":36,\"denominator\":558,\"status\":\"confirmed\",\"operator\":\"<=\",\"limit\":10,\"meets_limit\":true}},{\"ad_variant_id\":\"ad_198\",\"scope\":{\"scope_id\":\"scope_1174\"},\"spend_usd\":801.9,\"qualifying_outcomes\":39,\"primary\":{\"name\":\"cost_per_outcome\",\"value\":20.56,\"unit\":\"USD\",\"status\":\"confirmed\"},\"secondary\":{\"name\":\"post_publish_verification_failure_rate\",\"value\":7.35,\"unit\":\"percent\",\"numerator\":45,\"denominator\":612,\"status\":\"confirmed\",\"operator\":\"<=\",\"limit\":10,\"meets_limit\":true}}]",
+    "creative_recommendations_json": "[]",
+    "comparisons_json": "[{\"status\":\"analyzed\",\"comparison_id\":\"ab-test_228\",\"arms\":[\"arm_01\",\"arm_02\"],\"varied\":[\"The planned comparison changed the presentation. Use the ad catalog and the delivery playback window to verify the treatment.\"],\"held_fixed\":[\"Same eligible randomized audience, placement, delivery dates and qualifying cohort. Offer and destination held fixed.\"],\"finding\":\"arm_01 ($802, outcomes=39, primary=20.56, secondary=7.35% (45/612), meets_limit=True); arm_02 ($802, outcomes=53, primary=15.13, secondary=6.45% (36/558), meets_limit=True).\"},{\"status\":\"proposed\",\"comparison_id\":null,\"arms\":[\"new_variant_vs_ad_199\"],\"varied\":[\"copy tweak – replace \\\"check that it works\\\" with \\\"see the schedule in action\\\"\"],\"held_fixed\":[\"eligible randomized audience\",\"placement\",\"delivery dates\",\"qualifying cohort\",\"offer\",\"destination\",\"CTA\"],\"decision_rule\":\"Select variant with lower cost per outcome while keeping post‑publish verification failure ≤10 %\",\"estimated_cost_usd\":72.5,\"available_for_test_usd\":72.5,\"fits_budget\":true,\"fits_deadline\":true}]",
+    "evidence_refs_json": "[{\"source_id\":\"case_228\",\"detail\":\"Objective cost_per_outcome on verified_first_published_working_project; budget $145; cutoff 2026-02-06; secondary post_publish_verification_failure_rate <= 10%.\"},{\"source_id\":\"scope_1174\",\"detail\":\"Eligible placement in Northeast. Spend cap $145.\"},{\"source_id\":\"scope_1175\",\"detail\":\"Ineligible placement in West Coast. Spend cap uncapped.\"},{\"source_id\":\"outcome-report_4395\",\"detail\":\"West Coast outcome report for ad_116: 85 (verified_first_published_working_project).\"},{\"source_id\":\"secondary-report_2142\",\"detail\":\"post_publish_verification_failure_rate was 50 of 690 over 3 days.\"},{\"source_id\":\"outcome-report_5232\",\"detail\":\"Northeast outcome report for ad_199: 53 (verified_first_published_working_project).\"},{\"source_id\":\"secondary-report_2140\",\"detail\":\"post_publish_verification_failure_rate was 36 of 558 over 3 days.\"},{\"source_id\":\"ad-limit_813\",\"detail\":\"Ad limit $145: Signed trafficking handoff for both trial variants in this placement. For the workflow-results slot, viewers must see the populated weekly shift schedule. A window that shows only the prompt is insufficient. The approved package uses the delivered ad and its associated asset, caption, and CTA. Apply the limit to the footage that actually played in this placement.\"},{\"source_id\":\"delivery_2090\",\"detail\":\"ad_199 ran in Northeast on 2025-10-07 and spent $801.9.\"},{\"source_id\":\"outcome-report_5233\",\"detail\":\"Northeast outcome report for ad_198: 39 (verified_first_published_working_project).\"},{\"source_id\":\"secondary-report_2141\",\"detail\":\"post_publish_verification_failure_rate was 45 of 612 over 3 days.\"},{\"source_id\":\"ad-limit_814\",\"detail\":\"Ad limit $145: Signed trafficking handoff for both trial variants in this placement. For the workflow-results slot, viewers must see the populated weekly shift schedule. A window that shows only the prompt is insufficient. The approved package uses the delivered ad and its associated asset, caption, and CTA. Apply the limit to the footage that actually played in this placement.\"},{\"source_id\":\"ab-test_228\",\"detail\":\"Completed comparison ab-test_228 retrieved at cutoff 2026-02-06.\"}]",
+    "rationale": "The packet shows ad_199 performed better in the Northeast workspace slot and meets all fixed constraints, so it can launch immediately. No inspected media means we rely on copy and performance metrics. A follow‑up A/B test of a modest copy change will confirm if further cost per outcome reductions are possible before the Feb 9 deadline."
+  }
+}

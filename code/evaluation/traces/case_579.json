@@ -1,0 +1,69 @@
+{
+  "case_id": "case_579",
+  "campaign_id": "campaign_05",
+  "as_of": "2026-02-20",
+  "decision_deadline": "2026-02-23",
+  "retrieved": {
+    "scope_ids": [
+      "scope_1342",
+      "scope_1343"
+    ],
+    "delivery_ids": [
+      "delivery_2324",
+      "delivery_2322",
+      "delivery_2323"
+    ],
+    "referenced_delivery_ids": [],
+    "ab_test_ids": [
+      "ab-test_579"
+    ],
+    "ad_ids": [
+      "ad_149",
+      "ad_150",
+      "ad_210",
+      "ad_211",
+      "ad_24",
+      "ad_25",
+      "ad_26",
+      "ad_27"
+    ]
+  },
+  "allocation_mode": "efficiency_waterfall",
+  "allocations": [
+    {
+      "ad_variant_id": "ad_210",
+      "scope_id": "scope_1342",
+      "allocation_usd": 140.0,
+      "rationale_note": "Ranked eligible placement (cost_per_outcome=6.07, secondary=5.88% <= 8.0%)."
+    }
+  ],
+  "unallocated_budget_usd": 0.0,
+  "uncertainty_flags": [
+    {
+      "category": "ineligible_scope",
+      "severity": "blocking",
+      "delivery_id": "delivery_2324",
+      "ad_id": "ad_26",
+      "scope_id": "scope_1343",
+      "source_id": "scope_1343",
+      "message": "Scope scope_1343 (Canada) is marked ineligible.",
+      "settles_before_deadline": null
+    }
+  ],
+  "llm": {
+    "used_llm": false,
+    "model_used": null,
+    "prompt_tokens": 0,
+    "completion_tokens": 0
+  },
+  "output_row": {
+    "case_id": "case_579",
+    "allocations_json": "[{\"ad_variant_id\":\"ad_210\",\"scope\":{\"scope_id\":\"scope_1342\"},\"allocation_usd\":140}]",
+    "unallocated_budget_usd": 0,
+    "decision_metrics_json": "[{\"ad_variant_id\":\"ad_26\",\"scope\":{\"scope_id\":\"scope_1343\"},\"spend_usd\":466.15,\"qualifying_outcomes\":125,\"primary\":{\"name\":\"cost_per_outcome\",\"value\":3.73,\"unit\":\"USD\",\"status\":\"confirmed\"},\"secondary\":{\"name\":\"failed_guide_delivery_rate\",\"value\":6.02,\"unit\":\"percent\",\"numerator\":40,\"denominator\":665,\"status\":\"confirmed\",\"operator\":\"<=\",\"limit\":8,\"meets_limit\":true}},{\"ad_variant_id\":\"ad_211\",\"scope\":{\"scope_id\":\"scope_1342\"},\"spend_usd\":558.46,\"qualifying_outcomes\":68,\"primary\":{\"name\":\"cost_per_outcome\",\"value\":8.21,\"unit\":\"USD\",\"status\":\"confirmed\"},\"secondary\":{\"name\":\"failed_guide_delivery_rate\",\"value\":5.56,\"unit\":\"percent\",\"numerator\":20,\"denominator\":360,\"status\":\"confirmed\",\"operator\":\"<=\",\"limit\":8,\"meets_limit\":true}},{\"ad_variant_id\":\"ad_210\",\"scope\":{\"scope_id\":\"scope_1342\"},\"spend_usd\":558.46,\"qualifying_outcomes\":92,\"primary\":{\"name\":\"cost_per_outcome\",\"value\":6.07,\"unit\":\"USD\",\"status\":\"confirmed\"},\"secondary\":{\"name\":\"failed_guide_delivery_rate\",\"value\":5.88,\"unit\":\"percent\",\"numerator\":17,\"denominator\":289,\"status\":\"confirmed\",\"operator\":\"<=\",\"limit\":8,\"meets_limit\":true}}]",
+    "creative_recommendations_json": "[]",
+    "comparisons_json": "[{\"status\":\"analyzed\",\"comparison_id\":\"ab-test_579\",\"arms\":[\"arm_01\",\"arm_02\"],\"varied\":[\"The planned comparison changed the presentation. The handoff confirms a different advertised PDF edition and destination. Use the served ad catalog and export to verify the treatment.\"],\"held_fixed\":[\"Same eligible randomized audience, placement, delivery dates and qualifying cohort. The destination was chosen for the edition in the delivered asset.\"],\"finding\":\"arm_01 ($558, outcomes=68, primary=8.21, secondary=5.56% (20/360), meets_limit=True); arm_02 ($558, outcomes=92, primary=6.07, secondary=5.88% (17/289), meets_limit=True).\"}]",
+    "evidence_refs_json": "[{\"source_id\":\"case_579\",\"detail\":\"Objective cost_per_outcome on unique_confirmed_intended_guide_download; budget $140; cutoff 2026-02-20; secondary failed_guide_delivery_rate <= 8%.\"},{\"source_id\":\"scope_1342\",\"detail\":\"Eligible placement in United States. Spend cap $140.\"},{\"source_id\":\"scope_1343\",\"detail\":\"Ineligible placement in Canada. Spend cap uncapped.\"},{\"source_id\":\"outcome-report_4881\",\"detail\":\"Canada outcome report for ad_26: 125 (unique_confirmed_intended_guide_download).\"},{\"source_id\":\"secondary-report_2340\",\"detail\":\"failed_guide_delivery_rate was 40 of 665 over 3 days.\"},{\"source_id\":\"outcome-report_5256\",\"detail\":\"United States outcome report for ad_211: 68 (unique_confirmed_intended_guide_download).\"},{\"source_id\":\"secondary-report_2338\",\"detail\":\"failed_guide_delivery_rate was 20 of 360 over 3 days.\"},{\"source_id\":\"ad-limit_885\",\"detail\":\"Ad limit $140: Signed trafficking handoff for both trial variants in this placement. The sponsor has cleared only the financial-services PDF and its matching cover. Keep the edition name visible in the delivered artwork. The approved package uses the delivered ad and its associated asset, caption, and CTA. Check the media as served. A preview master is available for production reference.\"},{\"source_id\":\"outcome-report_5257\",\"detail\":\"United States outcome report for ad_210: 92 (unique_confirmed_intended_guide_download).\"},{\"source_id\":\"secondary-report_2339\",\"detail\":\"failed_guide_delivery_rate was 17 of 289 over 3 days.\"},{\"source_id\":\"ad-limit_886\",\"detail\":\"Ad limit $140: Signed trafficking handoff for both trial variants in this placement. The sponsor has cleared only the financial-services PDF and its matching cover. Keep the edition name visible in the delivered artwork. The approved package uses the delivered ad and its associated asset, caption, and CTA. Check the media as served. A preview master is available for production reference.\"},{\"source_id\":\"delivery_2323\",\"detail\":\"ad_210 ran in United States on 2025-11-21 and spent $558.46.\"},{\"source_id\":\"ab-test_579\",\"detail\":\"Completed comparison ab-test_579 retrieved at cutoff 2026-02-20.\"}]",
+    "rationale": "Allocated budget to eligible passing placements: ad_210 in scope_1342 ($140)."
+  }
+}

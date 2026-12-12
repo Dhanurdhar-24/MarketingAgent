@@ -1,0 +1,96 @@
+{
+  "case_id": "case_217",
+  "campaign_id": "campaign_28",
+  "as_of": "2026-08-29",
+  "decision_deadline": "2026-09-01",
+  "retrieved": {
+    "scope_ids": [
+      "scope_1171",
+      "scope_1172",
+      "scope_1173"
+    ],
+    "delivery_ids": [
+      "delivery_2088",
+      "delivery_2089",
+      "delivery_2086",
+      "delivery_2087"
+    ],
+    "referenced_delivery_ids": [],
+    "ab_test_ids": [],
+    "ad_ids": [
+      "ad_131",
+      "ad_132",
+      "ad_133",
+      "ad_134",
+      "ad_184"
+    ]
+  },
+  "allocation_mode": "efficiency_waterfall",
+  "allocations": [
+    {
+      "ad_variant_id": "ad_131",
+      "scope_id": "scope_1172",
+      "allocation_usd": 120.0,
+      "rationale_note": "Ranked eligible placement (cost_per_outcome=7.18, secondary=8.33% <= 10.0%)."
+    }
+  ],
+  "unallocated_budget_usd": 0.0,
+  "uncertainty_flags": [
+    {
+      "category": "ineligible_scope",
+      "severity": "blocking",
+      "delivery_id": "delivery_2088",
+      "ad_id": "ad_132",
+      "scope_id": "scope_1173",
+      "source_id": "scope_1173",
+      "message": "Scope scope_1173 (New York) is marked ineligible.",
+      "settles_before_deadline": null
+    },
+    {
+      "category": "ineligible_scope",
+      "severity": "blocking",
+      "delivery_id": "delivery_2089",
+      "ad_id": "ad_131",
+      "scope_id": "scope_1171",
+      "source_id": "scope_1171",
+      "message": "Scope scope_1171 (Texas) is marked ineligible.",
+      "settles_before_deadline": null
+    },
+    {
+      "category": "unavailable_metric",
+      "severity": "blocking",
+      "delivery_id": "delivery_2089",
+      "ad_id": "ad_131",
+      "scope_id": "scope_1171",
+      "source_id": "delivery_2089",
+      "message": "Primary metric is unavailable for ad_131 in scope_1171.",
+      "settles_before_deadline": null
+    },
+    {
+      "category": "unavailable_metric",
+      "severity": "blocking",
+      "delivery_id": "delivery_2089",
+      "ad_id": "ad_131",
+      "scope_id": "scope_1171",
+      "source_id": "delivery_2089",
+      "message": "Secondary metric first_sandbox_publish_failure_rate is unavailable for ad_131.",
+      "settles_before_deadline": null
+    }
+  ],
+  "llm": {
+    "used_llm": true,
+    "model_used": "openai/gpt-oss-20b",
+    "prompt_tokens": 713,
+    "completion_tokens": 286
+  },
+  "output_row": {
+    "case_id": "case_217",
+    "allocations_json": "[{\"ad_variant_id\":\"ad_131\",\"scope\":{\"scope_id\":\"scope_1172\"},\"allocation_usd\":120}]",
+    "unallocated_budget_usd": 0,
+    "decision_metrics_json": "[{\"ad_variant_id\":\"ad_132\",\"scope\":{\"scope_id\":\"scope_1173\"},\"spend_usd\":608.76,\"qualifying_outcomes\":112,\"primary\":{\"name\":\"cost_per_outcome\",\"value\":5.44,\"unit\":\"USD\",\"status\":\"confirmed\"},\"secondary\":{\"name\":\"first_sandbox_publish_failure_rate\",\"value\":8.0,\"unit\":\"percent\",\"numerator\":32,\"denominator\":400,\"status\":\"confirmed\",\"operator\":\"<=\",\"limit\":10,\"meets_limit\":true}},{\"ad_variant_id\":\"ad_131\",\"scope\":{\"scope_id\":\"scope_1171\"},\"spend_usd\":488.16,\"qualifying_outcomes\":null,\"primary\":{\"name\":\"cost_per_outcome\",\"value\":null,\"unit\":\"USD\",\"status\":\"unavailable\"},\"secondary\":{\"name\":\"first_sandbox_publish_failure_rate\",\"value\":null,\"unit\":\"percent\",\"numerator\":null,\"denominator\":0,\"status\":\"unavailable\",\"operator\":\"<=\",\"limit\":10,\"meets_limit\":null}},{\"ad_variant_id\":\"ad_131\",\"scope\":{\"scope_id\":\"scope_1172\"},\"spend_usd\":516.88,\"qualifying_outcomes\":72,\"primary\":{\"name\":\"cost_per_outcome\",\"value\":7.18,\"unit\":\"USD\",\"status\":\"confirmed\"},\"secondary\":{\"name\":\"first_sandbox_publish_failure_rate\",\"value\":8.33,\"unit\":\"percent\",\"numerator\":16,\"denominator\":192,\"status\":\"confirmed\",\"operator\":\"<=\",\"limit\":10,\"meets_limit\":true}},{\"ad_variant_id\":\"ad_132\",\"scope\":{\"scope_id\":\"scope_1172\"},\"spend_usd\":516.88,\"qualifying_outcomes\":56,\"primary\":{\"name\":\"cost_per_outcome\",\"value\":9.23,\"unit\":\"USD\",\"status\":\"confirmed\"},\"secondary\":{\"name\":\"first_sandbox_publish_failure_rate\",\"value\":7.69,\"unit\":\"percent\",\"numerator\":16,\"denominator\":208,\"status\":\"confirmed\",\"operator\":\"<=\",\"limit\":10,\"meets_limit\":true}}]",
+    "creative_recommendations_json": "[]",
+    "comparisons_json": "[]",
+    "evidence_refs_json": "[{\"source_id\":\"case_217\",\"detail\":\"Objective cost_per_outcome on verified_first_sandbox_campaign_published; budget $120; cutoff 2026-08-29; secondary first_sandbox_publish_failure_rate <= 10%.\"},{\"source_id\":\"scope_1171\",\"detail\":\"Ineligible placement in Texas. Spend cap uncapped.\"},{\"source_id\":\"scope_1172\",\"detail\":\"Eligible placement in Texas. Spend cap $120.\"},{\"source_id\":\"scope_1173\",\"detail\":\"Ineligible placement in New York. Spend cap uncapped.\"},{\"source_id\":\"outcome-report_4387\",\"detail\":\"New York outcome report for ad_132: 112 (verified_first_sandbox_campaign_published).\"},{\"source_id\":\"secondary-report_2139\",\"detail\":\"first_sandbox_publish_failure_rate was 32 of 400 over 3 days.\"},{\"source_id\":\"outcome-report_4383\",\"detail\":\"Texas outcome report for ad_131: 72 (verified_first_sandbox_campaign_published).\"},{\"source_id\":\"secondary-report_2137\",\"detail\":\"first_sandbox_publish_failure_rate was 16 of 192 over 3 days.\"},{\"source_id\":\"delivery_2086\",\"detail\":\"ad_131 ran in Texas on 2026-08-18 and spent $516.88.\"},{\"source_id\":\"outcome-report_4385\",\"detail\":\"Texas outcome report for ad_132: 56 (verified_first_sandbox_campaign_published).\"},{\"source_id\":\"secondary-report_2138\",\"detail\":\"first_sandbox_publish_failure_rate was 16 of 208 over 3 days.\"}]",
+    "rationale": "The only eligible sandbox deliveries are 2086 (cost $7.18 per outcome) and 2087 (cost $9.23 per outcome). 2086 provides the strongest benchmark for this client. With a $120 budget and the constraint that the first sandbox publish failure rate must be ≤10%, the recommended allocation is to run ad_131 in scope_1172 for the full budget. No additional evidence or tests are required at this time."
+  }
+}

@@ -1,0 +1,67 @@
+{
+  "case_id": "case_59",
+  "campaign_id": "campaign_22",
+  "as_of": "2026-07-24",
+  "decision_deadline": "2026-07-26",
+  "retrieved": {
+    "scope_ids": [
+      "scope_340",
+      "scope_341"
+    ],
+    "delivery_ids": [
+      "delivery_831",
+      "delivery_832",
+      "delivery_833"
+    ],
+    "referenced_delivery_ids": [],
+    "ab_test_ids": [],
+    "ad_ids": [
+      "ad_101",
+      "ad_102",
+      "ad_103",
+      "ad_104",
+      "ad_105",
+      "ad_106",
+      "ad_175",
+      "ad_176"
+    ]
+  },
+  "allocation_mode": "indivisible_block",
+  "allocations": [
+    {
+      "ad_variant_id": "ad_101",
+      "scope_id": "scope_340",
+      "allocation_usd": 135.0,
+      "rationale_note": "Whole-block booking at $135.00: projects 21 outcomes and $46.65 net value."
+    }
+  ],
+  "unallocated_budget_usd": 0.0,
+  "uncertainty_flags": [
+    {
+      "category": "ineligible_scope",
+      "severity": "blocking",
+      "delivery_id": "delivery_833",
+      "ad_id": "ad_102",
+      "scope_id": "scope_341",
+      "source_id": "scope_341",
+      "message": "Scope scope_341 (Ho Chi Minh City) is marked ineligible.",
+      "settles_before_deadline": null
+    }
+  ],
+  "llm": {
+    "used_llm": false,
+    "model_used": null,
+    "prompt_tokens": 0,
+    "completion_tokens": 0
+  },
+  "output_row": {
+    "case_id": "case_59",
+    "allocations_json": "[{\"ad_variant_id\":\"ad_101\",\"scope\":{\"scope_id\":\"scope_340\"},\"allocation_usd\":135}]",
+    "unallocated_budget_usd": 0,
+    "decision_metrics_json": "[{\"ad_variant_id\":\"ad_102\",\"scope\":{\"scope_id\":\"scope_340\"},\"spend_usd\":1024.2,\"qualifying_outcomes\":220,\"primary\":{\"name\":\"net_value\",\"value\":240.8,\"unit\":\"USD\",\"status\":\"confirmed\"},\"secondary\":{\"name\":\"paid_pickup_cancellation_rate\",\"value\":5.88,\"unit\":\"percent\",\"numerator\":47,\"denominator\":799,\"status\":\"confirmed\",\"operator\":\"<=\",\"limit\":8,\"meets_limit\":true}},{\"ad_variant_id\":\"ad_101\",\"scope\":{\"scope_id\":\"scope_340\"},\"spend_usd\":1024.2,\"qualifying_outcomes\":160,\"primary\":{\"name\":\"net_value\",\"value\":359.8,\"unit\":\"USD\",\"status\":\"confirmed\"},\"secondary\":{\"name\":\"paid_pickup_cancellation_rate\",\"value\":6.19,\"unit\":\"percent\",\"numerator\":60,\"denominator\":970,\"status\":\"confirmed\",\"operator\":\"<=\",\"limit\":8,\"meets_limit\":true}},{\"ad_variant_id\":\"ad_102\",\"scope\":{\"scope_id\":\"scope_341\"},\"spend_usd\":1024.2,\"qualifying_outcomes\":270,\"primary\":{\"name\":\"net_value\",\"value\":528.3,\"unit\":\"USD\",\"status\":\"confirmed\"},\"secondary\":{\"name\":\"paid_pickup_cancellation_rate\",\"value\":5.38,\"unit\":\"percent\",\"numerator\":50,\"denominator\":930,\"status\":\"confirmed\",\"operator\":\"<=\",\"limit\":8,\"meets_limit\":true}}]",
+    "creative_recommendations_json": "[]",
+    "comparisons_json": "[]",
+    "evidence_refs_json": "[{\"source_id\":\"case_59\",\"detail\":\"Objective net_value on fulfilled_paid_featured_tiramisu_drink_order; budget $135; cutoff 2026-07-24; secondary paid_pickup_cancellation_rate <= 8%.\"},{\"source_id\":\"scope_340\",\"detail\":\"Eligible placement in Los Angeles. Spend cap $135.\"},{\"source_id\":\"scope_341\",\"detail\":\"Ineligible placement in Ho Chi Minh City. Spend cap uncapped.\"},{\"source_id\":\"outcome-report_1666\",\"detail\":\"Los Angeles outcome report for ad_102: 220 (fulfilled_paid_featured_tiramisu_drink_order).\"},{\"source_id\":\"secondary-report_900\",\"detail\":\"paid_pickup_cancellation_rate was 47 of 799 over 3 days.\"},{\"source_id\":\"ad-limit_739\",\"detail\":\"Ad limit $135: Signed account finance terms for this full $135 booking. Contribution is $6.30 per qualifying order, after merchandise and fulfillment costs and before the per-order incentive. Use these terms for this reservation only.\"},{\"source_id\":\"outcome-report_1668\",\"detail\":\"Los Angeles outcome report for ad_101: 160 (fulfilled_paid_featured_tiramisu_drink_order).\"},{\"source_id\":\"secondary-report_901\",\"detail\":\"paid_pickup_cancellation_rate was 60 of 970 over 3 days.\"},{\"source_id\":\"ad-limit_737\",\"detail\":\"Ad limit $135: Signed account finance terms for this full $135 booking. Contribution is $9.20 per qualifying order, after merchandise and fulfillment costs and before the per-order incentive. Use these terms for this reservation only.\"},{\"source_id\":\"delivery_832\",\"detail\":\"ad_101 ran in Los Angeles on 2026-07-10 and spent $1024.2.\"},{\"source_id\":\"outcome-report_1671\",\"detail\":\"Ho Chi Minh City outcome report for ad_102: 270 (fulfilled_paid_featured_tiramisu_drink_order).\"},{\"source_id\":\"secondary-report_902\",\"detail\":\"paid_pickup_cancellation_rate was 50 of 930 over 3 days.\"}]",
+    "rationale": "Allocated budget to eligible passing placements: ad_101 in scope_340 ($135)."
+  }
+}

@@ -1,0 +1,59 @@
+{
+  "case_id": "case_150",
+  "campaign_id": "campaign_11",
+  "as_of": "2026-12-17",
+  "decision_deadline": "2026-12-20",
+  "retrieved": {
+    "scope_ids": [
+      "scope_723",
+      "scope_724"
+    ],
+    "delivery_ids": [
+      "delivery_1414",
+      "delivery_1415",
+      "delivery_1416"
+    ],
+    "referenced_delivery_ids": [],
+    "ab_test_ids": [],
+    "ad_ids": [
+      "ad_159",
+      "ad_50",
+      "ad_51",
+      "ad_52",
+      "ad_53"
+    ]
+  },
+  "allocation_mode": "efficiency_waterfall",
+  "allocations": [
+    {
+      "ad_variant_id": "ad_50",
+      "scope_id": "scope_723",
+      "allocation_usd": 62.0,
+      "rationale_note": "Ranked eligible placement (net_value=4194.8, secondary=5.88% <= 8.0%)."
+    },
+    {
+      "ad_variant_id": "ad_51",
+      "scope_id": "scope_724",
+      "allocation_usd": 35.0,
+      "rationale_note": "Ranked eligible placement (net_value=2286.0, secondary=5.43% <= 8.0%)."
+    }
+  ],
+  "unallocated_budget_usd": 28.0,
+  "uncertainty_flags": [],
+  "llm": {
+    "used_llm": true,
+    "model_used": "openai/gpt-oss-120b",
+    "prompt_tokens": 1033,
+    "completion_tokens": 309
+  },
+  "output_row": {
+    "case_id": "case_150",
+    "allocations_json": "[{\"ad_variant_id\":\"ad_50\",\"scope\":{\"scope_id\":\"scope_723\"},\"allocation_usd\":62},{\"ad_variant_id\":\"ad_51\",\"scope\":{\"scope_id\":\"scope_724\"},\"allocation_usd\":35}]",
+    "unallocated_budget_usd": 28,
+    "decision_metrics_json": "[{\"ad_variant_id\":\"ad_50\",\"scope\":{\"scope_id\":\"scope_723\"},\"spend_usd\":589.2,\"qualifying_outcomes\":184,\"primary\":{\"name\":\"net_value\",\"value\":4194.8,\"unit\":\"USD\",\"status\":\"confirmed\"},\"secondary\":{\"name\":\"late_gift_delivery_rate\",\"value\":5.88,\"unit\":\"percent\",\"numerator\":32,\"denominator\":544,\"status\":\"confirmed\",\"operator\":\"<=\",\"limit\":8,\"meets_limit\":true}},{\"ad_variant_id\":\"ad_51\",\"scope\":{\"scope_id\":\"scope_723\"},\"spend_usd\":589.2,\"qualifying_outcomes\":136,\"primary\":{\"name\":\"net_value\",\"value\":2946.8,\"unit\":\"USD\",\"status\":\"confirmed\"},\"secondary\":{\"name\":\"late_gift_delivery_rate\",\"value\":5.45,\"unit\":\"percent\",\"numerator\":36,\"denominator\":660,\"status\":\"confirmed\",\"operator\":\"<=\",\"limit\":8,\"meets_limit\":true}},{\"ad_variant_id\":\"ad_51\",\"scope\":{\"scope_id\":\"scope_724\"},\"spend_usd\":626,\"qualifying_outcomes\":112,\"primary\":{\"name\":\"net_value\",\"value\":2286.0,\"unit\":\"USD\",\"status\":\"confirmed\"},\"secondary\":{\"name\":\"late_gift_delivery_rate\",\"value\":5.43,\"unit\":\"percent\",\"numerator\":49,\"denominator\":903,\"status\":\"confirmed\",\"operator\":\"<=\",\"limit\":8,\"meets_limit\":true}}]",
+    "creative_recommendations_json": "[]",
+    "comparisons_json": "[]",
+    "evidence_refs_json": "[{\"source_id\":\"case_150\",\"detail\":\"Objective net_value on retained_eligible_playset_order; budget $125; cutoff 2026-12-17; secondary late_gift_delivery_rate <= 8%.\"},{\"source_id\":\"scope_723\",\"detail\":\"Eligible placement in Northeast. Spend cap $62.\"},{\"source_id\":\"scope_724\",\"detail\":\"Eligible placement in Midwest. Spend cap $35.\"},{\"source_id\":\"outcome-report_2977\",\"detail\":\"Northeast outcome report for ad_50: 184 (retained_eligible_playset_order).\"},{\"source_id\":\"secondary-report_1483\",\"detail\":\"late_gift_delivery_rate was 32 of 544 over 3 days.\"},{\"source_id\":\"ad-limit_184\",\"detail\":\"Ad limit $62: Placement approval for this variant and segment.\"},{\"source_id\":\"delivery_1414\",\"detail\":\"ad_50 ran in Northeast on 2026-11-27 and spent $589.2.\"},{\"source_id\":\"outcome-report_2979\",\"detail\":\"Northeast outcome report for ad_51: 136 (retained_eligible_playset_order).\"},{\"source_id\":\"secondary-report_1484\",\"detail\":\"late_gift_delivery_rate was 36 of 660 over 3 days.\"},{\"source_id\":\"ad-limit_185\",\"detail\":\"Ad limit $62: Placement approval for this variant and segment.\"},{\"source_id\":\"outcome-report_2981\",\"detail\":\"Midwest outcome report for ad_51: 112 (retained_eligible_playset_order).\"},{\"source_id\":\"secondary-report_1485\",\"detail\":\"late_gift_delivery_rate was 49 of 903 over 3 days.\"},{\"source_id\":\"delivery_1416\",\"detail\":\"ad_51 ran in Midwest on 2026-11-27 and spent $626.\"}]",
+    "rationale": "Fund the ad_51 creative in the Midwest where its delivery-level results show the strongest margin and order volume, using the remaining $28 budget. This stays within the total $125 budget and adheres to the late_gift_delivery_rate constraint. Additional data on late_gift_delivery_rate per region would further validate the allocation."
+  }
+}

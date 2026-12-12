@@ -1,0 +1,76 @@
+{
+  "case_id": "case_85",
+  "campaign_id": "campaign_21",
+  "as_of": "2026-10-17",
+  "decision_deadline": "2026-10-21",
+  "retrieved": {
+    "scope_ids": [
+      "scope_213",
+      "scope_214"
+    ],
+    "delivery_ids": [
+      "delivery_654",
+      "delivery_655",
+      "delivery_656"
+    ],
+    "referenced_delivery_ids": [],
+    "ab_test_ids": [
+      "ab-test_85"
+    ],
+    "ad_ids": [
+      "ad_100",
+      "ad_174",
+      "ad_97",
+      "ad_98",
+      "ad_99"
+    ]
+  },
+  "allocation_mode": "efficiency_waterfall",
+  "allocations": [
+    {
+      "ad_variant_id": "ad_97",
+      "scope_id": "scope_213",
+      "allocation_usd": 130.0,
+      "rationale_note": "Ranked eligible placement (cost_per_outcome=5.68, secondary=9.47% <= 10.0%)."
+    }
+  ],
+  "unallocated_budget_usd": 0.0,
+  "uncertainty_flags": [
+    {
+      "category": "pending_secondary",
+      "severity": "blocking",
+      "delivery_id": "delivery_655",
+      "ad_id": "ad_174",
+      "scope_id": "scope_213",
+      "source_id": "secondary-report_749",
+      "message": "Secondary metric seven_day_uninstall_rate for ad_174 in scope_213 is pending (expected 2026-10-22, deadline 2026-10-21).",
+      "settles_before_deadline": false
+    },
+    {
+      "category": "ineligible_scope",
+      "severity": "blocking",
+      "delivery_id": "delivery_656",
+      "ad_id": "ad_98",
+      "scope_id": "scope_214",
+      "source_id": "scope_214",
+      "message": "Scope scope_214 (Texas) is marked ineligible.",
+      "settles_before_deadline": null
+    }
+  ],
+  "llm": {
+    "used_llm": false,
+    "model_used": null,
+    "prompt_tokens": 0,
+    "completion_tokens": 0
+  },
+  "output_row": {
+    "case_id": "case_85",
+    "allocations_json": "[{\"ad_variant_id\":\"ad_97\",\"scope\":{\"scope_id\":\"scope_213\"},\"allocation_usd\":130}]",
+    "unallocated_budget_usd": 0,
+    "decision_metrics_json": "[{\"ad_variant_id\":\"ad_97\",\"scope\":{\"scope_id\":\"scope_213\"},\"spend_usd\":476.84,\"qualifying_outcomes\":84,\"primary\":{\"name\":\"cost_per_outcome\",\"value\":5.68,\"unit\":\"USD\",\"status\":\"confirmed\"},\"secondary\":{\"name\":\"seven_day_uninstall_rate\",\"value\":9.47,\"unit\":\"percent\",\"numerator\":63,\"denominator\":665,\"status\":\"confirmed\",\"operator\":\"<=\",\"limit\":10,\"meets_limit\":true}},{\"ad_variant_id\":\"ad_174\",\"scope\":{\"scope_id\":\"scope_213\"},\"spend_usd\":476.84,\"qualifying_outcomes\":147,\"primary\":{\"name\":\"cost_per_outcome\",\"value\":3.24,\"unit\":\"USD\",\"status\":\"confirmed\"},\"secondary\":{\"name\":\"seven_day_uninstall_rate\",\"value\":null,\"unit\":\"percent\",\"numerator\":null,\"denominator\":791,\"status\":\"pending\",\"operator\":\"<=\",\"limit\":10,\"meets_limit\":null}},{\"ad_variant_id\":\"ad_98\",\"scope\":{\"scope_id\":\"scope_214\"},\"spend_usd\":405.37,\"qualifying_outcomes\":182,\"primary\":{\"name\":\"cost_per_outcome\",\"value\":2.23,\"unit\":\"USD\",\"status\":\"confirmed\"},\"secondary\":{\"name\":\"seven_day_uninstall_rate\",\"value\":8.85,\"unit\":\"percent\",\"numerator\":70,\"denominator\":791,\"status\":\"confirmed\",\"operator\":\"<=\",\"limit\":10,\"meets_limit\":true}}]",
+    "creative_recommendations_json": "[]",
+    "comparisons_json": "[{\"status\":\"analyzed\",\"comparison_id\":\"ab-test_85\",\"arms\":[\"arm_01\",\"arm_02\"],\"varied\":[\"This is the PUMA control in Colorado. The caption opens with “Looking for early-access drops? Check what’s available in the PUMA app before placing your first order.” The button reads “Install Now”. Arm B contains the change. Added an opening line to the existing ad copy.\",\"This is the PUMA treatment in Colorado. The caption opens with “Check the PUMA app for products you can order during the drop.” The button reads “Install Now”. Added an opening line to the existing ad copy.\"],\"held_fixed\":[\"Both arms shared audience eligibility, platform and placement, delivery dates, media asset, offer, original body copy, CTA label, and total arm spend. The PUMA control ran on Instagram feed in Colorado on 2026-10-02.\",\"Both arms shared audience eligibility, platform and placement, delivery dates, media asset, offer, original body copy, CTA label, and total arm spend. The PUMA treatment ran on Instagram feed in Colorado on 2026-10-02.\"],\"finding\":\"arm_01 ($477, outcomes=84, primary=5.68, secondary=9.47% (63/665), meets_limit=True); arm_02 ($477, outcomes=147, primary=3.24, secondary=pending, meets_limit=None).\"}]",
+    "evidence_refs_json": "[{\"source_id\":\"case_85\",\"detail\":\"Objective cost_per_outcome on fulfilled_first_app_order_from_new_install; budget $130; cutoff 2026-10-17; secondary seven_day_uninstall_rate <= 10%.\"},{\"source_id\":\"scope_213\",\"detail\":\"Eligible placement in Colorado. Spend cap $130.\"},{\"source_id\":\"scope_214\",\"detail\":\"Ineligible placement in Texas. Spend cap uncapped.\"},{\"source_id\":\"outcome-report_1364\",\"detail\":\"Colorado outcome report for ad_97: 84 (fulfilled_first_app_order_from_new_install).\"},{\"source_id\":\"secondary-report_748\",\"detail\":\"seven_day_uninstall_rate was 63 of 665 over 7 days.\"},{\"source_id\":\"delivery_654\",\"detail\":\"ad_97 ran in Colorado on 2026-10-02 and spent $476.84.\"},{\"source_id\":\"outcome-report_1366\",\"detail\":\"Colorado outcome report for ad_174: 147 (fulfilled_first_app_order_from_new_install).\"},{\"source_id\":\"secondary-report_749\",\"detail\":\"seven_day_uninstall_rate is pending (expected 2026-10-22).\"},{\"source_id\":\"outcome-report_1368\",\"detail\":\"Texas outcome report for ad_98: 182 (fulfilled_first_app_order_from_new_install).\"},{\"source_id\":\"secondary-report_751\",\"detail\":\"seven_day_uninstall_rate was 70 of 791 over 7 days.\"},{\"source_id\":\"ab-test_85\",\"detail\":\"Completed comparison ab-test_85 retrieved at cutoff 2026-10-17.\"}]",
+    "rationale": "Allocated budget to eligible passing placements: ad_97 in scope_213 ($130). Pending evidence that could alter the plan: Secondary metric seven_day_uninstall_rate for ad_174 in scope_213 is pending (expected 2026-10-22, deadline 2026-10-21)."
+  }
+}

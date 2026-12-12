@@ -1,0 +1,75 @@
+{
+  "case_id": "case_235",
+  "campaign_id": "campaign_12",
+  "as_of": "2026-01-13",
+  "decision_deadline": "2026-01-17",
+  "retrieved": {
+    "scope_ids": [
+      "scope_442",
+      "scope_443"
+    ],
+    "delivery_ids": [
+      "delivery_988",
+      "delivery_986",
+      "delivery_987"
+    ],
+    "referenced_delivery_ids": [],
+    "ab_test_ids": [],
+    "ad_ids": [
+      "ad_160",
+      "ad_161",
+      "ad_54",
+      "ad_55",
+      "ad_56",
+      "ad_57"
+    ]
+  },
+  "allocation_mode": "efficiency_waterfall",
+  "allocations": [
+    {
+      "ad_variant_id": "ad_55",
+      "scope_id": "scope_442",
+      "allocation_usd": 65.0,
+      "rationale_note": "Ranked eligible placement (cost_per_outcome=9.86, secondary=18.06% <= 20.0%)."
+    }
+  ],
+  "unallocated_budget_usd": 65.0,
+  "uncertainty_flags": [
+    {
+      "category": "ineligible_scope",
+      "severity": "blocking",
+      "delivery_id": "delivery_988",
+      "ad_id": "ad_54",
+      "scope_id": "scope_443",
+      "source_id": "scope_443",
+      "message": "Scope scope_443 (West Coast) is marked ineligible.",
+      "settles_before_deadline": null
+    },
+    {
+      "category": "pending_outcome",
+      "severity": "blocking",
+      "delivery_id": "delivery_986",
+      "ad_id": "ad_54",
+      "scope_id": "scope_442",
+      "source_id": "outcome-report_2026",
+      "message": "Primary outcome for ad_54 in scope_442 is pending (expected 2026-01-18).",
+      "settles_before_deadline": false
+    }
+  ],
+  "llm": {
+    "used_llm": true,
+    "model_used": "openai/gpt-oss-20b",
+    "prompt_tokens": 1416,
+    "completion_tokens": 259
+  },
+  "output_row": {
+    "case_id": "case_235",
+    "allocations_json": "[{\"ad_variant_id\":\"ad_55\",\"scope\":{\"scope_id\":\"scope_442\"},\"allocation_usd\":65}]",
+    "unallocated_budget_usd": 65,
+    "decision_metrics_json": "[{\"ad_variant_id\":\"ad_54\",\"scope\":{\"scope_id\":\"scope_443\"},\"spend_usd\":207.6,\"qualifying_outcomes\":10,\"primary\":{\"name\":\"cost_per_outcome\",\"value\":20.76,\"unit\":\"USD\",\"status\":\"confirmed\"},\"secondary\":{\"name\":\"qualified_demo_no_show_rate\",\"value\":16.98,\"unit\":\"percent\",\"numerator\":27,\"denominator\":159,\"status\":\"confirmed\",\"operator\":\"<=\",\"limit\":20,\"meets_limit\":true}},{\"ad_variant_id\":\"ad_54\",\"scope\":{\"scope_id\":\"scope_442\"},\"spend_usd\":415.25,\"qualifying_outcomes\":null,\"primary\":{\"name\":\"cost_per_outcome\",\"value\":null,\"unit\":\"USD\",\"status\":\"pending\"},\"secondary\":{\"name\":\"qualified_demo_no_show_rate\",\"value\":17.65,\"unit\":\"percent\",\"numerator\":30,\"denominator\":170,\"status\":\"confirmed\",\"operator\":\"<=\",\"limit\":20,\"meets_limit\":true}},{\"ad_variant_id\":\"ad_55\",\"scope\":{\"scope_id\":\"scope_442\"},\"spend_usd\":493.1,\"qualifying_outcomes\":50,\"primary\":{\"name\":\"cost_per_outcome\",\"value\":9.86,\"unit\":\"USD\",\"status\":\"confirmed\"},\"secondary\":{\"name\":\"qualified_demo_no_show_rate\",\"value\":18.06,\"unit\":\"percent\",\"numerator\":52,\"denominator\":288,\"status\":\"confirmed\",\"operator\":\"<=\",\"limit\":20,\"meets_limit\":true}}]",
+    "creative_recommendations_json": "[]",
+    "comparisons_json": "[]",
+    "evidence_refs_json": "[{\"source_id\":\"case_235\",\"detail\":\"Objective cost_per_outcome on attended_qualified_token_spend_demo; budget $130; cutoff 2026-01-13; secondary qualified_demo_no_show_rate <= 20%.\"},{\"source_id\":\"scope_442\",\"detail\":\"Eligible placement in Northeast. Spend cap uncapped.\"},{\"source_id\":\"scope_443\",\"detail\":\"Ineligible placement in West Coast. Spend cap uncapped.\"},{\"source_id\":\"outcome-report_2029\",\"detail\":\"West Coast outcome report for ad_54: 10 (attended_qualified_token_spend_demo).\"},{\"source_id\":\"secondary-report_1057\",\"detail\":\"qualified_demo_no_show_rate was 27 of 159 over 3 days.\"},{\"source_id\":\"outcome-report_2026\",\"detail\":\"Northeast outcome report for ad_54: pending (attended_qualified_token_spend_demo).\"},{\"source_id\":\"secondary-report_1055\",\"detail\":\"qualified_demo_no_show_rate was 30 of 170 over 3 days.\"},{\"source_id\":\"outcome-report_2025\",\"detail\":\"Northeast outcome report for ad_55: 50 (attended_qualified_token_spend_demo).\"},{\"source_id\":\"secondary-report_1056\",\"detail\":\"qualified_demo_no_show_rate was 52 of 288 over 3 days.\"},{\"source_id\":\"ad-limit_94\",\"detail\":\"Ad limit $65: Current approved ceiling for this delivery line.\"},{\"source_id\":\"delivery_987\",\"detail\":\"ad_55 ran in Northeast on 2025-12-30 and spent $493.1.\"}]",
+    "rationale": "The client’s request is to commit to a creative revision for ad_54. The evidence shows a disappointing launch (10 attended demos in one delivery, pending outcome in another) and the account note specifies a follow‑up test only if the cohort has a settled count of zero, which is not the case. Therefore we can proceed with a creative revision now, but no new test is recommended until the pending outcome resolves."
+  }
+}

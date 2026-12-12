@@ -1,0 +1,78 @@
+{
+  "case_id": "case_128",
+  "campaign_id": "campaign_02",
+  "as_of": "2026-12-19",
+  "decision_deadline": "2026-12-22",
+  "retrieved": {
+    "scope_ids": [
+      "scope_133",
+      "scope_134"
+    ],
+    "delivery_ids": [
+      "delivery_532",
+      "delivery_533",
+      "delivery_534"
+    ],
+    "referenced_delivery_ids": [],
+    "ab_test_ids": [
+      "ab-test_128"
+    ],
+    "ad_ids": [
+      "ad_06",
+      "ad_07",
+      "ad_08",
+      "ad_09",
+      "ad_10",
+      "ad_11",
+      "ad_145"
+    ]
+  },
+  "allocation_mode": "efficiency_waterfall",
+  "allocations": [
+    {
+      "ad_variant_id": "ad_09",
+      "scope_id": "scope_133",
+      "allocation_usd": 125.0,
+      "rationale_note": "Ranked eligible placement (max_confirmed_outcomes=91.0, secondary=5.49% <= 6.0%)."
+    }
+  ],
+  "unallocated_budget_usd": 0.0,
+  "uncertainty_flags": [
+    {
+      "category": "pending_secondary",
+      "severity": "blocking",
+      "delivery_id": "delivery_533",
+      "ad_id": "ad_145",
+      "scope_id": "scope_133",
+      "source_id": "secondary-report_622",
+      "message": "Secondary metric late_gift_fulfillment_rate for ad_145 in scope_133 is pending (expected 2026-12-23, deadline 2026-12-22).",
+      "settles_before_deadline": false
+    },
+    {
+      "category": "ineligible_scope",
+      "severity": "blocking",
+      "delivery_id": "delivery_534",
+      "ad_id": "ad_11",
+      "scope_id": "scope_134",
+      "source_id": "scope_134",
+      "message": "Scope scope_134 (Chicago) is marked ineligible.",
+      "settles_before_deadline": null
+    }
+  ],
+  "llm": {
+    "used_llm": true,
+    "model_used": "openai/gpt-oss-120b",
+    "prompt_tokens": 2140,
+    "completion_tokens": 390
+  },
+  "output_row": {
+    "case_id": "case_128",
+    "allocations_json": "[{\"ad_variant_id\":\"ad_09\",\"scope\":{\"scope_id\":\"scope_133\"},\"allocation_usd\":125}]",
+    "unallocated_budget_usd": 0,
+    "decision_metrics_json": "[{\"ad_variant_id\":\"ad_09\",\"scope\":{\"scope_id\":\"scope_133\"},\"spend_usd\":814.87,\"qualifying_outcomes\":91,\"primary\":{\"name\":\"max_confirmed_outcomes\",\"value\":91.0,\"unit\":\"count\",\"status\":\"confirmed\"},\"secondary\":{\"name\":\"late_gift_fulfillment_rate\",\"value\":5.49,\"unit\":\"percent\",\"numerator\":35,\"denominator\":637,\"status\":\"confirmed\",\"operator\":\"<=\",\"limit\":6,\"meets_limit\":true}},{\"ad_variant_id\":\"ad_145\",\"scope\":{\"scope_id\":\"scope_133\"},\"spend_usd\":814.87,\"qualifying_outcomes\":154,\"primary\":{\"name\":\"max_confirmed_outcomes\",\"value\":154.0,\"unit\":\"count\",\"status\":\"confirmed\"},\"secondary\":{\"name\":\"late_gift_fulfillment_rate\",\"value\":null,\"unit\":\"percent\",\"numerator\":null,\"denominator\":784,\"status\":\"pending\",\"operator\":\"<=\",\"limit\":6,\"meets_limit\":null}},{\"ad_variant_id\":\"ad_11\",\"scope\":{\"scope_id\":\"scope_134\"},\"spend_usd\":692.65,\"qualifying_outcomes\":189,\"primary\":{\"name\":\"max_confirmed_outcomes\",\"value\":189.0,\"unit\":\"count\",\"status\":\"confirmed\"},\"secondary\":{\"name\":\"late_gift_fulfillment_rate\",\"value\":4.84,\"unit\":\"percent\",\"numerator\":42,\"denominator\":868,\"status\":\"confirmed\",\"operator\":\"<=\",\"limit\":6,\"meets_limit\":true}}]",
+    "creative_recommendations_json": "[]",
+    "comparisons_json": "[{\"status\":\"analyzed\",\"comparison_id\":\"ab-test_128\",\"arms\":[\"arm_01\",\"arm_02\"],\"varied\":[\"opening line added to ad copy (treatment)\"],\"held_fixed\":[\"audience eligibility\",\"platform and placement\",\"delivery dates\",\"media asset\",\"offer\",\"original body copy\",\"CTA label\",\"total arm spend\"],\"finding\":\"arm_01 ($815, outcomes=91, primary=91.0, secondary=5.49% (35/637), meets_limit=True); arm_02 ($815, outcomes=154, primary=154.0, secondary=pending, meets_limit=None).\"}]",
+    "evidence_refs_json": "[{\"source_id\":\"case_128\",\"detail\":\"Objective max_confirmed_outcomes on net_fulfilled_featured_apple_unit; budget $125; cutoff 2026-12-19; secondary late_gift_fulfillment_rate <= 6%.\"},{\"source_id\":\"scope_133\",\"detail\":\"Eligible placement in Twin Cities. Spend cap $125.\"},{\"source_id\":\"scope_134\",\"detail\":\"Ineligible placement in Chicago. Spend cap uncapped.\"},{\"source_id\":\"outcome-report_1120\",\"detail\":\"Twin Cities outcome report for ad_09: 91 (net_fulfilled_featured_apple_unit).\"},{\"source_id\":\"secondary-report_621\",\"detail\":\"late_gift_fulfillment_rate was 35 of 637 over 3 days.\"},{\"source_id\":\"delivery_532\",\"detail\":\"ad_09 ran in Twin Cities on 2026-12-05 and spent $814.87.\"},{\"source_id\":\"outcome-report_1122\",\"detail\":\"Twin Cities outcome report for ad_145: 154 (net_fulfilled_featured_apple_unit).\"},{\"source_id\":\"secondary-report_622\",\"detail\":\"late_gift_fulfillment_rate is pending (expected 2026-12-23).\"},{\"source_id\":\"outcome-report_1124\",\"detail\":\"Chicago outcome report for ad_11: 189 (net_fulfilled_featured_apple_unit).\"},{\"source_id\":\"secondary-report_624\",\"detail\":\"late_gift_fulfillment_rate was 42 of 868 over 3 days.\"},{\"source_id\":\"ab-test_128\",\"detail\":\"Completed comparison ab-test_128 retrieved at cutoff 2026-12-19.\"}]",
+    "rationale": "The confirmed fulfilled Apple units total 245 (91 + 154). Because the secondary metric late_gift_fulfillment_rate for the treatment arm is still pending past the deadline, the team should not roll out the creative edit in Twin Cities until that metric is received and meets the <=6.0% threshold."
+  }
+}

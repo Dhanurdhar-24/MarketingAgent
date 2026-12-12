@@ -1,0 +1,67 @@
+{
+  "case_id": "case_162",
+  "campaign_id": "campaign_17",
+  "as_of": "2026-04-24",
+  "decision_deadline": "2026-04-28",
+  "retrieved": {
+    "scope_ids": [
+      "scope_1146",
+      "scope_1147"
+    ],
+    "delivery_ids": [
+      "delivery_2053",
+      "delivery_2051",
+      "delivery_2052"
+    ],
+    "referenced_delivery_ids": [],
+    "ab_test_ids": [],
+    "ad_ids": [
+      "ad_168",
+      "ad_169",
+      "ad_75",
+      "ad_76",
+      "ad_77",
+      "ad_78",
+      "ad_79",
+      "ad_80"
+    ]
+  },
+  "allocation_mode": "efficiency_waterfall",
+  "allocations": [
+    {
+      "ad_variant_id": "ad_75",
+      "scope_id": "scope_1146",
+      "allocation_usd": 155.0,
+      "rationale_note": "Ranked eligible placement (cost_per_outcome=6.33, secondary=14.0% <= 18.0%)."
+    }
+  ],
+  "unallocated_budget_usd": 0.0,
+  "uncertainty_flags": [
+    {
+      "category": "ineligible_scope",
+      "severity": "blocking",
+      "delivery_id": "delivery_2053",
+      "ad_id": "ad_169",
+      "scope_id": "scope_1147",
+      "source_id": "scope_1147",
+      "message": "Scope scope_1147 (West Midlands) is marked ineligible.",
+      "settles_before_deadline": null
+    }
+  ],
+  "llm": {
+    "used_llm": true,
+    "model_used": "openai/gpt-oss-20b",
+    "prompt_tokens": 1014,
+    "completion_tokens": 287
+  },
+  "output_row": {
+    "case_id": "case_162",
+    "allocations_json": "[{\"ad_variant_id\":\"ad_75\",\"scope\":{\"scope_id\":\"scope_1146\"},\"allocation_usd\":155}]",
+    "unallocated_budget_usd": 0,
+    "decision_metrics_json": "[{\"ad_variant_id\":\"ad_169\",\"scope\":{\"scope_id\":\"scope_1147\"},\"spend_usd\":515.28,\"qualifying_outcomes\":108,\"primary\":{\"name\":\"cost_per_outcome\",\"value\":4.77,\"unit\":\"USD\",\"status\":\"confirmed\"},\"secondary\":{\"name\":\"dealer_no_show_rate\",\"value\":16.04,\"unit\":\"percent\",\"numerator\":85,\"denominator\":530,\"status\":\"confirmed\",\"operator\":\"<=\",\"limit\":18,\"meets_limit\":true}},{\"ad_variant_id\":\"ad_75\",\"scope\":{\"scope_id\":\"scope_1146\"},\"spend_usd\":455.64,\"qualifying_outcomes\":72,\"primary\":{\"name\":\"cost_per_outcome\",\"value\":6.33,\"unit\":\"USD\",\"status\":\"confirmed\"},\"secondary\":{\"name\":\"dealer_no_show_rate\",\"value\":14.0,\"unit\":\"percent\",\"numerator\":42,\"denominator\":300,\"status\":\"confirmed\",\"operator\":\"<=\",\"limit\":18,\"meets_limit\":true}},{\"ad_variant_id\":\"ad_76\",\"scope\":{\"scope_id\":\"scope_1146\"},\"spend_usd\":455.64,\"qualifying_outcomes\":72,\"primary\":{\"name\":\"cost_per_outcome\",\"value\":6.33,\"unit\":\"USD\",\"status\":\"confirmed\"},\"secondary\":{\"name\":\"dealer_no_show_rate\",\"value\":14.29,\"unit\":\"percent\",\"numerator\":39,\"denominator\":273,\"status\":\"confirmed\",\"operator\":\"<=\",\"limit\":18,\"meets_limit\":true}}]",
+    "creative_recommendations_json": "[]",
+    "comparisons_json": "[]",
+    "evidence_refs_json": "[{\"source_id\":\"case_162\",\"detail\":\"Objective cost_per_outcome on attended_eligible_kangoo_e_tech_test_drive; budget $155; cutoff 2026-04-24; secondary dealer_no_show_rate <= 18%.\"},{\"source_id\":\"scope_1146\",\"detail\":\"Eligible placement in Greater London. Spend cap $155.\"},{\"source_id\":\"scope_1147\",\"detail\":\"Ineligible placement in West Midlands. Spend cap uncapped.\"},{\"source_id\":\"outcome-report_4314\",\"detail\":\"West Midlands outcome report for ad_169: 108 (attended_eligible_kangoo_e_tech_test_drive).\"},{\"source_id\":\"secondary-report_2109\",\"detail\":\"dealer_no_show_rate was 85 of 530 over 3 days.\"},{\"source_id\":\"outcome-report_4310\",\"detail\":\"Greater London outcome report for ad_75: 72 (attended_eligible_kangoo_e_tech_test_drive).\"},{\"source_id\":\"secondary-report_2107\",\"detail\":\"dealer_no_show_rate was 42 of 300 over 3 days.\"},{\"source_id\":\"ad-limit_686\",\"detail\":\"Ad limit $155: The consideration page uses Learn More and needs the caption to ask how the exact electric trim fits a route. The picture may carry the generic Kangoo Van title. Direct dealer-calendar bookings are a separate placement.\"},{\"source_id\":\"delivery_2051\",\"detail\":\"ad_75 ran in Greater London on 2026-02-25 and spent $455.64.\"},{\"source_id\":\"outcome-report_4312\",\"detail\":\"Greater London outcome report for ad_76: 72 (attended_eligible_kangoo_e_tech_test_drive).\"},{\"source_id\":\"secondary-report_2108\",\"detail\":\"dealer_no_show_rate was 39 of 273 over 3 days.\"},{\"source_id\":\"ad-limit_689\",\"detail\":\"Ad limit $155: Cross-check this unit against the same placement sign-off. The consideration page uses Learn More and needs the caption to ask how the exact electric trim fits a route. The picture may carry the generic Kangoo Van title. Direct dealer-calendar bookings are a separate placement.\"}]",
+    "rationale": "The Greater London slot requires a signed creative that matches the destination conditions. ad_75 is the only unit with a signed creative that references the Kangoo E-Tech and uses the Learn More CTA, satisfying the requirement to ask how the exact electric trim fits a route. Therefore reserve ad_75, keeping its caption and button unchanged. No additional evidence or tests are needed at this time."
+  }
+}

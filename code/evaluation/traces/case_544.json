@@ -1,0 +1,56 @@
+{
+  "case_id": "case_544",
+  "campaign_id": "campaign_25",
+  "as_of": "2026-07-15",
+  "decision_deadline": "2026-07-18",
+  "retrieved": {
+    "scope_ids": [
+      "scope_1006",
+      "scope_1007"
+    ],
+    "delivery_ids": [
+      "delivery_1847",
+      "delivery_1848"
+    ],
+    "referenced_delivery_ids": [],
+    "ab_test_ids": [],
+    "ad_ids": [
+      "ad_117",
+      "ad_118",
+      "ad_119",
+      "ad_120",
+      "ad_121",
+      "ad_122",
+      "ad_181",
+      "ad_200",
+      "ad_201"
+    ]
+  },
+  "allocation_mode": "efficiency_waterfall",
+  "allocations": [
+    {
+      "ad_variant_id": "ad_117",
+      "scope_id": "scope_1006",
+      "allocation_usd": 150.0,
+      "rationale_note": "Ranked eligible placement (cost_per_outcome=4.69, secondary=7.41% <= 10.0%)."
+    }
+  ],
+  "unallocated_budget_usd": 0.0,
+  "uncertainty_flags": [],
+  "llm": {
+    "used_llm": false,
+    "model_used": null,
+    "prompt_tokens": 0,
+    "completion_tokens": 0
+  },
+  "output_row": {
+    "case_id": "case_544",
+    "allocations_json": "[{\"ad_variant_id\":\"ad_117\",\"scope\":{\"scope_id\":\"scope_1006\"},\"allocation_usd\":150}]",
+    "unallocated_budget_usd": 0,
+    "decision_metrics_json": "[{\"ad_variant_id\":\"ad_117\",\"scope\":{\"scope_id\":\"scope_1006\"},\"spend_usd\":689.5,\"qualifying_outcomes\":147,\"primary\":{\"name\":\"cost_per_outcome\",\"value\":4.69,\"unit\":\"USD\",\"status\":\"confirmed\"},\"secondary\":{\"name\":\"eligible_soundgear_clips_return_rate\",\"value\":7.41,\"unit\":\"percent\",\"numerator\":36,\"denominator\":486,\"status\":\"confirmed\",\"operator\":\"<=\",\"limit\":10,\"meets_limit\":true}},{\"ad_variant_id\":\"ad_118\",\"scope\":{\"scope_id\":\"scope_1007\"},\"spend_usd\":689.5,\"qualifying_outcomes\":105,\"primary\":{\"name\":\"cost_per_outcome\",\"value\":6.57,\"unit\":\"USD\",\"status\":\"confirmed\"},\"secondary\":{\"name\":\"eligible_soundgear_clips_return_rate\",\"value\":4.76,\"unit\":\"percent\",\"numerator\":14,\"denominator\":294,\"status\":\"confirmed\",\"operator\":\"<=\",\"limit\":10,\"meets_limit\":true}}]",
+    "creative_recommendations_json": "[]",
+    "comparisons_json": "[]",
+    "evidence_refs_json": "[{\"source_id\":\"case_544\",\"detail\":\"Objective cost_per_outcome on retained_eligible_soundgear_clips_order; budget $150; cutoff 2026-07-15; secondary eligible_soundgear_clips_return_rate <= 10%.\"},{\"source_id\":\"scope_1006\",\"detail\":\"Eligible placement in California. Spend cap uncapped.\"},{\"source_id\":\"scope_1007\",\"detail\":\"Eligible placement in Florida. Spend cap uncapped.\"},{\"source_id\":\"outcome-report_3882\",\"detail\":\"California outcome report for ad_117: 147 (retained_eligible_soundgear_clips_order).\"},{\"source_id\":\"secondary-report_1916\",\"detail\":\"eligible_soundgear_clips_return_rate was 36 of 486 over 7 days.\"},{\"source_id\":\"ad-limit_419\",\"detail\":\"Ad limit $150: Updated operations approval for Soundgear Clips stock in the eligible delivery zone. Availability is local and cannot be transferred.\"},{\"source_id\":\"delivery_1847\",\"detail\":\"ad_117 ran in California on 2026-06-27 and spent $689.5.\"},{\"source_id\":\"outcome-report_3884\",\"detail\":\"Florida outcome report for ad_118: 105 (retained_eligible_soundgear_clips_order).\"},{\"source_id\":\"secondary-report_1917\",\"detail\":\"eligible_soundgear_clips_return_rate was 14 of 294 over 7 days.\"},{\"source_id\":\"ad-limit_421\",\"detail\":\"Ad limit $75: Approved local backup capacity.\"}]",
+    "rationale": "Allocated budget to eligible passing placements: ad_117 in scope_1006 ($150)."
+  }
+}

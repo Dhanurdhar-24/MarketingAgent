@@ -1,0 +1,69 @@
+{
+  "case_id": "case_123",
+  "campaign_id": "campaign_22",
+  "as_of": "2026-07-25",
+  "decision_deadline": "2026-07-27",
+  "retrieved": {
+    "scope_ids": [
+      "scope_217",
+      "scope_218"
+    ],
+    "delivery_ids": [
+      "delivery_660",
+      "delivery_661",
+      "delivery_662"
+    ],
+    "referenced_delivery_ids": [],
+    "ab_test_ids": [
+      "ab-test_123"
+    ],
+    "ad_ids": [
+      "ad_101",
+      "ad_102",
+      "ad_103",
+      "ad_104",
+      "ad_105",
+      "ad_106",
+      "ad_175",
+      "ad_176"
+    ]
+  },
+  "allocation_mode": "efficiency_waterfall",
+  "allocations": [
+    {
+      "ad_variant_id": "ad_176",
+      "scope_id": "scope_217",
+      "allocation_usd": 135.0,
+      "rationale_note": "Ranked eligible placement (cost_per_outcome=3.74, secondary=7.5% <= 8.0%)."
+    }
+  ],
+  "unallocated_budget_usd": 0.0,
+  "uncertainty_flags": [
+    {
+      "category": "ineligible_scope",
+      "severity": "blocking",
+      "delivery_id": "delivery_662",
+      "ad_id": "ad_101",
+      "scope_id": "scope_218",
+      "source_id": "scope_218",
+      "message": "Scope scope_218 (Orange County) is marked ineligible.",
+      "settles_before_deadline": null
+    }
+  ],
+  "llm": {
+    "used_llm": true,
+    "model_used": "openai/gpt-oss-20b",
+    "prompt_tokens": 2005,
+    "completion_tokens": 339
+  },
+  "output_row": {
+    "case_id": "case_123",
+    "allocations_json": "[{\"ad_variant_id\":\"ad_176\",\"scope\":{\"scope_id\":\"scope_217\"},\"allocation_usd\":135}]",
+    "unallocated_budget_usd": 0,
+    "decision_metrics_json": "[{\"ad_variant_id\":\"ad_102\",\"scope\":{\"scope_id\":\"scope_217\"},\"spend_usd\":606.06,\"qualifying_outcomes\":78,\"primary\":{\"name\":\"cost_per_outcome\",\"value\":7.77,\"unit\":\"USD\",\"status\":\"confirmed\"},\"secondary\":{\"name\":\"paid_pickup_cancellation_rate\",\"value\":6.6,\"unit\":\"percent\",\"numerator\":28,\"denominator\":424,\"status\":\"confirmed\",\"operator\":\"<=\",\"limit\":8,\"meets_limit\":true}},{\"ad_variant_id\":\"ad_176\",\"scope\":{\"scope_id\":\"scope_217\"},\"spend_usd\":606.06,\"qualifying_outcomes\":162,\"primary\":{\"name\":\"cost_per_outcome\",\"value\":3.74,\"unit\":\"USD\",\"status\":\"confirmed\"},\"secondary\":{\"name\":\"paid_pickup_cancellation_rate\",\"value\":7.5,\"unit\":\"percent\",\"numerator\":36,\"denominator\":480,\"status\":\"confirmed\",\"operator\":\"<=\",\"limit\":8,\"meets_limit\":true}},{\"ad_variant_id\":\"ad_101\",\"scope\":{\"scope_id\":\"scope_218\"},\"spend_usd\":515.16,\"qualifying_outcomes\":192,\"primary\":{\"name\":\"cost_per_outcome\",\"value\":2.68,\"unit\":\"USD\",\"status\":\"confirmed\"},\"secondary\":{\"name\":\"paid_pickup_cancellation_rate\",\"value\":6.93,\"unit\":\"percent\",\"numerator\":42,\"denominator\":606,\"status\":\"confirmed\",\"operator\":\"<=\",\"limit\":8,\"meets_limit\":true}}]",
+    "creative_recommendations_json": "[]",
+    "comparisons_json": "[{\"status\":\"analyzed\",\"comparison_id\":\"ab-test_123\",\"arms\":[\"arm_01\",\"arm_02\"],\"varied\":[\"opening line + Learn More CTA\"],\"held_fixed\":[\"audience eligibility, platform, placement, dates, media asset, offer, original body copy, total spend\"],\"finding\":\"arm_01 ($606, outcomes=78, primary=7.77, secondary=6.6% (28/424), meets_limit=True); arm_02 ($606, outcomes=162, primary=3.74, secondary=7.5% (36/480), meets_limit=True).\"}]",
+    "evidence_refs_json": "[{\"source_id\":\"case_123\",\"detail\":\"Objective cost_per_outcome on fulfilled_paid_featured_tiramisu_drink_order; budget $135; cutoff 2026-07-25; secondary paid_pickup_cancellation_rate <= 8%.\"},{\"source_id\":\"scope_217\",\"detail\":\"Eligible placement in Los Angeles. Spend cap $135.\"},{\"source_id\":\"scope_218\",\"detail\":\"Ineligible placement in Orange County. Spend cap uncapped.\"},{\"source_id\":\"outcome-report_1376\",\"detail\":\"Los Angeles outcome report for ad_102: 78 (fulfilled_paid_featured_tiramisu_drink_order).\"},{\"source_id\":\"secondary-report_755\",\"detail\":\"paid_pickup_cancellation_rate was 28 of 424 over 3 days.\"},{\"source_id\":\"outcome-report_1378\",\"detail\":\"Los Angeles outcome report for ad_176: 162 (fulfilled_paid_featured_tiramisu_drink_order).\"},{\"source_id\":\"secondary-report_756\",\"detail\":\"paid_pickup_cancellation_rate was 36 of 480 over 3 days.\"},{\"source_id\":\"delivery_661\",\"detail\":\"ad_176 ran in Los Angeles on 2026-07-12 and spent $606.06.\"},{\"source_id\":\"outcome-report_1380\",\"detail\":\"Orange County outcome report for ad_101: 192 (fulfilled_paid_featured_tiramisu_drink_order).\"},{\"source_id\":\"secondary-report_757\",\"detail\":\"paid_pickup_cancellation_rate was 42 of 606 over 3 days.\"},{\"source_id\":\"ab-test_123\",\"detail\":\"Completed comparison ab-test_123 retrieved at cutoff 2026-07-25.\"}]",
+    "rationale": "The A/B test shows a statistically meaningful lift in fulfilled paid featured‑drink orders attributable to the added opening line and Learn More CTA. Repeat this creative in the same audience and placement (Los Angeles Instagram feed) to capture similar gains. No additional evidence is required at this time."
+  }
+}

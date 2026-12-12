@@ -1,0 +1,62 @@
+{
+  "case_id": "case_584",
+  "campaign_id": "campaign_09",
+  "as_of": "2026-03-25",
+  "decision_deadline": "2026-03-28",
+  "retrieved": {
+    "scope_ids": [
+      "scope_1033",
+      "scope_1034"
+    ],
+    "delivery_ids": [
+      "delivery_1882",
+      "delivery_1883",
+      "delivery_1884"
+    ],
+    "referenced_delivery_ids": [],
+    "ab_test_ids": [],
+    "ad_ids": [
+      "ad_156",
+      "ad_194",
+      "ad_195",
+      "ad_41",
+      "ad_42",
+      "ad_43",
+      "ad_44",
+      "ad_45"
+    ]
+  },
+  "allocation_mode": "efficiency_waterfall",
+  "allocations": [
+    {
+      "ad_variant_id": "ad_42",
+      "scope_id": "scope_1033",
+      "allocation_usd": 80.0,
+      "rationale_note": "Ranked eligible placement (cost_per_outcome=6.16, secondary=6.25% <= 10.0%)."
+    },
+    {
+      "ad_variant_id": "ad_42",
+      "scope_id": "scope_1034",
+      "allocation_usd": 35.0,
+      "rationale_note": "Ranked eligible placement (cost_per_outcome=18.32, secondary=7.25% <= 10.0%)."
+    }
+  ],
+  "unallocated_budget_usd": 45.0,
+  "uncertainty_flags": [],
+  "llm": {
+    "used_llm": false,
+    "model_used": null,
+    "prompt_tokens": 0,
+    "completion_tokens": 0
+  },
+  "output_row": {
+    "case_id": "case_584",
+    "allocations_json": "[{\"ad_variant_id\":\"ad_42\",\"scope\":{\"scope_id\":\"scope_1033\"},\"allocation_usd\":80},{\"ad_variant_id\":\"ad_42\",\"scope\":{\"scope_id\":\"scope_1034\"},\"allocation_usd\":35}]",
+    "unallocated_budget_usd": 45,
+    "decision_metrics_json": "[{\"ad_variant_id\":\"ad_41\",\"scope\":{\"scope_id\":\"scope_1033\"},\"spend_usd\":948.09,\"qualifying_outcomes\":88,\"primary\":{\"name\":\"cost_per_outcome\",\"value\":10.77,\"unit\":\"USD\",\"status\":\"confirmed\"},\"secondary\":{\"name\":\"eligible_fold8_return_rate\",\"value\":7.06,\"unit\":\"percent\",\"numerator\":42,\"denominator\":595,\"status\":\"confirmed\",\"operator\":\"<=\",\"limit\":10,\"meets_limit\":true}},{\"ad_variant_id\":\"ad_42\",\"scope\":{\"scope_id\":\"scope_1033\"},\"spend_usd\":948.09,\"qualifying_outcomes\":154,\"primary\":{\"name\":\"cost_per_outcome\",\"value\":6.16,\"unit\":\"USD\",\"status\":\"confirmed\"},\"secondary\":{\"name\":\"eligible_fold8_return_rate\",\"value\":6.25,\"unit\":\"percent\",\"numerator\":43,\"denominator\":688,\"status\":\"confirmed\",\"operator\":\"<=\",\"limit\":10,\"meets_limit\":true}},{\"ad_variant_id\":\"ad_42\",\"scope\":{\"scope_id\":\"scope_1034\"},\"spend_usd\":1007.38,\"qualifying_outcomes\":55,\"primary\":{\"name\":\"cost_per_outcome\",\"value\":18.32,\"unit\":\"USD\",\"status\":\"confirmed\"},\"secondary\":{\"name\":\"eligible_fold8_return_rate\",\"value\":7.25,\"unit\":\"percent\",\"numerator\":35,\"denominator\":483,\"status\":\"confirmed\",\"operator\":\"<=\",\"limit\":10,\"meets_limit\":true}}]",
+    "creative_recommendations_json": "[]",
+    "comparisons_json": "[]",
+    "evidence_refs_json": "[{\"source_id\":\"case_584\",\"detail\":\"Objective cost_per_outcome on retained_eligible_fold8_switcher_order; budget $160; cutoff 2026-03-25; secondary eligible_fold8_return_rate <= 10%.\"},{\"source_id\":\"scope_1033\",\"detail\":\"Eligible placement in California. Spend cap $80.\"},{\"source_id\":\"scope_1034\",\"detail\":\"Eligible placement in Texas. Spend cap $35.\"},{\"source_id\":\"outcome-report_3957\",\"detail\":\"California outcome report for ad_41: 88 (retained_eligible_fold8_switcher_order).\"},{\"source_id\":\"secondary-report_1951\",\"detail\":\"eligible_fold8_return_rate was 42 of 595 over 7 days.\"},{\"source_id\":\"ad-limit_456\",\"detail\":\"Ad limit $80: Placement approval for this variant and segment.\"},{\"source_id\":\"outcome-report_3959\",\"detail\":\"California outcome report for ad_42: 154 (retained_eligible_fold8_switcher_order).\"},{\"source_id\":\"secondary-report_1952\",\"detail\":\"eligible_fold8_return_rate was 43 of 688 over 7 days.\"},{\"source_id\":\"ad-limit_457\",\"detail\":\"Ad limit $80: Placement approval for this variant and segment.\"},{\"source_id\":\"delivery_1883\",\"detail\":\"ad_42 ran in California on 2026-03-08 and spent $948.09.\"},{\"source_id\":\"outcome-report_3961\",\"detail\":\"Texas outcome report for ad_42: 55 (retained_eligible_fold8_switcher_order).\"},{\"source_id\":\"secondary-report_1953\",\"detail\":\"eligible_fold8_return_rate was 35 of 483 over 7 days.\"},{\"source_id\":\"delivery_1884\",\"detail\":\"ad_42 ran in Texas on 2026-03-08 and spent $1007.38.\"}]",
+    "rationale": "Allocated budget to eligible passing placements: ad_42 in scope_1033 ($80), ad_42 in scope_1034 ($35). Left $45 unallocated due to caps or unconfirmed evidence."
+  }
+}

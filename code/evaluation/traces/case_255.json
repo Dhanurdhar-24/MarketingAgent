@@ -1,0 +1,100 @@
+{
+  "case_id": "case_255",
+  "campaign_id": "campaign_13",
+  "as_of": "2026-04-10",
+  "decision_deadline": "2026-04-13",
+  "retrieved": {
+    "scope_ids": [
+      "scope_797",
+      "scope_798",
+      "scope_799"
+    ],
+    "delivery_ids": [
+      "delivery_1539",
+      "delivery_1540",
+      "delivery_1541",
+      "delivery_1542",
+      "delivery_1543",
+      "delivery_1544"
+    ],
+    "referenced_delivery_ids": [],
+    "ab_test_ids": [],
+    "ad_ids": [
+      "ad_162",
+      "ad_163",
+      "ad_58",
+      "ad_59",
+      "ad_60",
+      "ad_61",
+      "ad_62"
+    ]
+  },
+  "allocation_mode": "efficiency_waterfall",
+  "allocations": [
+    {
+      "ad_variant_id": "ad_61",
+      "scope_id": "scope_798",
+      "allocation_usd": 135.0,
+      "rationale_note": "Ranked eligible placement (cost_per_outcome=2.79, secondary=9.88% <= 12.0%)."
+    }
+  ],
+  "unallocated_budget_usd": 0.0,
+  "uncertainty_flags": [
+    {
+      "category": "ineligible_scope",
+      "severity": "blocking",
+      "delivery_id": "delivery_1539",
+      "ad_id": "ad_58",
+      "scope_id": "scope_797",
+      "source_id": "scope_797",
+      "message": "Scope scope_797 (US Eastern) is marked ineligible.",
+      "settles_before_deadline": null
+    },
+    {
+      "category": "ineligible_scope",
+      "severity": "blocking",
+      "delivery_id": "delivery_1540",
+      "ad_id": "ad_61",
+      "scope_id": "scope_797",
+      "source_id": "scope_797",
+      "message": "Scope scope_797 (US Eastern) is marked ineligible.",
+      "settles_before_deadline": null
+    },
+    {
+      "category": "ineligible_scope",
+      "severity": "blocking",
+      "delivery_id": "delivery_1543",
+      "ad_id": "ad_58",
+      "scope_id": "scope_799",
+      "source_id": "scope_799",
+      "message": "Scope scope_799 (US Pacific) is marked ineligible.",
+      "settles_before_deadline": null
+    },
+    {
+      "category": "ineligible_scope",
+      "severity": "blocking",
+      "delivery_id": "delivery_1544",
+      "ad_id": "ad_61",
+      "scope_id": "scope_799",
+      "source_id": "scope_799",
+      "message": "Scope scope_799 (US Pacific) is marked ineligible.",
+      "settles_before_deadline": null
+    }
+  ],
+  "llm": {
+    "used_llm": true,
+    "model_used": "openai/gpt-oss-20b",
+    "prompt_tokens": 753,
+    "completion_tokens": 423
+  },
+  "output_row": {
+    "case_id": "case_255",
+    "allocations_json": "[{\"ad_variant_id\":\"ad_61\",\"scope\":{\"scope_id\":\"scope_798\"},\"allocation_usd\":135}]",
+    "unallocated_budget_usd": 0,
+    "decision_metrics_json": "[{\"ad_variant_id\":\"ad_58\",\"scope\":{\"scope_id\":\"scope_797\"},\"spend_usd\":256.68,\"qualifying_outcomes\":76,\"primary\":{\"name\":\"cost_per_outcome\",\"value\":3.38,\"unit\":\"USD\",\"status\":\"confirmed\"},\"secondary\":{\"name\":\"two_channel_publication_failure_rate\",\"value\":9.71,\"unit\":\"percent\",\"numerator\":30,\"denominator\":309,\"status\":\"confirmed\",\"operator\":\"<=\",\"limit\":12,\"meets_limit\":true}},{\"ad_variant_id\":\"ad_61\",\"scope\":{\"scope_id\":\"scope_797\"},\"spend_usd\":256.68,\"qualifying_outcomes\":44,\"primary\":{\"name\":\"cost_per_outcome\",\"value\":5.83,\"unit\":\"USD\",\"status\":\"confirmed\"},\"secondary\":{\"name\":\"two_channel_publication_failure_rate\",\"value\":10.53,\"unit\":\"percent\",\"numerator\":24,\"denominator\":228,\"status\":\"confirmed\",\"operator\":\"<=\",\"limit\":12,\"meets_limit\":true}},{\"ad_variant_id\":\"ad_58\",\"scope\":{\"scope_id\":\"scope_798\"},\"spend_usd\":256.68,\"qualifying_outcomes\":40,\"primary\":{\"name\":\"cost_per_outcome\",\"value\":6.42,\"unit\":\"USD\",\"status\":\"confirmed\"},\"secondary\":{\"name\":\"two_channel_publication_failure_rate\",\"value\":9.38,\"unit\":\"percent\",\"numerator\":24,\"denominator\":256,\"status\":\"confirmed\",\"operator\":\"<=\",\"limit\":12,\"meets_limit\":true}},{\"ad_variant_id\":\"ad_61\",\"scope\":{\"scope_id\":\"scope_798\"},\"spend_usd\":256.68,\"qualifying_outcomes\":92,\"primary\":{\"name\":\"cost_per_outcome\",\"value\":2.79,\"unit\":\"USD\",\"status\":\"confirmed\"},\"secondary\":{\"name\":\"two_channel_publication_failure_rate\",\"value\":9.88,\"unit\":\"percent\",\"numerator\":32,\"denominator\":324,\"status\":\"confirmed\",\"operator\":\"<=\",\"limit\":12,\"meets_limit\":true}},{\"ad_variant_id\":\"ad_58\",\"scope\":{\"scope_id\":\"scope_799\"},\"spend_usd\":684.52,\"qualifying_outcomes\":88,\"primary\":{\"name\":\"cost_per_outcome\",\"value\":7.78,\"unit\":\"USD\",\"status\":\"confirmed\"},\"secondary\":{\"name\":\"two_channel_publication_failure_rate\",\"value\":8.93,\"unit\":\"percent\",\"numerator\":40,\"denominator\":448,\"status\":\"confirmed\",\"operator\":\"<=\",\"limit\":12,\"meets_limit\":true}},{\"ad_variant_id\":\"ad_61\",\"scope\":{\"scope_id\":\"scope_799\"},\"spend_usd\":484.84,\"qualifying_outcomes\":124,\"primary\":{\"name\":\"cost_per_outcome\",\"value\":3.91,\"unit\":\"USD\",\"status\":\"confirmed\"},\"secondary\":{\"name\":\"two_channel_publication_failure_rate\",\"value\":9.49,\"unit\":\"percent\",\"numerator\":60,\"denominator\":632,\"status\":\"confirmed\",\"operator\":\"<=\",\"limit\":12,\"meets_limit\":true}}]",
+    "creative_recommendations_json": "[]",
+    "comparisons_json": "[]",
+    "evidence_refs_json": "[{\"source_id\":\"case_255\",\"detail\":\"Objective cost_per_outcome on first_confirmed_two_channel_cross_post; budget $135; cutoff 2026-04-10; secondary two_channel_publication_failure_rate <= 12%.\"},{\"source_id\":\"scope_797\",\"detail\":\"Ineligible placement in US Eastern. Spend cap uncapped.\"},{\"source_id\":\"scope_798\",\"detail\":\"Eligible placement in US Eastern. Spend cap $135.\"},{\"source_id\":\"scope_799\",\"detail\":\"Ineligible placement in US Pacific. Spend cap uncapped.\"},{\"source_id\":\"outcome-report_3236\",\"detail\":\"US Eastern outcome report for ad_58: 76 (first_confirmed_two_channel_cross_post).\"},{\"source_id\":\"secondary-report_1608\",\"detail\":\"two_channel_publication_failure_rate was 30 of 309 over 3 days.\"},{\"source_id\":\"outcome-report_3238\",\"detail\":\"US Eastern outcome report for ad_61: 44 (first_confirmed_two_channel_cross_post).\"},{\"source_id\":\"secondary-report_1609\",\"detail\":\"two_channel_publication_failure_rate was 24 of 228 over 3 days.\"},{\"source_id\":\"outcome-report_3240\",\"detail\":\"US Eastern outcome report for ad_58: 40 (first_confirmed_two_channel_cross_post).\"},{\"source_id\":\"secondary-report_1610\",\"detail\":\"two_channel_publication_failure_rate was 24 of 256 over 3 days.\"},{\"source_id\":\"outcome-report_3242\",\"detail\":\"US Eastern outcome report for ad_61: 92 (first_confirmed_two_channel_cross_post).\"},{\"source_id\":\"secondary-report_1611\",\"detail\":\"two_channel_publication_failure_rate was 32 of 324 over 3 days.\"},{\"source_id\":\"delivery_1542\",\"detail\":\"ad_61 ran in US Eastern on 2026-03-23 and spent $256.68.\"},{\"source_id\":\"outcome-report_3244\",\"detail\":\"US Pacific outcome report for ad_58: 88 (first_confirmed_two_channel_cross_post).\"},{\"source_id\":\"secondary-report_1612\",\"detail\":\"two_channel_publication_failure_rate was 40 of 448 over 3 days.\"},{\"source_id\":\"outcome-report_3246\",\"detail\":\"US Pacific outcome report for ad_61: 124 (first_confirmed_two_channel_cross_post).\"},{\"source_id\":\"secondary-report_1613\",\"detail\":\"two_channel_publication_failure_rate was 60 of 632 over 3 days.\"}]",
+    "rationale": "The only qualified delivery that meets the two‑channel cross‑post requirement is ad_61 (scope_798). Its cost per outcome (US$2.79) is far lower than ad_58’s US$6.42, making it the most efficient choice. With a budget of US$135, allocating the full amount to ad_61 yields roughly 48 qualified outcomes, satisfying the 12% failure‑rate constraint and the deadline. No additional evidence or creative is needed at this time."
+  }
+}

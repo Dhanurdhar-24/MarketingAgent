@@ -1,0 +1,67 @@
+{
+  "case_id": "case_307",
+  "campaign_id": "campaign_09",
+  "as_of": "2026-03-26",
+  "decision_deadline": "2026-03-29",
+  "retrieved": {
+    "scope_ids": [
+      "scope_480",
+      "scope_481"
+    ],
+    "delivery_ids": [
+      "delivery_1045",
+      "delivery_1046",
+      "delivery_1047"
+    ],
+    "referenced_delivery_ids": [],
+    "ab_test_ids": [],
+    "ad_ids": [
+      "ad_156",
+      "ad_194",
+      "ad_195",
+      "ad_41",
+      "ad_42",
+      "ad_43",
+      "ad_44",
+      "ad_45"
+    ]
+  },
+  "allocation_mode": "indivisible_block",
+  "allocations": [
+    {
+      "ad_variant_id": "ad_42",
+      "scope_id": "scope_480",
+      "allocation_usd": 151.0,
+      "rationale_note": "Whole-block booking at $151.00: projects 18 confirmed outcomes."
+    }
+  ],
+  "unallocated_budget_usd": 9.0,
+  "uncertainty_flags": [
+    {
+      "category": "ineligible_scope",
+      "severity": "blocking",
+      "delivery_id": "delivery_1047",
+      "ad_id": "ad_41",
+      "scope_id": "scope_481",
+      "source_id": "scope_481",
+      "message": "Scope scope_481 (Seoul) is marked ineligible.",
+      "settles_before_deadline": null
+    }
+  ],
+  "llm": {
+    "used_llm": true,
+    "model_used": "openai/gpt-oss-120b",
+    "prompt_tokens": 1285,
+    "completion_tokens": 416
+  },
+  "output_row": {
+    "case_id": "case_307",
+    "allocations_json": "[{\"ad_variant_id\":\"ad_42\",\"scope\":{\"scope_id\":\"scope_480\"},\"allocation_usd\":151}]",
+    "unallocated_budget_usd": 9,
+    "decision_metrics_json": "[{\"ad_variant_id\":\"ad_41\",\"scope\":{\"scope_id\":\"scope_480\"},\"spend_usd\":1041.5,\"qualifying_outcomes\":190,\"primary\":{\"name\":\"max_confirmed_outcomes\",\"value\":190.0,\"unit\":\"count\",\"status\":\"confirmed\"},\"secondary\":{\"name\":\"eligible_fold8_return_rate\",\"value\":7.63,\"unit\":\"percent\",\"numerator\":81,\"denominator\":1062,\"status\":\"confirmed\",\"operator\":\"<=\",\"limit\":10,\"meets_limit\":true}},{\"ad_variant_id\":\"ad_42\",\"scope\":{\"scope_id\":\"scope_480\"},\"spend_usd\":1041.5,\"qualifying_outcomes\":130,\"primary\":{\"name\":\"max_confirmed_outcomes\",\"value\":130.0,\"unit\":\"count\",\"status\":\"confirmed\"},\"secondary\":{\"name\":\"eligible_fold8_return_rate\",\"value\":7.41,\"unit\":\"percent\",\"numerator\":60,\"denominator\":810,\"status\":\"confirmed\",\"operator\":\"<=\",\"limit\":10,\"meets_limit\":true}},{\"ad_variant_id\":\"ad_41\",\"scope\":{\"scope_id\":\"scope_481\"},\"spend_usd\":1041.5,\"qualifying_outcomes\":240,\"primary\":{\"name\":\"max_confirmed_outcomes\",\"value\":240.0,\"unit\":\"count\",\"status\":\"confirmed\"},\"secondary\":{\"name\":\"eligible_fold8_return_rate\",\"value\":7.02,\"unit\":\"percent\",\"numerator\":52,\"denominator\":741,\"status\":\"confirmed\",\"operator\":\"<=\",\"limit\":10,\"meets_limit\":true}}]",
+    "creative_recommendations_json": "[]",
+    "comparisons_json": "[]",
+    "evidence_refs_json": "[{\"source_id\":\"case_307\",\"detail\":\"Objective max_confirmed_outcomes on retained_eligible_fold8_switcher_order; budget $160; cutoff 2026-03-26; secondary eligible_fold8_return_rate <= 10%.\"},{\"source_id\":\"scope_480\",\"detail\":\"Eligible placement in California. Spend cap $160.\"},{\"source_id\":\"scope_481\",\"detail\":\"Ineligible placement in Seoul. Spend cap uncapped.\"},{\"source_id\":\"outcome-report_2161\",\"detail\":\"California outcome report for ad_41: 190 (retained_eligible_fold8_switcher_order).\"},{\"source_id\":\"secondary-report_1114\",\"detail\":\"eligible_fold8_return_rate was 81 of 1062 over 7 days.\"},{\"source_id\":\"ad-limit_716\",\"detail\":\"Ad limit $75: Signed indivisible booking for the next flight: $75 total, one market and ad. This is the full block price, not a per-arm test fee. Capacity is already included in the quote. No partial placement.\"},{\"source_id\":\"outcome-report_2163\",\"detail\":\"California outcome report for ad_42: 130 (retained_eligible_fold8_switcher_order).\"},{\"source_id\":\"secondary-report_1115\",\"detail\":\"eligible_fold8_return_rate was 60 of 810 over 7 days.\"},{\"source_id\":\"ad-limit_718\",\"detail\":\"Ad limit $151: Signed indivisible booking for the next flight: $151 total, one market and ad. This is the full block price, not a per-arm test fee. Capacity is already included in the quote. No partial placement.\"},{\"source_id\":\"delivery_1046\",\"detail\":\"ad_42 ran in California on 2026-03-12 and spent $1041.5.\"},{\"source_id\":\"outcome-report_2166\",\"detail\":\"Seoul outcome report for ad_41: 240 (retained_eligible_fold8_switcher_order).\"},{\"source_id\":\"secondary-report_1116\",\"detail\":\"eligible_fold8_return_rate was 52 of 741 over 7 days.\"}]",
+    "rationale": "Ad 42’s fixed block maximizes the objective under the budget and eligibility constraints. No additional evidence is needed unless the secondary rate exceeds 10 %."
+  }
+}

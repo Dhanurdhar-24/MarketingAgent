@@ -1,0 +1,63 @@
+{
+  "case_id": "case_385",
+  "campaign_id": "campaign_21",
+  "as_of": "2026-10-15",
+  "decision_deadline": "2026-10-19",
+  "retrieved": {
+    "scope_ids": [
+      "scope_890",
+      "scope_891"
+    ],
+    "delivery_ids": [
+      "delivery_1679",
+      "delivery_1680"
+    ],
+    "referenced_delivery_ids": [],
+    "ab_test_ids": [],
+    "ad_ids": [
+      "ad_100",
+      "ad_174",
+      "ad_97",
+      "ad_98",
+      "ad_99"
+    ]
+  },
+  "allocation_mode": "efficiency_waterfall",
+  "allocations": [
+    {
+      "ad_variant_id": "ad_98",
+      "scope_id": "scope_891",
+      "allocation_usd": 65.0,
+      "rationale_note": "Ranked eligible placement (cost_per_outcome=7.98, secondary=6.45% <= 10.0%)."
+    }
+  ],
+  "unallocated_budget_usd": 65.0,
+  "uncertainty_flags": [
+    {
+      "category": "zero_cap",
+      "severity": "blocking",
+      "delivery_id": "delivery_1679",
+      "ad_id": "ad_97",
+      "scope_id": "scope_890",
+      "source_id": "ad-limit_315",
+      "message": "Ad ad_97 in scope_890 has $0 cap: Updated operations approval for eligible first-order stock while drop is live. Availability is local and cannot be transferred.",
+      "settles_before_deadline": null
+    }
+  ],
+  "llm": {
+    "used_llm": false,
+    "model_used": null,
+    "prompt_tokens": 0,
+    "completion_tokens": 0
+  },
+  "output_row": {
+    "case_id": "case_385",
+    "allocations_json": "[{\"ad_variant_id\":\"ad_98\",\"scope\":{\"scope_id\":\"scope_891\"},\"allocation_usd\":65}]",
+    "unallocated_budget_usd": 65,
+    "decision_metrics_json": "[{\"ad_variant_id\":\"ad_97\",\"scope\":{\"scope_id\":\"scope_890\"},\"spend_usd\":1435.56,\"qualifying_outcomes\":252,\"primary\":{\"name\":\"cost_per_outcome\",\"value\":5.7,\"unit\":\"USD\",\"status\":\"confirmed\"},\"secondary\":{\"name\":\"seven_day_uninstall_rate\",\"value\":6.12,\"unit\":\"percent\",\"numerator\":36,\"denominator\":588,\"status\":\"confirmed\",\"operator\":\"<=\",\"limit\":10,\"meets_limit\":true}},{\"ad_variant_id\":\"ad_98\",\"scope\":{\"scope_id\":\"scope_891\"},\"spend_usd\":1435.56,\"qualifying_outcomes\":180,\"primary\":{\"name\":\"cost_per_outcome\",\"value\":7.98,\"unit\":\"USD\",\"status\":\"confirmed\"},\"secondary\":{\"name\":\"seven_day_uninstall_rate\",\"value\":6.45,\"unit\":\"percent\",\"numerator\":48,\"denominator\":744,\"status\":\"confirmed\",\"operator\":\"<=\",\"limit\":10,\"meets_limit\":true}}]",
+    "creative_recommendations_json": "[]",
+    "comparisons_json": "[]",
+    "evidence_refs_json": "[{\"source_id\":\"case_385\",\"detail\":\"Objective cost_per_outcome on fulfilled_first_app_order_from_new_install; budget $130; cutoff 2026-10-15; secondary seven_day_uninstall_rate <= 10%.\"},{\"source_id\":\"scope_890\",\"detail\":\"Eligible placement in Colorado. Spend cap uncapped.\"},{\"source_id\":\"scope_891\",\"detail\":\"Eligible placement in Texas. Spend cap $115.\"},{\"source_id\":\"outcome-report_3530\",\"detail\":\"Colorado outcome report for ad_97: 252 (fulfilled_first_app_order_from_new_install).\"},{\"source_id\":\"secondary-report_1748\",\"detail\":\"seven_day_uninstall_rate was 36 of 588 over 7 days.\"},{\"source_id\":\"ad-limit_315\",\"detail\":\"Ad limit $0: Updated operations approval for eligible first-order stock while drop is live. Availability is local and cannot be transferred.\"},{\"source_id\":\"outcome-report_3532\",\"detail\":\"Texas outcome report for ad_98: 180 (fulfilled_first_app_order_from_new_install).\"},{\"source_id\":\"secondary-report_1749\",\"detail\":\"seven_day_uninstall_rate was 48 of 744 over 7 days.\"},{\"source_id\":\"ad-limit_317\",\"detail\":\"Ad limit $65: Approved local backup capacity.\"},{\"source_id\":\"delivery_1680\",\"detail\":\"ad_98 ran in Texas on 2026-07-22 and spent $1435.56.\"}]",
+    "rationale": "Allocated budget to eligible passing placements: ad_98 in scope_891 ($65). Left $65 unallocated due to caps or unconfirmed evidence."
+  }
+}

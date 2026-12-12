@@ -1,0 +1,59 @@
+{
+  "case_id": "case_212",
+  "campaign_id": "campaign_26",
+  "as_of": "2026-06-18",
+  "decision_deadline": "2026-06-21",
+  "retrieved": {
+    "scope_ids": [
+      "scope_772",
+      "scope_773"
+    ],
+    "delivery_ids": [
+      "delivery_1496",
+      "delivery_1497",
+      "delivery_1498"
+    ],
+    "referenced_delivery_ids": [],
+    "ab_test_ids": [],
+    "ad_ids": [
+      "ad_123",
+      "ad_124",
+      "ad_125",
+      "ad_126",
+      "ad_182"
+    ]
+  },
+  "allocation_mode": "efficiency_waterfall",
+  "allocations": [
+    {
+      "ad_variant_id": "ad_123",
+      "scope_id": "scope_772",
+      "allocation_usd": 77.0,
+      "rationale_note": "Ranked eligible placement (net_value=6158.24, secondary=6.25% <= 8.0%)."
+    },
+    {
+      "ad_variant_id": "ad_124",
+      "scope_id": "scope_773",
+      "allocation_usd": 35.0,
+      "rationale_note": "Ranked eligible placement (net_value=1923.13, secondary=4.55% <= 8.0%)."
+    }
+  ],
+  "unallocated_budget_usd": 43.0,
+  "uncertainty_flags": [],
+  "llm": {
+    "used_llm": true,
+    "model_used": "openai/gpt-oss-20b",
+    "prompt_tokens": 1234,
+    "completion_tokens": 322
+  },
+  "output_row": {
+    "case_id": "case_212",
+    "allocations_json": "[{\"ad_variant_id\":\"ad_123\",\"scope\":{\"scope_id\":\"scope_772\"},\"allocation_usd\":77},{\"ad_variant_id\":\"ad_124\",\"scope\":{\"scope_id\":\"scope_773\"},\"allocation_usd\":35}]",
+    "unallocated_budget_usd": 43,
+    "decision_metrics_json": "[{\"ad_variant_id\":\"ad_124\",\"scope\":{\"scope_id\":\"scope_772\"},\"spend_usd\":1233.76,\"qualifying_outcomes\":110,\"primary\":{\"name\":\"net_value\",\"value\":3386.24,\"unit\":\"USD\",\"status\":\"confirmed\"},\"secondary\":{\"name\":\"coastal_collection_return_rate\",\"value\":5.56,\"unit\":\"percent\",\"numerator\":42,\"denominator\":756,\"status\":\"confirmed\",\"operator\":\"<=\",\"limit\":8,\"meets_limit\":true}},{\"ad_variant_id\":\"ad_123\",\"scope\":{\"scope_id\":\"scope_772\"},\"spend_usd\":1233.76,\"qualifying_outcomes\":176,\"primary\":{\"name\":\"net_value\",\"value\":6158.24,\"unit\":\"USD\",\"status\":\"confirmed\"},\"secondary\":{\"name\":\"coastal_collection_return_rate\",\"value\":6.25,\"unit\":\"percent\",\"numerator\":66,\"denominator\":1056,\"status\":\"confirmed\",\"operator\":\"<=\",\"limit\":8,\"meets_limit\":true}},{\"ad_variant_id\":\"ad_124\",\"scope\":{\"scope_id\":\"scope_773\"},\"spend_usd\":1310.87,\"qualifying_outcomes\":77,\"primary\":{\"name\":\"net_value\",\"value\":1923.13,\"unit\":\"USD\",\"status\":\"confirmed\"},\"secondary\":{\"name\":\"coastal_collection_return_rate\",\"value\":4.55,\"unit\":\"percent\",\"numerator\":33,\"denominator\":726,\"status\":\"confirmed\",\"operator\":\"<=\",\"limit\":8,\"meets_limit\":true}}]",
+    "creative_recommendations_json": "[]",
+    "comparisons_json": "[]",
+    "evidence_refs_json": "[{\"source_id\":\"case_212\",\"detail\":\"Objective net_value on retained_eligible_coastal_collection_order; budget $155; cutoff 2026-06-18; secondary coastal_collection_return_rate <= 8%.\"},{\"source_id\":\"scope_772\",\"detail\":\"Eligible placement in New York. Spend cap $77.\"},{\"source_id\":\"scope_773\",\"detail\":\"Eligible placement in Massachusetts. Spend cap $35.\"},{\"source_id\":\"outcome-report_3147\",\"detail\":\"New York outcome report for ad_124: 110 (retained_eligible_coastal_collection_order).\"},{\"source_id\":\"secondary-report_1565\",\"detail\":\"coastal_collection_return_rate was 42 of 756 over 7 days.\"},{\"source_id\":\"ad-limit_216\",\"detail\":\"Ad limit $77: Placement approval for this variant and segment.\"},{\"source_id\":\"outcome-report_3149\",\"detail\":\"New York outcome report for ad_123: 176 (retained_eligible_coastal_collection_order).\"},{\"source_id\":\"secondary-report_1566\",\"detail\":\"coastal_collection_return_rate was 66 of 1056 over 7 days.\"},{\"source_id\":\"ad-limit_217\",\"detail\":\"Ad limit $77: Placement approval for this variant and segment.\"},{\"source_id\":\"delivery_1497\",\"detail\":\"ad_123 ran in New York on 2026-06-03 and spent $1233.76.\"},{\"source_id\":\"outcome-report_3151\",\"detail\":\"Massachusetts outcome report for ad_124: 77 (retained_eligible_coastal_collection_order).\"},{\"source_id\":\"secondary-report_1567\",\"detail\":\"coastal_collection_return_rate was 33 of 726 over 7 days.\"},{\"source_id\":\"delivery_1498\",\"detail\":\"ad_124 ran in Massachusetts on 2026-06-03 and spent $1310.87.\"}]",
+    "rationale": "Ad_123 delivered 176 Coastal orders in New York, outperforming ad_124’s 110 orders and meeting the return‑rate constraint. The budget is split per the approved allocations: $77 to ad_123 in NY and $35 to ad_124 in MA, leaving $43 unallocated. No additional evidence is required to justify this allocation."
+  }
+}

@@ -3,6 +3,7 @@
 from __future__ import annotations
 
 import json
+import re
 from datetime import date
 from typing import Any, Optional
 
@@ -66,3 +67,21 @@ def split_media_paths(raw_path: Optional[str]) -> list[str]:
 def to_compact_json(data: Any) -> str:
     """Serialize data into compact single-line UTF-8 JSON for ``output.csv``."""
     return json.dumps(data, ensure_ascii=False, separators=(",", ":"))
+
+
+def parse_rate_limit_reset(header_value: Optional[str], default_seconds: float = 2.0) -> float:
+    """Parse Groq rate-limit reset duration strings like ``'12.67s'`` or ``'1m5.2s'``."""
+    if not header_value:
+        return default_seconds
+    total = 0.0
+    matched = False
+    for num_str, unit in re.findall(r"(\d+(?:\.\d+)?)(ms|m|s)", header_value.lower()):
+        matched = True
+        val = float(num_str)
+        if unit == "ms":
+            total += val / 1000.0
+        elif unit == "m":
+            total += val * 60.0
+        else:
+            total += val
+    return total if matched else default_seconds

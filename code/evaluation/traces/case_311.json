@@ -1,0 +1,62 @@
+{
+  "case_id": "case_311",
+  "campaign_id": "campaign_28",
+  "as_of": "2026-08-25",
+  "decision_deadline": "2026-08-28",
+  "retrieved": {
+    "scope_ids": [
+      "scope_486"
+    ],
+    "delivery_ids": [
+      "delivery_1054",
+      "delivery_1055"
+    ],
+    "referenced_delivery_ids": [],
+    "ab_test_ids": [],
+    "ad_ids": [
+      "ad_131",
+      "ad_132",
+      "ad_133",
+      "ad_134",
+      "ad_184"
+    ]
+  },
+  "allocation_mode": "efficiency_waterfall",
+  "allocations": [
+    {
+      "ad_variant_id": "ad_132",
+      "scope_id": "scope_486",
+      "allocation_usd": 60.0,
+      "rationale_note": "Ranked eligible placement (cost_per_outcome=10.47, secondary=8.14% <= 10.0%)."
+    }
+  ],
+  "unallocated_budget_usd": 60.0,
+  "uncertainty_flags": [
+    {
+      "category": "pending_outcome",
+      "severity": "blocking",
+      "delivery_id": "delivery_1054",
+      "ad_id": "ad_131",
+      "scope_id": "scope_486",
+      "source_id": "outcome-report_2183",
+      "message": "Primary outcome for ad_131 in scope_486 is pending (expected 2026-08-29).",
+      "settles_before_deadline": false
+    }
+  ],
+  "llm": {
+    "used_llm": true,
+    "model_used": "openai/gpt-oss-20b",
+    "prompt_tokens": 715,
+    "completion_tokens": 182
+  },
+  "output_row": {
+    "case_id": "case_311",
+    "allocations_json": "[{\"ad_variant_id\":\"ad_132\",\"scope\":{\"scope_id\":\"scope_486\"},\"allocation_usd\":60}]",
+    "unallocated_budget_usd": 60,
+    "decision_metrics_json": "[{\"ad_variant_id\":\"ad_131\",\"scope\":{\"scope_id\":\"scope_486\"},\"spend_usd\":104.7,\"qualifying_outcomes\":null,\"primary\":{\"name\":\"cost_per_outcome\",\"value\":null,\"unit\":\"USD\",\"status\":\"pending\"},\"secondary\":{\"name\":\"first_sandbox_publish_failure_rate\",\"value\":7.28,\"unit\":\"percent\",\"numerator\":11,\"denominator\":151,\"status\":\"confirmed\",\"operator\":\"<=\",\"limit\":10,\"meets_limit\":true}},{\"ad_variant_id\":\"ad_132\",\"scope\":{\"scope_id\":\"scope_486\"},\"spend_usd\":104.7,\"qualifying_outcomes\":10,\"primary\":{\"name\":\"cost_per_outcome\",\"value\":10.47,\"unit\":\"USD\",\"status\":\"confirmed\"},\"secondary\":{\"name\":\"first_sandbox_publish_failure_rate\",\"value\":8.14,\"unit\":\"percent\",\"numerator\":7,\"denominator\":86,\"status\":\"confirmed\",\"operator\":\"<=\",\"limit\":10,\"meets_limit\":true}}]",
+    "creative_recommendations_json": "[]",
+    "comparisons_json": "[]",
+    "evidence_refs_json": "[{\"source_id\":\"case_311\",\"detail\":\"Objective cost_per_outcome on verified_first_sandbox_campaign_published; budget $120; cutoff 2026-08-25; secondary first_sandbox_publish_failure_rate <= 10%.\"},{\"source_id\":\"scope_486\",\"detail\":\"Eligible placement in Texas. Spend cap $120.\"},{\"source_id\":\"outcome-report_2183\",\"detail\":\"Texas outcome report for ad_131: pending (verified_first_sandbox_campaign_published).\"},{\"source_id\":\"secondary-report_1123\",\"detail\":\"first_sandbox_publish_failure_rate was 11 of 151 over 3 days.\"},{\"source_id\":\"outcome-report_2182\",\"detail\":\"Texas outcome report for ad_132: 10 (verified_first_sandbox_campaign_published).\"},{\"source_id\":\"secondary-report_1124\",\"detail\":\"first_sandbox_publish_failure_rate was 7 of 86 over 3 days.\"},{\"source_id\":\"ad-limit_102\",\"detail\":\"Ad limit $60: Current approved ceiling for this delivery line.\"},{\"source_id\":\"delivery_1055\",\"detail\":\"ad_132 ran in Texas on 2026-08-14 and spent $104.7.\"}]",
+    "rationale": "The only confirmed outcome is from delivery_1055 (ad_132, scope_486) with 10 outcomes, meeting the 8‑outcome threshold. The pending outcome for ad_131 will not be available until 2026‑08‑29, after the deadline, so it cannot be counted. The current allocation of $60 to ad_132 is sufficient to meet the objective of cost_per_outcome, and the remaining $60 can be reserved for future campaigns once additional outcomes are verified. No new creative or test is recommended at this time."
+  }
+}

@@ -1,0 +1,70 @@
+{
+  "case_id": "case_479",
+  "campaign_id": "campaign_25",
+  "as_of": "2026-07-17",
+  "decision_deadline": "2026-07-20",
+  "retrieved": {
+    "scope_ids": [
+      "scope_227",
+      "scope_228"
+    ],
+    "delivery_ids": [
+      "delivery_675",
+      "delivery_676",
+      "delivery_677"
+    ],
+    "referenced_delivery_ids": [],
+    "ab_test_ids": [
+      "ab-test_479"
+    ],
+    "ad_ids": [
+      "ad_117",
+      "ad_118",
+      "ad_119",
+      "ad_120",
+      "ad_121",
+      "ad_122",
+      "ad_181",
+      "ad_200",
+      "ad_201"
+    ]
+  },
+  "allocation_mode": "efficiency_waterfall",
+  "allocations": [
+    {
+      "ad_variant_id": "ad_181",
+      "scope_id": "scope_227",
+      "allocation_usd": 150.0,
+      "rationale_note": "Ranked eligible placement (cost_per_outcome=5.87, secondary=8.74% <= 10.0%)."
+    }
+  ],
+  "unallocated_budget_usd": 0.0,
+  "uncertainty_flags": [
+    {
+      "category": "ineligible_scope",
+      "severity": "blocking",
+      "delivery_id": "delivery_677",
+      "ad_id": "ad_118",
+      "scope_id": "scope_228",
+      "source_id": "scope_228",
+      "message": "Scope scope_228 (Florida) is marked ineligible.",
+      "settles_before_deadline": null
+    }
+  ],
+  "llm": {
+    "used_llm": false,
+    "model_used": null,
+    "prompt_tokens": 0,
+    "completion_tokens": 0
+  },
+  "output_row": {
+    "case_id": "case_479",
+    "allocations_json": "[{\"ad_variant_id\":\"ad_181\",\"scope\":{\"scope_id\":\"scope_227\"},\"allocation_usd\":150}]",
+    "unallocated_budget_usd": 0,
+    "decision_metrics_json": "[{\"ad_variant_id\":\"ad_117\",\"scope\":{\"scope_id\":\"scope_227\"},\"spend_usd\":1109.88,\"qualifying_outcomes\":108,\"primary\":{\"name\":\"cost_per_outcome\",\"value\":10.28,\"unit\":\"USD\",\"status\":\"confirmed\"},\"secondary\":{\"name\":\"eligible_soundgear_clips_return_rate\",\"value\":9.32,\"unit\":\"percent\",\"numerator\":44,\"denominator\":472,\"status\":\"confirmed\",\"operator\":\"<=\",\"limit\":10,\"meets_limit\":true}},{\"ad_variant_id\":\"ad_181\",\"scope\":{\"scope_id\":\"scope_227\"},\"spend_usd\":1109.88,\"qualifying_outcomes\":189,\"primary\":{\"name\":\"cost_per_outcome\",\"value\":5.87,\"unit\":\"USD\",\"status\":\"confirmed\"},\"secondary\":{\"name\":\"eligible_soundgear_clips_return_rate\",\"value\":8.74,\"unit\":\"percent\",\"numerator\":54,\"denominator\":618,\"status\":\"confirmed\",\"operator\":\"<=\",\"limit\":10,\"meets_limit\":true}},{\"ad_variant_id\":\"ad_118\",\"scope\":{\"scope_id\":\"scope_228\"},\"spend_usd\":943.38,\"qualifying_outcomes\":234,\"primary\":{\"name\":\"cost_per_outcome\",\"value\":4.03,\"unit\":\"USD\",\"status\":\"confirmed\"},\"secondary\":{\"name\":\"eligible_soundgear_clips_return_rate\",\"value\":9.09,\"unit\":\"percent\",\"numerator\":64,\"denominator\":704,\"status\":\"confirmed\",\"operator\":\"<=\",\"limit\":10,\"meets_limit\":true}}]",
+    "creative_recommendations_json": "[]",
+    "comparisons_json": "[{\"status\":\"analyzed\",\"comparison_id\":\"ab-test_479\",\"arms\":[\"arm_01\",\"arm_02\"],\"varied\":[\"This is the JBL control in California. Arm B contains the change. Added an opening line to the existing ad copy. The caption opens with “Curious what open-ear clips look like on? Take a closer look at the fit of JBL Soundgear Clips.” The button reads “Shop now”.\",\"This is the JBL treatment in California. Added an opening line to the existing ad copy. The caption opens with “See how the clip sits around your ear before choosing a pair.” The button reads “Shop now”.\"],\"held_fixed\":[\"Both arms shared audience eligibility, platform and placement, delivery dates, media asset, offer, original body copy, CTA label, and total arm spend. The JBL control ran on Instagram feed in California on 2026-05-10.\",\"Both arms shared audience eligibility, platform and placement, delivery dates, media asset, offer, original body copy, CTA label, and total arm spend. The JBL treatment ran on Instagram feed in California on 2026-05-10.\"],\"finding\":\"arm_01 ($1110, outcomes=108, primary=10.28, secondary=9.32% (44/472), meets_limit=True); arm_02 ($1110, outcomes=189, primary=5.87, secondary=8.74% (54/618), meets_limit=True).\"}]",
+    "evidence_refs_json": "[{\"source_id\":\"case_479\",\"detail\":\"Objective cost_per_outcome on retained_eligible_soundgear_clips_order; budget $150; cutoff 2026-07-17; secondary eligible_soundgear_clips_return_rate <= 10%.\"},{\"source_id\":\"scope_227\",\"detail\":\"Eligible placement in California. Spend cap $150.\"},{\"source_id\":\"scope_228\",\"detail\":\"Ineligible placement in Florida. Spend cap uncapped.\"},{\"source_id\":\"outcome-report_1406\",\"detail\":\"California outcome report for ad_117: 108 (retained_eligible_soundgear_clips_order).\"},{\"source_id\":\"secondary-report_770\",\"detail\":\"eligible_soundgear_clips_return_rate was 44 of 472 over 7 days.\"},{\"source_id\":\"outcome-report_1408\",\"detail\":\"California outcome report for ad_181: 189 (retained_eligible_soundgear_clips_order).\"},{\"source_id\":\"secondary-report_771\",\"detail\":\"eligible_soundgear_clips_return_rate was 54 of 618 over 7 days.\"},{\"source_id\":\"delivery_676\",\"detail\":\"ad_181 ran in California on 2026-05-10 and spent $1109.88.\"},{\"source_id\":\"outcome-report_1410\",\"detail\":\"Florida outcome report for ad_118: 234 (retained_eligible_soundgear_clips_order).\"},{\"source_id\":\"secondary-report_772\",\"detail\":\"eligible_soundgear_clips_return_rate was 64 of 704 over 7 days.\"},{\"source_id\":\"ab-test_479\",\"detail\":\"Completed comparison ab-test_479 retrieved at cutoff 2026-07-17.\"}]",
+    "rationale": "Allocated budget to eligible passing placements: ad_181 in scope_227 ($150)."
+  }
+}

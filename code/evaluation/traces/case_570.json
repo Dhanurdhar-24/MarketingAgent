@@ -1,0 +1,68 @@
+{
+  "case_id": "case_570",
+  "campaign_id": "campaign_03",
+  "as_of": "2026-06-04",
+  "decision_deadline": "2026-06-06",
+  "retrieved": {
+    "scope_ids": [
+      "scope_1335",
+      "scope_1336"
+    ],
+    "delivery_ids": [
+      "delivery_2314",
+      "delivery_2312",
+      "delivery_2313"
+    ],
+    "referenced_delivery_ids": [],
+    "ab_test_ids": [],
+    "ad_ids": [
+      "ad_12",
+      "ad_13",
+      "ad_14",
+      "ad_146",
+      "ad_15",
+      "ad_16",
+      "ad_17",
+      "ad_192",
+      "ad_193"
+    ]
+  },
+  "allocation_mode": "efficiency_waterfall",
+  "allocations": [
+    {
+      "ad_variant_id": "ad_12",
+      "scope_id": "scope_1335",
+      "allocation_usd": 130.0,
+      "rationale_note": "Ranked eligible placement (cost_per_outcome=7.04, secondary=6.52% <= 10.0%)."
+    }
+  ],
+  "unallocated_budget_usd": 0.0,
+  "uncertainty_flags": [
+    {
+      "category": "ineligible_scope",
+      "severity": "blocking",
+      "delivery_id": "delivery_2314",
+      "ad_id": "ad_146",
+      "scope_id": "scope_1336",
+      "source_id": "scope_1336",
+      "message": "Scope scope_1336 (Boston) is marked ineligible.",
+      "settles_before_deadline": null
+    }
+  ],
+  "llm": {
+    "used_llm": false,
+    "model_used": null,
+    "prompt_tokens": 0,
+    "completion_tokens": 0
+  },
+  "output_row": {
+    "case_id": "case_570",
+    "allocations_json": "[{\"ad_variant_id\":\"ad_12\",\"scope\":{\"scope_id\":\"scope_1335\"},\"allocation_usd\":130}]",
+    "unallocated_budget_usd": 0,
+    "decision_metrics_json": "[{\"ad_variant_id\":\"ad_146\",\"scope\":{\"scope_id\":\"scope_1336\"},\"spend_usd\":827.84,\"qualifying_outcomes\":152,\"primary\":{\"name\":\"cost_per_outcome\",\"value\":5.45,\"unit\":\"USD\",\"status\":\"confirmed\"},\"secondary\":{\"name\":\"seven_day_uninstall_rate\",\"value\":7.33,\"unit\":\"percent\",\"numerator\":44,\"denominator\":600,\"status\":\"confirmed\",\"operator\":\"<=\",\"limit\":10,\"meets_limit\":true}},{\"ad_variant_id\":\"ad_13\",\"scope\":{\"scope_id\":\"scope_1335\"},\"spend_usd\":732.08,\"qualifying_outcomes\":104,\"primary\":{\"name\":\"cost_per_outcome\",\"value\":7.04,\"unit\":\"USD\",\"status\":\"confirmed\"},\"secondary\":{\"name\":\"seven_day_uninstall_rate\",\"value\":7.84,\"unit\":\"percent\",\"numerator\":24,\"denominator\":306,\"status\":\"confirmed\",\"operator\":\"<=\",\"limit\":10,\"meets_limit\":true}},{\"ad_variant_id\":\"ad_12\",\"scope\":{\"scope_id\":\"scope_1335\"},\"spend_usd\":732.08,\"qualifying_outcomes\":104,\"primary\":{\"name\":\"cost_per_outcome\",\"value\":7.04,\"unit\":\"USD\",\"status\":\"confirmed\"},\"secondary\":{\"name\":\"seven_day_uninstall_rate\",\"value\":6.52,\"unit\":\"percent\",\"numerator\":21,\"denominator\":322,\"status\":\"confirmed\",\"operator\":\"<=\",\"limit\":10,\"meets_limit\":true}}]",
+    "creative_recommendations_json": "[{\"ad_variant_id\":\"ad_13\",\"element\":\"video opening\",\"reference\":\"00:04–00:07.8\",\"proposed_change\":\"Test opening with the 00:04–00:07.8 segment, which achieved 2.06 CTA clicks per 100 starts (149/7231).\",\"source_id\":\"video-segment_462\"}]",
+    "comparisons_json": "[]",
+    "evidence_refs_json": "[{\"source_id\":\"case_570\",\"detail\":\"Objective cost_per_outcome on first_fulfilled_attributed_app_order; budget $130; cutoff 2026-06-04; secondary seven_day_uninstall_rate <= 10%.\"},{\"source_id\":\"scope_1335\",\"detail\":\"Eligible placement in Seattle. Spend cap $130.\"},{\"source_id\":\"scope_1336\",\"detail\":\"Ineligible placement in Boston. Spend cap uncapped.\"},{\"source_id\":\"outcome-report_4861\",\"detail\":\"Boston outcome report for ad_146: 152 (first_fulfilled_attributed_app_order).\"},{\"source_id\":\"secondary-report_2331\",\"detail\":\"seven_day_uninstall_rate was 44 of 600 over 7 days.\"},{\"source_id\":\"outcome-report_4857\",\"detail\":\"Seattle outcome report for ad_13: 104 (first_fulfilled_attributed_app_order).\"},{\"source_id\":\"secondary-report_2329\",\"detail\":\"seven_day_uninstall_rate was 24 of 306 over 7 days.\"},{\"source_id\":\"ad-limit_635\",\"detail\":\"Ad limit $130: Cross-check this unit against the same placement sign-off. Inventory confirmed a caption-only placement. Show the pickup-time promise in copy with Install Now and send no attached image or video.\"},{\"source_id\":\"outcome-report_4859\",\"detail\":\"Seattle outcome report for ad_12: 104 (first_fulfilled_attributed_app_order).\"},{\"source_id\":\"secondary-report_2330\",\"detail\":\"seven_day_uninstall_rate was 21 of 322 over 7 days.\"},{\"source_id\":\"ad-limit_632\",\"detail\":\"Ad limit $130: Inventory confirmed a caption-only placement. Show the pickup-time promise in copy with Install Now and send no attached image or video.\"},{\"source_id\":\"delivery_2313\",\"detail\":\"ad_12 ran in Seattle on 2026-04-19 and spent $732.08.\"}]",
+    "rationale": "Allocated budget to eligible passing placements: ad_12 in scope_1335 ($130)."
+  }
+}

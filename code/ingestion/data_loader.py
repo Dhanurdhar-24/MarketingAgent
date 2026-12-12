@@ -150,7 +150,15 @@ class DataLoader:
 
     def load_requests(self, requests_filename: str = "marketing_requests.csv") -> list[MarketingRequest]:
         """Load and validate marketing requests from ``dataset/<requests_filename>``."""
-        csv_path = self._dataset_dir / requests_filename
+        # Request inputs are intentionally limited to direct children of dataset/.
+        # Besides preventing traversal, this avoids accidentally loading arbitrary
+        # files through the CLI's --requests option.
+        requested_path = Path(requests_filename)
+        if requested_path.is_absolute() or len(requested_path.parts) != 1 or requested_path.name in (".", ".."):
+            raise DataLoadError("Requests filename must be a single file inside dataset/.")
+        csv_path = (self._dataset_dir / requested_path.name).resolve()
+        if not csv_path.is_relative_to(self._dataset_dir):
+            raise DataLoadError("Requests file resolves outside dataset/.")
         if not csv_path.is_file():
             raise FileNotFoundError(f"Requests CSV not found: {csv_path}")
 

@@ -1,0 +1,67 @@
+{
+  "case_id": "case_63",
+  "campaign_id": "campaign_06",
+  "as_of": "2026-03-13",
+  "decision_deadline": "2026-03-17",
+  "retrieved": {
+    "scope_ids": [
+      "scope_345",
+      "scope_346"
+    ],
+    "delivery_ids": [
+      "delivery_837",
+      "delivery_838",
+      "delivery_839"
+    ],
+    "referenced_delivery_ids": [],
+    "ab_test_ids": [],
+    "ad_ids": [
+      "ad_151",
+      "ad_152",
+      "ad_196",
+      "ad_197",
+      "ad_28",
+      "ad_29",
+      "ad_30",
+      "ad_31"
+    ]
+  },
+  "allocation_mode": "indivisible_block",
+  "allocations": [
+    {
+      "ad_variant_id": "ad_28",
+      "scope_id": "scope_345",
+      "allocation_usd": 131.0,
+      "rationale_note": "Whole-block booking at $131.00: projects 15 confirmed outcomes."
+    }
+  ],
+  "unallocated_budget_usd": 14.0,
+  "uncertainty_flags": [
+    {
+      "category": "ineligible_scope",
+      "severity": "blocking",
+      "delivery_id": "delivery_839",
+      "ad_id": "ad_28",
+      "scope_id": "scope_346",
+      "source_id": "scope_346",
+      "message": "Scope scope_346 (Monterrey) is marked ineligible.",
+      "settles_before_deadline": null
+    }
+  ],
+  "llm": {
+    "used_llm": false,
+    "model_used": null,
+    "prompt_tokens": 0,
+    "completion_tokens": 0
+  },
+  "output_row": {
+    "case_id": "case_63",
+    "allocations_json": "[{\"ad_variant_id\":\"ad_28\",\"scope\":{\"scope_id\":\"scope_345\"},\"allocation_usd\":131}]",
+    "unallocated_budget_usd": 14,
+    "decision_metrics_json": "[{\"ad_variant_id\":\"ad_28\",\"scope\":{\"scope_id\":\"scope_345\"},\"spend_usd\":414.16,\"qualifying_outcomes\":48,\"primary\":{\"name\":\"max_confirmed_outcomes\",\"value\":48.0,\"unit\":\"count\",\"status\":\"confirmed\"},\"secondary\":{\"name\":\"number_transfer_failure_rate\",\"value\":7.69,\"unit\":\"percent\",\"numerator\":36,\"denominator\":468,\"status\":\"confirmed\",\"operator\":\"<=\",\"limit\":10,\"meets_limit\":true}},{\"ad_variant_id\":\"ad_29\",\"scope\":{\"scope_id\":\"scope_345\"},\"spend_usd\":414.16,\"qualifying_outcomes\":64,\"primary\":{\"name\":\"max_confirmed_outcomes\",\"value\":64.0,\"unit\":\"count\",\"status\":\"confirmed\"},\"secondary\":{\"name\":\"number_transfer_failure_rate\",\"value\":7.46,\"unit\":\"percent\",\"numerator\":20,\"denominator\":268,\"status\":\"confirmed\",\"operator\":\"<=\",\"limit\":10,\"meets_limit\":true}},{\"ad_variant_id\":\"ad_28\",\"scope\":{\"scope_id\":\"scope_346\"},\"spend_usd\":414.16,\"qualifying_outcomes\":108,\"primary\":{\"name\":\"max_confirmed_outcomes\",\"value\":108.0,\"unit\":\"count\",\"status\":\"confirmed\"},\"secondary\":{\"name\":\"number_transfer_failure_rate\",\"value\":7.26,\"unit\":\"percent\",\"numerator\":27,\"denominator\":372,\"status\":\"confirmed\",\"operator\":\"<=\",\"limit\":10,\"meets_limit\":true}}]",
+    "creative_recommendations_json": "[]",
+    "comparisons_json": "[]",
+    "evidence_refs_json": "[{\"source_id\":\"case_63\",\"detail\":\"Objective max_confirmed_outcomes on four_distinct_lines_active_and_ports_complete; budget $145; cutoff 2026-03-13; secondary number_transfer_failure_rate <= 10%.\"},{\"source_id\":\"scope_345\",\"detail\":\"Eligible placement in Dallas–Fort Worth. Spend cap uncapped.\"},{\"source_id\":\"scope_346\",\"detail\":\"Ineligible placement in Monterrey. Spend cap uncapped.\"},{\"source_id\":\"outcome-report_1682\",\"detail\":\"Dallas–Fort Worth outcome report for ad_28: 48 (four_distinct_lines_active_and_ports_complete).\"},{\"source_id\":\"secondary-report_906\",\"detail\":\"number_transfer_failure_rate was 36 of 468 over 3 days.\"},{\"source_id\":\"ad-limit_707\",\"detail\":\"Ad limit $131: Signed indivisible booking for the next flight: $131 total, one market and ad. This is the full block price, not a per-arm test fee. Capacity is already included in the quote. No partial placement.\"},{\"source_id\":\"delivery_837\",\"detail\":\"ad_28 ran in Dallas–Fort Worth on 2026-02-13 and spent $414.16.\"},{\"source_id\":\"outcome-report_1681\",\"detail\":\"Dallas–Fort Worth outcome report for ad_29: 64 (four_distinct_lines_active_and_ports_complete).\"},{\"source_id\":\"secondary-report_907\",\"detail\":\"number_transfer_failure_rate was 20 of 268 over 3 days.\"},{\"source_id\":\"ad-limit_709\",\"detail\":\"Ad limit $62: Signed indivisible booking for the next flight: $62 total, one market and ad. This is the full block price, not a per-arm test fee. Capacity is already included in the quote. No partial placement.\"},{\"source_id\":\"outcome-report_1684\",\"detail\":\"Monterrey outcome report for ad_28: 108 (four_distinct_lines_active_and_ports_complete).\"},{\"source_id\":\"secondary-report_908\",\"detail\":\"number_transfer_failure_rate was 27 of 372 over 3 days.\"}]",
+    "rationale": "Allocated budget to eligible passing placements: ad_28 in scope_345 ($131). Left $14 unallocated due to caps or unconfirmed evidence."
+  }
+}

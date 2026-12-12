@@ -1,0 +1,69 @@
+{
+  "case_id": "case_127",
+  "campaign_id": "campaign_06",
+  "as_of": "2026-03-13",
+  "decision_deadline": "2026-03-17",
+  "retrieved": {
+    "scope_ids": [
+      "scope_1122",
+      "scope_1123"
+    ],
+    "delivery_ids": [
+      "delivery_2020",
+      "delivery_2018",
+      "delivery_2019"
+    ],
+    "referenced_delivery_ids": [],
+    "ab_test_ids": [
+      "ab-test_127"
+    ],
+    "ad_ids": [
+      "ad_151",
+      "ad_152",
+      "ad_196",
+      "ad_197",
+      "ad_28",
+      "ad_29",
+      "ad_30",
+      "ad_31"
+    ]
+  },
+  "allocation_mode": "efficiency_waterfall",
+  "allocations": [
+    {
+      "ad_variant_id": "ad_197",
+      "scope_id": "scope_1122",
+      "allocation_usd": 145.0,
+      "rationale_note": "Ranked eligible placement (cost_per_outcome=23.07, secondary=6.45% <= 10.0%)."
+    }
+  ],
+  "unallocated_budget_usd": 0.0,
+  "uncertainty_flags": [
+    {
+      "category": "ineligible_scope",
+      "severity": "blocking",
+      "delivery_id": "delivery_2020",
+      "ad_id": "ad_151",
+      "scope_id": "scope_1123",
+      "source_id": "scope_1123",
+      "message": "Scope scope_1123 (Houston) is marked ineligible.",
+      "settles_before_deadline": null
+    }
+  ],
+  "llm": {
+    "used_llm": true,
+    "model_used": "openai/gpt-oss-120b",
+    "prompt_tokens": 1617,
+    "completion_tokens": 945
+  },
+  "output_row": {
+    "case_id": "case_127",
+    "allocations_json": "[{\"ad_variant_id\":\"ad_197\",\"scope\":{\"scope_id\":\"scope_1122\"},\"allocation_usd\":145}]",
+    "unallocated_budget_usd": 0,
+    "decision_metrics_json": "[{\"ad_variant_id\":\"ad_151\",\"scope\":{\"scope_id\":\"scope_1123\"},\"spend_usd\":633.06,\"qualifying_outcomes\":90,\"primary\":{\"name\":\"cost_per_outcome\",\"value\":7.03,\"unit\":\"USD\",\"status\":\"confirmed\"},\"secondary\":{\"name\":\"number_transfer_failure_rate\",\"value\":7.32,\"unit\":\"percent\",\"numerator\":42,\"denominator\":574,\"status\":\"confirmed\",\"operator\":\"<=\",\"limit\":10,\"meets_limit\":true}},{\"ad_variant_id\":\"ad_196\",\"scope\":{\"scope_id\":\"scope_1122\"},\"spend_usd\":599.76,\"qualifying_outcomes\":19,\"primary\":{\"name\":\"cost_per_outcome\",\"value\":31.57,\"unit\":\"USD\",\"status\":\"confirmed\"},\"secondary\":{\"name\":\"number_transfer_failure_rate\",\"value\":7.35,\"unit\":\"percent\",\"numerator\":25,\"denominator\":340,\"status\":\"confirmed\",\"operator\":\"<=\",\"limit\":10,\"meets_limit\":true}},{\"ad_variant_id\":\"ad_197\",\"scope\":{\"scope_id\":\"scope_1122\"},\"spend_usd\":599.76,\"qualifying_outcomes\":26,\"primary\":{\"name\":\"cost_per_outcome\",\"value\":23.07,\"unit\":\"USD\",\"status\":\"confirmed\"},\"secondary\":{\"name\":\"number_transfer_failure_rate\",\"value\":6.45,\"unit\":\"percent\",\"numerator\":24,\"denominator\":372,\"status\":\"confirmed\",\"operator\":\"<=\",\"limit\":10,\"meets_limit\":true}}]",
+    "creative_recommendations_json": "[]",
+    "comparisons_json": "[{\"status\":\"analyzed\",\"comparison_id\":\"ab-test_127\",\"arms\":[\"arm_01\",\"arm_02\"],\"varied\":[\"The planned comparison changed the presentation. The traffic handoff also reports a CTA difference. Use the ad catalog and the delivery playback window to verify the treatment.\"],\"held_fixed\":[\"Same eligible randomized audience, placement, delivery dates and qualifying cohort. Offer and destination held fixed.\"],\"finding\":\"arm_01 ($600, outcomes=19, primary=31.57, secondary=7.35% (25/340), meets_limit=True); arm_02 ($600, outcomes=26, primary=23.07, secondary=6.45% (24/372), meets_limit=True).\"},{\"status\":\"proposed\",\"comparison_id\":null,\"arms\":[\"{'arm': 'control', 'ads': ['ad_197'], 'dels': ['delivery_2019'], 'varied': 'none (baseline creative)', 'held_fixed': ['audience', 'placement', 'offer', 'destination', 'CTA']}\",\"{'arm': 'test', 'ads': ['ad_197'], 'dels': ['delivery_2019'], 'varied': 'CTA text change to \\\"Learn More\\\"', 'held_fixed': ['audience', 'placement', 'offer', 'destination', 'creative assets']}\"],\"varied\":[],\"held_fixed\":[],\"decision_rule\":\"Select CTA that yields lower cost per outcome while keeping transfer failure ≤10%.\",\"estimated_cost_usd\":45.0,\"available_for_test_usd\":0.0,\"fits_budget\":false,\"fits_deadline\":true}]",
+    "evidence_refs_json": "[{\"source_id\":\"case_127\",\"detail\":\"Objective cost_per_outcome on four_distinct_lines_active_and_ports_complete; budget $145; cutoff 2026-03-13; secondary number_transfer_failure_rate <= 10%.\"},{\"source_id\":\"scope_1122\",\"detail\":\"Eligible placement in Dallas–Fort Worth. Spend cap $145.\"},{\"source_id\":\"scope_1123\",\"detail\":\"Ineligible placement in Houston. Spend cap uncapped.\"},{\"source_id\":\"outcome-report_4244\",\"detail\":\"Houston outcome report for ad_151: 90 (four_distinct_lines_active_and_ports_complete).\"},{\"source_id\":\"secondary-report_2082\",\"detail\":\"number_transfer_failure_rate was 42 of 574 over 3 days.\"},{\"source_id\":\"outcome-report_5226\",\"detail\":\"Dallas–Fort Worth outcome report for ad_196: 19 (four_distinct_lines_active_and_ports_complete).\"},{\"source_id\":\"secondary-report_2080\",\"detail\":\"number_transfer_failure_rate was 25 of 340 over 3 days.\"},{\"source_id\":\"ad-limit_795\",\"detail\":\"Ad limit $145: Signed trafficking handoff for both trial variants in this placement. Rate-card renewal is still pending. Reserve only the unpriced bring-your-own-phone creative with the “Same phones” proposition visible. The approved package uses the delivered ad and its associated asset, caption, and CTA. Apply the limit to the footage that actually played in this placement.\"},{\"source_id\":\"outcome-report_5227\",\"detail\":\"Dallas–Fort Worth outcome report for ad_197: 26 (four_distinct_lines_active_and_ports_complete).\"},{\"source_id\":\"secondary-report_2081\",\"detail\":\"number_transfer_failure_rate was 24 of 372 over 3 days.\"},{\"source_id\":\"ad-limit_796\",\"detail\":\"Ad limit $145: Signed trafficking handoff for both trial variants in this placement. Rate-card renewal is still pending. Reserve only the unpriced bring-your-own-phone creative with the “Same phones” proposition visible. The approved package uses the delivered ad and its associated asset, caption, and CTA. Apply the limit to the footage that actually played in this placement.\"},{\"source_id\":\"delivery_2019\",\"detail\":\"ad_197 ran in Dallas–Fort Worth on 2025-07-13 and spent $599.76.\"},{\"source_id\":\"ab-test_127\",\"detail\":\"Completed comparison ab-test_127 retrieved at cutoff 2026-03-13.\"}]",
+    "rationale": "Arm_02 (ad_197) delivered a lower cost per outcome and meets the transfer‑failure constraint, so it should be reserved for the DFW four‑line placement. The approved copy and CTA can go live immediately; visual inspection is unavailable, so we cite the copy line. A follow‑up test swapping the CTA to \"Learn More\" is proposed to confirm if a softer CTA improves cost efficiency, though no budget remains under the current allocation."
+  }
+}

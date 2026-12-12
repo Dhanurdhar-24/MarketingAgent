@@ -1,0 +1,74 @@
+{
+  "case_id": "case_455",
+  "campaign_id": "campaign_19",
+  "as_of": "2026-11-19",
+  "decision_deadline": "2026-11-22",
+  "retrieved": {
+    "scope_ids": [
+      "scope_1301",
+      "scope_1302"
+    ],
+    "delivery_ids": [
+      "delivery_2267",
+      "delivery_2265",
+      "delivery_2266"
+    ],
+    "referenced_delivery_ids": [],
+    "ab_test_ids": [
+      "ab-test_455"
+    ],
+    "ad_ids": [
+      "ad_171",
+      "ad_172",
+      "ad_189",
+      "ad_190",
+      "ad_216",
+      "ad_217",
+      "ad_85",
+      "ad_86",
+      "ad_87",
+      "ad_88",
+      "ad_89",
+      "ad_90",
+      "ad_91"
+    ]
+  },
+  "allocation_mode": "efficiency_waterfall",
+  "allocations": [
+    {
+      "ad_variant_id": "ad_216",
+      "scope_id": "scope_1301",
+      "allocation_usd": 120.0,
+      "rationale_note": "Ranked eligible placement (cost_per_outcome=5.47, secondary=7.46% <= 10.0%)."
+    }
+  ],
+  "unallocated_budget_usd": 0.0,
+  "uncertainty_flags": [
+    {
+      "category": "ineligible_scope",
+      "severity": "blocking",
+      "delivery_id": "delivery_2267",
+      "ad_id": "ad_90",
+      "scope_id": "scope_1302",
+      "source_id": "scope_1302",
+      "message": "Scope scope_1302 (Pune) is marked ineligible.",
+      "settles_before_deadline": null
+    }
+  ],
+  "llm": {
+    "used_llm": false,
+    "model_used": null,
+    "prompt_tokens": 0,
+    "completion_tokens": 0
+  },
+  "output_row": {
+    "case_id": "case_455",
+    "allocations_json": "[{\"ad_variant_id\":\"ad_216\",\"scope\":{\"scope_id\":\"scope_1301\"},\"allocation_usd\":120}]",
+    "unallocated_budget_usd": 0,
+    "decision_metrics_json": "[{\"ad_variant_id\":\"ad_90\",\"scope\":{\"scope_id\":\"scope_1302\"},\"spend_usd\":446.16,\"qualifying_outcomes\":132,\"primary\":{\"name\":\"cost_per_outcome\",\"value\":3.38,\"unit\":\"USD\",\"status\":\"confirmed\"},\"secondary\":{\"name\":\"first_order_delivery_failure_rate\",\"value\":7.37,\"unit\":\"percent\",\"numerator\":42,\"denominator\":570,\"status\":\"confirmed\",\"operator\":\"<=\",\"limit\":10,\"meets_limit\":true}},{\"ad_variant_id\":\"ad_216\",\"scope\":{\"scope_id\":\"scope_1301\"},\"spend_usd\":509.04,\"qualifying_outcomes\":93,\"primary\":{\"name\":\"cost_per_outcome\",\"value\":5.47,\"unit\":\"USD\",\"status\":\"confirmed\"},\"secondary\":{\"name\":\"first_order_delivery_failure_rate\",\"value\":7.46,\"unit\":\"percent\",\"numerator\":35,\"denominator\":469,\"status\":\"confirmed\",\"operator\":\"<=\",\"limit\":10,\"meets_limit\":true}},{\"ad_variant_id\":\"ad_217\",\"scope\":{\"scope_id\":\"scope_1301\"},\"spend_usd\":509.04,\"qualifying_outcomes\":69,\"primary\":{\"name\":\"cost_per_outcome\",\"value\":7.38,\"unit\":\"USD\",\"status\":\"confirmed\"},\"secondary\":{\"name\":\"first_order_delivery_failure_rate\",\"value\":7.81,\"unit\":\"percent\",\"numerator\":35,\"denominator\":448,\"status\":\"confirmed\",\"operator\":\"<=\",\"limit\":10,\"meets_limit\":true}}]",
+    "creative_recommendations_json": "[]",
+    "comparisons_json": "[{\"status\":\"analyzed\",\"comparison_id\":\"ab-test_455\",\"arms\":[\"arm_01\",\"arm_02\"],\"varied\":[\"The planned comparison changed the presentation. The two captions are written in different languages. Use the served ad catalog and export to verify the treatment.\"],\"held_fixed\":[\"Same eligible randomized audience, placement, delivery dates and qualifying cohort. Offer and destination held fixed.\"],\"finding\":\"arm_01 ($509, outcomes=93, primary=5.47, secondary=7.46% (35/469), meets_limit=True); arm_02 ($509, outcomes=69, primary=7.38, secondary=7.81% (35/448), meets_limit=True).\"}]",
+    "evidence_refs_json": "[{\"source_id\":\"case_455\",\"detail\":\"Objective cost_per_outcome on first_paid_delivered_eligible_app_order; budget $120; cutoff 2026-11-19; secondary first_order_delivery_failure_rate <= 10%.\"},{\"source_id\":\"scope_1301\",\"detail\":\"Eligible placement in Hyderabad. Spend cap $120.\"},{\"source_id\":\"scope_1302\",\"detail\":\"Ineligible placement in Pune. Spend cap uncapped.\"},{\"source_id\":\"outcome-report_4763\",\"detail\":\"Pune outcome report for ad_90: 132 (first_paid_delivered_eligible_app_order).\"},{\"source_id\":\"secondary-report_2292\",\"detail\":\"first_order_delivery_failure_rate was 42 of 570 over 3 days.\"},{\"source_id\":\"outcome-report_5268\",\"detail\":\"Hyderabad outcome report for ad_216: 93 (first_paid_delivered_eligible_app_order).\"},{\"source_id\":\"secondary-report_2290\",\"detail\":\"first_order_delivery_failure_rate was 35 of 469 over 3 days.\"},{\"source_id\":\"ad-limit_921\",\"detail\":\"Ad limit $120: Signed trafficking handoff for both trial variants in this placement. The current Hyderabad inventory requires the offer explanation in Telugu body copy. A shared image and English button do not establish body-copy language. The approved package uses the delivered ad and its associated asset, caption, and CTA. Check the media as served. A preview master is available for production reference.\"},{\"source_id\":\"delivery_2265\",\"detail\":\"ad_216 ran in Hyderabad on 2026-04-02 and spent $509.04.\"},{\"source_id\":\"outcome-report_5269\",\"detail\":\"Hyderabad outcome report for ad_217: 69 (first_paid_delivered_eligible_app_order).\"},{\"source_id\":\"secondary-report_2291\",\"detail\":\"first_order_delivery_failure_rate was 35 of 448 over 3 days.\"},{\"source_id\":\"ad-limit_922\",\"detail\":\"Ad limit $120: Signed trafficking handoff for both trial variants in this placement. The current Hyderabad inventory requires the offer explanation in Telugu body copy. A shared image and English button do not establish body-copy language. The approved package uses the delivered ad and its associated asset, caption, and CTA. Check the media as served. A preview master is available for production reference.\"},{\"source_id\":\"ab-test_455\",\"detail\":\"Completed comparison ab-test_455 retrieved at cutoff 2026-11-19.\"}]",
+    "rationale": "Allocated budget to eligible passing placements: ad_216 in scope_1301 ($120)."
+  }
+}

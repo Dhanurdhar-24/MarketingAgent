@@ -1,0 +1,77 @@
+{
+  "case_id": "case_250",
+  "campaign_id": "campaign_12",
+  "as_of": "2026-01-16",
+  "decision_deadline": "2026-01-20",
+  "retrieved": {
+    "scope_ids": [
+      "scope_175",
+      "scope_176"
+    ],
+    "delivery_ids": [
+      "delivery_596",
+      "delivery_597",
+      "delivery_598"
+    ],
+    "referenced_delivery_ids": [],
+    "ab_test_ids": [
+      "ab-test_250"
+    ],
+    "ad_ids": [
+      "ad_160",
+      "ad_161",
+      "ad_54",
+      "ad_55",
+      "ad_56",
+      "ad_57"
+    ]
+  },
+  "allocation_mode": "efficiency_waterfall",
+  "allocations": [
+    {
+      "ad_variant_id": "ad_161",
+      "scope_id": "scope_175",
+      "allocation_usd": 130.0,
+      "rationale_note": "Ranked eligible placement (cost_per_outcome=3.88, secondary=19.09% <= 20.0%)."
+    }
+  ],
+  "unallocated_budget_usd": 0.0,
+  "uncertainty_flags": [
+    {
+      "category": "ineligible_scope",
+      "severity": "blocking",
+      "delivery_id": "delivery_598",
+      "ad_id": "ad_55",
+      "scope_id": "scope_176",
+      "source_id": "scope_176",
+      "message": "Scope scope_176 (West Coast) is marked ineligible.",
+      "settles_before_deadline": null
+    },
+    {
+      "category": "near_limit",
+      "severity": "info",
+      "delivery_id": "delivery_598",
+      "ad_id": "ad_55",
+      "scope_id": "scope_176",
+      "source_id": "secondary-report_690",
+      "message": "ad_55 in scope_176 passes at 19.54% (34/174), but a 1-event shift moves it to 20.11% (breaches 20.0%).",
+      "settles_before_deadline": null
+    }
+  ],
+  "llm": {
+    "used_llm": true,
+    "model_used": "openai/gpt-oss-120b",
+    "prompt_tokens": 1779,
+    "completion_tokens": 697
+  },
+  "output_row": {
+    "case_id": "case_250",
+    "allocations_json": "[{\"ad_variant_id\":\"ad_161\",\"scope\":{\"scope_id\":\"scope_175\"},\"allocation_usd\":130}]",
+    "unallocated_budget_usd": 0,
+    "decision_metrics_json": "[{\"ad_variant_id\":\"ad_54\",\"scope\":{\"scope_id\":\"scope_175\"},\"spend_usd\":291.06,\"qualifying_outcomes\":33,\"primary\":{\"name\":\"cost_per_outcome\",\"value\":8.82,\"unit\":\"USD\",\"status\":\"confirmed\"},\"secondary\":{\"name\":\"qualified_demo_no_show_rate\",\"value\":18.75,\"unit\":\"percent\",\"numerator\":39,\"denominator\":208,\"status\":\"confirmed\",\"operator\":\"<=\",\"limit\":20,\"meets_limit\":true}},{\"ad_variant_id\":\"ad_161\",\"scope\":{\"scope_id\":\"scope_175\"},\"spend_usd\":291.06,\"qualifying_outcomes\":75,\"primary\":{\"name\":\"cost_per_outcome\",\"value\":3.88,\"unit\":\"USD\",\"status\":\"confirmed\"},\"secondary\":{\"name\":\"qualified_demo_no_show_rate\",\"value\":19.09,\"unit\":\"percent\",\"numerator\":21,\"denominator\":110,\"status\":\"confirmed\",\"operator\":\"<=\",\"limit\":20,\"meets_limit\":true}},{\"ad_variant_id\":\"ad_55\",\"scope\":{\"scope_id\":\"scope_176\"},\"spend_usd\":247.41,\"qualifying_outcomes\":90,\"primary\":{\"name\":\"cost_per_outcome\",\"value\":2.75,\"unit\":\"USD\",\"status\":\"confirmed\"},\"secondary\":{\"name\":\"qualified_demo_no_show_rate\",\"value\":19.54,\"unit\":\"percent\",\"numerator\":34,\"denominator\":174,\"status\":\"confirmed\",\"operator\":\"<=\",\"limit\":20,\"meets_limit\":true}}]",
+    "creative_recommendations_json": "[]",
+    "comparisons_json": "[{\"status\":\"analyzed\",\"comparison_id\":\"ab-test_250\",\"arms\":[\"arm_01\",\"arm_02\"],\"varied\":[\"CTA text and opening line of ad copy\"],\"held_fixed\":[\"Both arms shared audience eligibility, platform and placement, delivery dates, media asset, offer, original body copy, and total arm spend. The Ramp control ran on LinkedIn feed in Northeast on 2025-10-03.\",\"Both arms shared audience eligibility, platform and placement, delivery dates, media asset, offer, original body copy, and total arm spend. The Ramp treatment ran on LinkedIn feed in Northeast on 2025-10-03.\"],\"finding\":\"arm_01 ($291, outcomes=33, primary=8.82, secondary=18.75% (39/208), meets_limit=True); arm_02 ($291, outcomes=75, primary=3.88, secondary=19.09% (21/110), meets_limit=True).\"}]",
+    "evidence_refs_json": "[{\"source_id\":\"case_250\",\"detail\":\"Objective cost_per_outcome on attended_qualified_token_spend_demo; budget $130; cutoff 2026-01-16; secondary qualified_demo_no_show_rate <= 20%.\"},{\"source_id\":\"scope_175\",\"detail\":\"Eligible placement in Northeast. Spend cap $130.\"},{\"source_id\":\"scope_176\",\"detail\":\"Ineligible placement in West Coast. Spend cap uncapped.\"},{\"source_id\":\"outcome-report_1248\",\"detail\":\"Northeast outcome report for ad_54: 33 (attended_qualified_token_spend_demo).\"},{\"source_id\":\"secondary-report_688\",\"detail\":\"qualified_demo_no_show_rate was 39 of 208 over 3 days.\"},{\"source_id\":\"outcome-report_1250\",\"detail\":\"Northeast outcome report for ad_161: 75 (attended_qualified_token_spend_demo).\"},{\"source_id\":\"secondary-report_689\",\"detail\":\"qualified_demo_no_show_rate was 21 of 110 over 3 days.\"},{\"source_id\":\"delivery_597\",\"detail\":\"ad_161 ran in Northeast on 2025-10-03 and spent $291.06.\"},{\"source_id\":\"outcome-report_1252\",\"detail\":\"West Coast outcome report for ad_55: 90 (attended_qualified_token_spend_demo).\"},{\"source_id\":\"secondary-report_690\",\"detail\":\"qualified_demo_no_show_rate was 34 of 174 over 3 days.\"},{\"source_id\":\"ab-test_250\",\"detail\":\"Completed comparison ab-test_250 retrieved at cutoff 2026-01-16.\"}]",
+    "rationale": "We can claim that the CTA change to \"See Details\" and added opening line drove a significant lift in attended qualified demos, halving cost per outcome. Replicate this edit on other Northeast LinkedIn feed ads in the same scope to capture similar gains. Additional evidence from other regions or platforms would be needed to confirm broader applicability."
+  }
+}

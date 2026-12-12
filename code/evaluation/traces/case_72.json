@@ -1,0 +1,74 @@
+{
+  "case_id": "case_72",
+  "campaign_id": "campaign_19",
+  "as_of": "2026-11-21",
+  "decision_deadline": "2026-11-24",
+  "retrieved": {
+    "scope_ids": [
+      "scope_1097",
+      "scope_1098"
+    ],
+    "delivery_ids": [
+      "delivery_1983",
+      "delivery_1981",
+      "delivery_1982"
+    ],
+    "referenced_delivery_ids": [
+      "delivery_1984"
+    ],
+    "ab_test_ids": [],
+    "ad_ids": [
+      "ad_171",
+      "ad_172",
+      "ad_189",
+      "ad_190",
+      "ad_216",
+      "ad_217",
+      "ad_85",
+      "ad_86",
+      "ad_87",
+      "ad_88",
+      "ad_89",
+      "ad_90",
+      "ad_91"
+    ]
+  },
+  "allocation_mode": "efficiency_waterfall",
+  "allocations": [
+    {
+      "ad_variant_id": "ad_85",
+      "scope_id": "scope_1097",
+      "allocation_usd": 120.0,
+      "rationale_note": "Ranked eligible placement (cost_per_outcome=5.23, secondary=6.25% <= 10.0%)."
+    }
+  ],
+  "unallocated_budget_usd": 0.0,
+  "uncertainty_flags": [
+    {
+      "category": "ineligible_scope",
+      "severity": "blocking",
+      "delivery_id": "delivery_1983",
+      "ad_id": "ad_86",
+      "scope_id": "scope_1098",
+      "source_id": "scope_1098",
+      "message": "Scope scope_1098 (Pune) is marked ineligible.",
+      "settles_before_deadline": null
+    }
+  ],
+  "llm": {
+    "used_llm": false,
+    "model_used": null,
+    "prompt_tokens": 0,
+    "completion_tokens": 0
+  },
+  "output_row": {
+    "case_id": "case_72",
+    "allocations_json": "[{\"ad_variant_id\":\"ad_85\",\"scope\":{\"scope_id\":\"scope_1097\"},\"allocation_usd\":120}]",
+    "unallocated_budget_usd": 0,
+    "decision_metrics_json": "[{\"ad_variant_id\":\"ad_86\",\"scope\":{\"scope_id\":\"scope_1098\"},\"spend_usd\":905.38,\"qualifying_outcomes\":217,\"primary\":{\"name\":\"cost_per_outcome\",\"value\":4.17,\"unit\":\"USD\",\"status\":\"confirmed\"},\"secondary\":{\"name\":\"first_order_delivery_failure_rate\",\"value\":7.69,\"unit\":\"percent\",\"numerator\":63,\"denominator\":819,\"status\":\"confirmed\",\"operator\":\"<=\",\"limit\":10,\"meets_limit\":true}},{\"ad_variant_id\":\"ad_85\",\"scope\":{\"scope_id\":\"scope_1097\"},\"spend_usd\":768.74,\"qualifying_outcomes\":147,\"primary\":{\"name\":\"cost_per_outcome\",\"value\":5.23,\"unit\":\"USD\",\"status\":\"confirmed\"},\"secondary\":{\"name\":\"first_order_delivery_failure_rate\",\"value\":6.25,\"unit\":\"percent\",\"numerator\":14,\"denominator\":224,\"status\":\"confirmed\",\"operator\":\"<=\",\"limit\":10,\"meets_limit\":true}},{\"ad_variant_id\":\"ad_86\",\"scope\":{\"scope_id\":\"scope_1097\"},\"spend_usd\":768.74,\"qualifying_outcomes\":119,\"primary\":{\"name\":\"cost_per_outcome\",\"value\":6.46,\"unit\":\"USD\",\"status\":\"confirmed\"},\"secondary\":{\"name\":\"first_order_delivery_failure_rate\",\"value\":6.9,\"unit\":\"percent\",\"numerator\":28,\"denominator\":406,\"status\":\"confirmed\",\"operator\":\"<=\",\"limit\":10,\"meets_limit\":true}}]",
+    "creative_recommendations_json": "[]",
+    "comparisons_json": "[]",
+    "evidence_refs_json": "[{\"source_id\":\"case_72\",\"detail\":\"Objective cost_per_outcome on first_paid_delivered_eligible_app_order; budget $120; cutoff 2026-11-21; secondary first_order_delivery_failure_rate <= 10%.\"},{\"source_id\":\"scope_1097\",\"detail\":\"Eligible placement in Hyderabad. Spend cap $120.\"},{\"source_id\":\"scope_1098\",\"detail\":\"Ineligible placement in Pune. Spend cap uncapped.\"},{\"source_id\":\"outcome-report_4167\",\"detail\":\"Pune outcome report for ad_86: 217 (first_paid_delivered_eligible_app_order).\"},{\"source_id\":\"secondary-report_2049\",\"detail\":\"first_order_delivery_failure_rate was 63 of 819 over 3 days.\"},{\"source_id\":\"outcome-report_4163\",\"detail\":\"Hyderabad outcome report for ad_85: 147 (first_paid_delivered_eligible_app_order).\"},{\"source_id\":\"secondary-report_2047\",\"detail\":\"first_order_delivery_failure_rate was 14 of 224 over 3 days.\"},{\"source_id\":\"delivery_1981\",\"detail\":\"ad_85 ran in Hyderabad on 2026-11-10 and spent $768.74.\"},{\"source_id\":\"outcome-report_4165\",\"detail\":\"Hyderabad outcome report for ad_86: 119 (first_paid_delivered_eligible_app_order).\"},{\"source_id\":\"secondary-report_2048\",\"detail\":\"first_order_delivery_failure_rate was 28 of 406 over 3 days.\"},{\"source_id\":\"delivery_1984\",\"detail\":\"Referenced delivery delivery_1984 (ad_91, peer, Hyderabad).\"}]",
+    "rationale": "Allocated budget to eligible passing placements: ad_85 in scope_1097 ($120)."
+  }
+}

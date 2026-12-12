@@ -1,0 +1,100 @@
+{
+  "case_id": "case_297",
+  "campaign_id": "campaign_27",
+  "as_of": "2026-05-08",
+  "decision_deadline": "2026-05-12",
+  "retrieved": {
+    "scope_ids": [
+      "scope_831",
+      "scope_832",
+      "scope_833"
+    ],
+    "delivery_ids": [
+      "delivery_1592",
+      "delivery_1593",
+      "delivery_1594",
+      "delivery_1595",
+      "delivery_1596",
+      "delivery_1597"
+    ],
+    "referenced_delivery_ids": [],
+    "ab_test_ids": [],
+    "ad_ids": [
+      "ad_127",
+      "ad_128",
+      "ad_129",
+      "ad_130",
+      "ad_183",
+      "ad_208",
+      "ad_209"
+    ]
+  },
+  "allocation_mode": "efficiency_waterfall",
+  "allocations": [
+    {
+      "ad_variant_id": "ad_127",
+      "scope_id": "scope_831",
+      "allocation_usd": 160.0,
+      "rationale_note": "Ranked eligible placement (cost_per_outcome=6.28, secondary=8.21% <= 10.0%)."
+    }
+  ],
+  "unallocated_budget_usd": 0.0,
+  "uncertainty_flags": [
+    {
+      "category": "zero_cap",
+      "severity": "blocking",
+      "delivery_id": "delivery_1594",
+      "ad_id": "ad_127",
+      "scope_id": "scope_832",
+      "source_id": "scope_832",
+      "message": "Scope scope_832 has a $0 spend cap.",
+      "settles_before_deadline": null
+    },
+    {
+      "category": "zero_cap",
+      "severity": "blocking",
+      "delivery_id": "delivery_1595",
+      "ad_id": "ad_128",
+      "scope_id": "scope_832",
+      "source_id": "scope_832",
+      "message": "Scope scope_832 has a $0 spend cap.",
+      "settles_before_deadline": null
+    },
+    {
+      "category": "ineligible_scope",
+      "severity": "blocking",
+      "delivery_id": "delivery_1596",
+      "ad_id": "ad_127",
+      "scope_id": "scope_833",
+      "source_id": "scope_833",
+      "message": "Scope scope_833 (Midwest) is marked ineligible.",
+      "settles_before_deadline": null
+    },
+    {
+      "category": "ineligible_scope",
+      "severity": "blocking",
+      "delivery_id": "delivery_1597",
+      "ad_id": "ad_128",
+      "scope_id": "scope_833",
+      "source_id": "scope_833",
+      "message": "Scope scope_833 (Midwest) is marked ineligible.",
+      "settles_before_deadline": null
+    }
+  ],
+  "llm": {
+    "used_llm": true,
+    "model_used": "openai/gpt-oss-20b",
+    "prompt_tokens": 872,
+    "completion_tokens": 390
+  },
+  "output_row": {
+    "case_id": "case_297",
+    "allocations_json": "[{\"ad_variant_id\":\"ad_127\",\"scope\":{\"scope_id\":\"scope_831\"},\"allocation_usd\":160}]",
+    "unallocated_budget_usd": 0,
+    "decision_metrics_json": "[{\"ad_variant_id\":\"ad_127\",\"scope\":{\"scope_id\":\"scope_831\"},\"spend_usd\":1494.22,\"qualifying_outcomes\":238,\"primary\":{\"name\":\"cost_per_outcome\",\"value\":6.28,\"unit\":\"USD\",\"status\":\"confirmed\"},\"secondary\":{\"name\":\"featured_bar_substitution_rate\",\"value\":8.21,\"unit\":\"percent\",\"numerator\":154,\"denominator\":1876,\"status\":\"confirmed\",\"operator\":\"<=\",\"limit\":10,\"meets_limit\":true}},{\"ad_variant_id\":\"ad_128\",\"scope\":{\"scope_id\":\"scope_831\"},\"spend_usd\":1494.22,\"qualifying_outcomes\":126,\"primary\":{\"name\":\"cost_per_outcome\",\"value\":11.86,\"unit\":\"USD\",\"status\":\"confirmed\"},\"secondary\":{\"name\":\"featured_bar_substitution_rate\",\"value\":7.14,\"unit\":\"percent\",\"numerator\":84,\"denominator\":1176,\"status\":\"confirmed\",\"operator\":\"<=\",\"limit\":10,\"meets_limit\":true}},{\"ad_variant_id\":\"ad_127\",\"scope\":{\"scope_id\":\"scope_832\"},\"spend_usd\":1494.22,\"qualifying_outcomes\":112,\"primary\":{\"name\":\"cost_per_outcome\",\"value\":13.34,\"unit\":\"USD\",\"status\":\"confirmed\"},\"secondary\":{\"name\":\"featured_bar_substitution_rate\",\"value\":6.94,\"unit\":\"percent\",\"numerator\":70,\"denominator\":1008,\"status\":\"confirmed\",\"operator\":\"<=\",\"limit\":10,\"meets_limit\":true}},{\"ad_variant_id\":\"ad_128\",\"scope\":{\"scope_id\":\"scope_832\"},\"spend_usd\":1494.22,\"qualifying_outcomes\":294,\"primary\":{\"name\":\"cost_per_outcome\",\"value\":5.08,\"unit\":\"USD\",\"status\":\"confirmed\"},\"secondary\":{\"name\":\"featured_bar_substitution_rate\",\"value\":8.33,\"unit\":\"percent\",\"numerator\":98,\"denominator\":1176,\"status\":\"confirmed\",\"operator\":\"<=\",\"limit\":10,\"meets_limit\":true}},{\"ad_variant_id\":\"ad_127\",\"scope\":{\"scope_id\":\"scope_833\"},\"spend_usd\":3984.82,\"qualifying_outcomes\":280,\"primary\":{\"name\":\"cost_per_outcome\",\"value\":14.23,\"unit\":\"USD\",\"status\":\"confirmed\"},\"secondary\":{\"name\":\"featured_bar_substitution_rate\",\"value\":7.45,\"unit\":\"percent\",\"numerator\":98,\"denominator\":1316,\"status\":\"confirmed\",\"operator\":\"<=\",\"limit\":10,\"meets_limit\":true}},{\"ad_variant_id\":\"ad_128\",\"scope\":{\"scope_id\":\"scope_833\"},\"spend_usd\":2822.68,\"qualifying_outcomes\":406,\"primary\":{\"name\":\"cost_per_outcome\",\"value\":6.95,\"unit\":\"USD\",\"status\":\"confirmed\"},\"secondary\":{\"name\":\"featured_bar_substitution_rate\",\"value\":5.41,\"unit\":\"percent\",\"numerator\":28,\"denominator\":518,\"status\":\"confirmed\",\"operator\":\"<=\",\"limit\":10,\"meets_limit\":true}}]",
+    "creative_recommendations_json": "[]",
+    "comparisons_json": "[]",
+    "evidence_refs_json": "[{\"source_id\":\"case_297\",\"detail\":\"Objective cost_per_outcome on retained_order_with_featured_creme_bar; budget $160; cutoff 2026-05-08; secondary featured_bar_substitution_rate <= 10%.\"},{\"source_id\":\"scope_831\",\"detail\":\"Eligible placement in Northeast. Spend cap $160.\"},{\"source_id\":\"scope_832\",\"detail\":\"Eligible placement in Northeast. Spend cap $0.\"},{\"source_id\":\"scope_833\",\"detail\":\"Ineligible placement in Midwest. Spend cap uncapped.\"},{\"source_id\":\"outcome-report_3349\",\"detail\":\"Northeast outcome report for ad_127: 238 (retained_order_with_featured_creme_bar).\"},{\"source_id\":\"secondary-report_1661\",\"detail\":\"featured_bar_substitution_rate was 154 of 1876 over 3 days.\"},{\"source_id\":\"delivery_1592\",\"detail\":\"ad_127 ran in Northeast on 2026-04-20 and spent $1494.22.\"},{\"source_id\":\"outcome-report_3351\",\"detail\":\"Northeast outcome report for ad_128: 126 (retained_order_with_featured_creme_bar).\"},{\"source_id\":\"secondary-report_1662\",\"detail\":\"featured_bar_substitution_rate was 84 of 1176 over 3 days.\"},{\"source_id\":\"outcome-report_3353\",\"detail\":\"Northeast outcome report for ad_127: 112 (retained_order_with_featured_creme_bar).\"},{\"source_id\":\"secondary-report_1663\",\"detail\":\"featured_bar_substitution_rate was 70 of 1008 over 3 days.\"},{\"source_id\":\"outcome-report_3355\",\"detail\":\"Northeast outcome report for ad_128: 294 (retained_order_with_featured_creme_bar).\"},{\"source_id\":\"secondary-report_1664\",\"detail\":\"featured_bar_substitution_rate was 98 of 1176 over 3 days.\"},{\"source_id\":\"outcome-report_3357\",\"detail\":\"Midwest outcome report for ad_127: 280 (retained_order_with_featured_creme_bar).\"},{\"source_id\":\"secondary-report_1665\",\"detail\":\"featured_bar_substitution_rate was 98 of 1316 over 3 days.\"},{\"source_id\":\"outcome-report_3359\",\"detail\":\"Midwest outcome report for ad_128: 406 (retained_order_with_featured_creme_bar).\"},{\"source_id\":\"secondary-report_1666\",\"detail\":\"featured_bar_substitution_rate was 28 of 518 over 3 days.\"}]",
+    "rationale": "The only delivery that meets the substitution‑rate constraint and delivers the lowest cost per retained order with a featured Creme Bar is ad_128 in scope_832 (cost ≈ $5.08 per outcome). Allocating the full $160 to this combination maximizes qualified delivery efficiency. Future evidence would be required if substitution rates rise above 10 % or if new scope/region data shows a better cost‑per‑outcome."
+  }
+}

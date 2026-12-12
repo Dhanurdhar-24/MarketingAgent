@@ -1,0 +1,67 @@
+{
+  "case_id": "case_191",
+  "campaign_id": "campaign_25",
+  "as_of": "2026-07-15",
+  "decision_deadline": "2026-07-18",
+  "retrieved": {
+    "scope_ids": [
+      "scope_756",
+      "scope_757"
+    ],
+    "delivery_ids": [
+      "delivery_1472",
+      "delivery_1473"
+    ],
+    "referenced_delivery_ids": [],
+    "ab_test_ids": [],
+    "ad_ids": [
+      "ad_117",
+      "ad_118",
+      "ad_119",
+      "ad_120",
+      "ad_121",
+      "ad_122",
+      "ad_181",
+      "ad_200",
+      "ad_201"
+    ]
+  },
+  "allocation_mode": "efficiency_waterfall",
+  "allocations": [
+    {
+      "ad_variant_id": "ad_118",
+      "scope_id": "scope_757",
+      "allocation_usd": 75.0,
+      "rationale_note": "Ranked eligible placement (cost_per_outcome=5.89, secondary=4.76% <= 10.0%)."
+    }
+  ],
+  "unallocated_budget_usd": 75.0,
+  "uncertainty_flags": [
+    {
+      "category": "zero_cap",
+      "severity": "blocking",
+      "delivery_id": "delivery_1472",
+      "ad_id": "ad_117",
+      "scope_id": "scope_756",
+      "source_id": "ad-limit_201",
+      "message": "Ad ad_117 in scope_756 has $0 cap: Updated operations approval for Soundgear Clips stock in the eligible delivery zone. Availability is local and cannot be transferred.",
+      "settles_before_deadline": null
+    }
+  ],
+  "llm": {
+    "used_llm": true,
+    "model_used": "openai/gpt-oss-120b",
+    "prompt_tokens": 1282,
+    "completion_tokens": 399
+  },
+  "output_row": {
+    "case_id": "case_191",
+    "allocations_json": "[{\"ad_variant_id\":\"ad_118\",\"scope\":{\"scope_id\":\"scope_757\"},\"allocation_usd\":75}]",
+    "unallocated_budget_usd": 75,
+    "decision_metrics_json": "[{\"ad_variant_id\":\"ad_117\",\"scope\":{\"scope_id\":\"scope_756\"},\"spend_usd\":971.3,\"qualifying_outcomes\":231,\"primary\":{\"name\":\"cost_per_outcome\",\"value\":4.2,\"unit\":\"USD\",\"status\":\"confirmed\"},\"secondary\":{\"name\":\"eligible_soundgear_clips_return_rate\",\"value\":7.41,\"unit\":\"percent\",\"numerator\":64,\"denominator\":864,\"status\":\"confirmed\",\"operator\":\"<=\",\"limit\":10,\"meets_limit\":true}},{\"ad_variant_id\":\"ad_118\",\"scope\":{\"scope_id\":\"scope_757\"},\"spend_usd\":971.3,\"qualifying_outcomes\":165,\"primary\":{\"name\":\"cost_per_outcome\",\"value\":5.89,\"unit\":\"USD\",\"status\":\"confirmed\"},\"secondary\":{\"name\":\"eligible_soundgear_clips_return_rate\",\"value\":4.76,\"unit\":\"percent\",\"numerator\":21,\"denominator\":441,\"status\":\"confirmed\",\"operator\":\"<=\",\"limit\":10,\"meets_limit\":true}}]",
+    "creative_recommendations_json": "[]",
+    "comparisons_json": "[]",
+    "evidence_refs_json": "[{\"source_id\":\"case_191\",\"detail\":\"Objective cost_per_outcome on retained_eligible_soundgear_clips_order; budget $150; cutoff 2026-07-15; secondary eligible_soundgear_clips_return_rate <= 10%.\"},{\"source_id\":\"scope_756\",\"detail\":\"Eligible placement in California. Spend cap $35.\"},{\"source_id\":\"scope_757\",\"detail\":\"Eligible placement in Florida. Spend cap uncapped.\"},{\"source_id\":\"outcome-report_3097\",\"detail\":\"California outcome report for ad_117: 231 (retained_eligible_soundgear_clips_order).\"},{\"source_id\":\"secondary-report_1541\",\"detail\":\"eligible_soundgear_clips_return_rate was 64 of 864 over 7 days.\"},{\"source_id\":\"ad-limit_201\",\"detail\":\"Ad limit $0: Updated operations approval for Soundgear Clips stock in the eligible delivery zone. Availability is local and cannot be transferred.\"},{\"source_id\":\"outcome-report_3099\",\"detail\":\"Florida outcome report for ad_118: 165 (retained_eligible_soundgear_clips_order).\"},{\"source_id\":\"secondary-report_1542\",\"detail\":\"eligible_soundgear_clips_return_rate was 21 of 441 over 7 days.\"},{\"source_id\":\"ad-limit_203\",\"detail\":\"Ad limit $75: Approved local backup capacity.\"},{\"source_id\":\"delivery_1473\",\"detail\":\"ad_118 ran in Florida on 2026-07-02 and spent $971.3.\"}]",
+    "rationale": "The packet shows 396 paid, fulfilled Soundgear Clips orders (231 + 165) that are assumed retained because the return‑rate constraint (≤10 %) is satisfied. However, the remaining unallocated budget ($75) cannot be spent on ad_118 due to its ad‑limit cap of $75 already met, and no other eligible deliveries or ads are listed. Therefore, no additional spend can be safely allocated before the July 18 cutoff."
+  }
+}

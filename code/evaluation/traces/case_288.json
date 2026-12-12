@@ -1,0 +1,99 @@
+{
+  "case_id": "case_288",
+  "campaign_id": "campaign_06",
+  "as_of": "2026-03-15",
+  "decision_deadline": "2026-03-19",
+  "retrieved": {
+    "scope_ids": [
+      "scope_1219",
+      "scope_1220",
+      "scope_1221"
+    ],
+    "delivery_ids": [
+      "delivery_2154",
+      "delivery_2155",
+      "delivery_2152",
+      "delivery_2153"
+    ],
+    "referenced_delivery_ids": [],
+    "ab_test_ids": [],
+    "ad_ids": [
+      "ad_151",
+      "ad_152",
+      "ad_196",
+      "ad_197",
+      "ad_28",
+      "ad_29",
+      "ad_30",
+      "ad_31"
+    ]
+  },
+  "allocation_mode": "efficiency_waterfall",
+  "allocations": [
+    {
+      "ad_variant_id": "ad_28",
+      "scope_id": "scope_1220",
+      "allocation_usd": 145.0,
+      "rationale_note": "Ranked eligible placement (cost_per_outcome=5.4, secondary=6.67% <= 10.0%)."
+    }
+  ],
+  "unallocated_budget_usd": 0.0,
+  "uncertainty_flags": [
+    {
+      "category": "ineligible_scope",
+      "severity": "blocking",
+      "delivery_id": "delivery_2154",
+      "ad_id": "ad_29",
+      "scope_id": "scope_1221",
+      "source_id": "scope_1221",
+      "message": "Scope scope_1221 (Houston) is marked ineligible.",
+      "settles_before_deadline": null
+    },
+    {
+      "category": "ineligible_scope",
+      "severity": "blocking",
+      "delivery_id": "delivery_2155",
+      "ad_id": "ad_28",
+      "scope_id": "scope_1219",
+      "source_id": "scope_1219",
+      "message": "Scope scope_1219 (Dallas–Fort Worth) is marked ineligible.",
+      "settles_before_deadline": null
+    },
+    {
+      "category": "unavailable_metric",
+      "severity": "blocking",
+      "delivery_id": "delivery_2155",
+      "ad_id": "ad_28",
+      "scope_id": "scope_1219",
+      "source_id": "delivery_2155",
+      "message": "Primary metric is unavailable for ad_28 in scope_1219.",
+      "settles_before_deadline": null
+    },
+    {
+      "category": "unavailable_metric",
+      "severity": "blocking",
+      "delivery_id": "delivery_2155",
+      "ad_id": "ad_28",
+      "scope_id": "scope_1219",
+      "source_id": "delivery_2155",
+      "message": "Secondary metric number_transfer_failure_rate is unavailable for ad_28.",
+      "settles_before_deadline": null
+    }
+  ],
+  "llm": {
+    "used_llm": true,
+    "model_used": "openai/gpt-oss-120b",
+    "prompt_tokens": 877,
+    "completion_tokens": 193
+  },
+  "output_row": {
+    "case_id": "case_288",
+    "allocations_json": "[{\"ad_variant_id\":\"ad_28\",\"scope\":{\"scope_id\":\"scope_1220\"},\"allocation_usd\":145}]",
+    "unallocated_budget_usd": 0,
+    "decision_metrics_json": "[{\"ad_variant_id\":\"ad_29\",\"scope\":{\"scope_id\":\"scope_1221\"},\"spend_usd\":667.2,\"qualifying_outcomes\":155,\"primary\":{\"name\":\"cost_per_outcome\",\"value\":4.3,\"unit\":\"USD\",\"status\":\"confirmed\"},\"secondary\":{\"name\":\"number_transfer_failure_rate\",\"value\":8.04,\"unit\":\"percent\",\"numerator\":18,\"denominator\":224,\"status\":\"confirmed\",\"operator\":\"<=\",\"limit\":10,\"meets_limit\":true}},{\"ad_variant_id\":\"ad_28\",\"scope\":{\"scope_id\":\"scope_1219\"},\"spend_usd\":535,\"qualifying_outcomes\":null,\"primary\":{\"name\":\"cost_per_outcome\",\"value\":null,\"unit\":\"USD\",\"status\":\"unavailable\"},\"secondary\":{\"name\":\"number_transfer_failure_rate\",\"value\":null,\"unit\":\"percent\",\"numerator\":null,\"denominator\":0,\"status\":\"unavailable\",\"operator\":\"<=\",\"limit\":10,\"meets_limit\":null}},{\"ad_variant_id\":\"ad_28\",\"scope\":{\"scope_id\":\"scope_1220\"},\"spend_usd\":566.5,\"qualifying_outcomes\":105,\"primary\":{\"name\":\"cost_per_outcome\",\"value\":5.4,\"unit\":\"USD\",\"status\":\"confirmed\"},\"secondary\":{\"name\":\"number_transfer_failure_rate\",\"value\":6.67,\"unit\":\"percent\",\"numerator\":15,\"denominator\":225,\"status\":\"confirmed\",\"operator\":\"<=\",\"limit\":10,\"meets_limit\":true}},{\"ad_variant_id\":\"ad_29\",\"scope\":{\"scope_id\":\"scope_1220\"},\"spend_usd\":566.5,\"qualifying_outcomes\":85,\"primary\":{\"name\":\"cost_per_outcome\",\"value\":6.66,\"unit\":\"USD\",\"status\":\"confirmed\"},\"secondary\":{\"name\":\"number_transfer_failure_rate\",\"value\":6.67,\"unit\":\"percent\",\"numerator\":20,\"denominator\":300,\"status\":\"confirmed\",\"operator\":\"<=\",\"limit\":10,\"meets_limit\":true}}]",
+    "creative_recommendations_json": "[]",
+    "comparisons_json": "[]",
+    "evidence_refs_json": "[{\"source_id\":\"case_288\",\"detail\":\"Objective cost_per_outcome on four_distinct_lines_active_and_ports_complete; budget $145; cutoff 2026-03-15; secondary number_transfer_failure_rate <= 10%.\"},{\"source_id\":\"scope_1219\",\"detail\":\"Ineligible placement in Dallas–Fort Worth. Spend cap uncapped.\"},{\"source_id\":\"scope_1220\",\"detail\":\"Eligible placement in Dallas–Fort Worth. Spend cap $145.\"},{\"source_id\":\"scope_1221\",\"detail\":\"Ineligible placement in Houston. Spend cap uncapped.\"},{\"source_id\":\"outcome-report_4524\",\"detail\":\"Houston outcome report for ad_29: 155 (four_distinct_lines_active_and_ports_complete).\"},{\"source_id\":\"secondary-report_2196\",\"detail\":\"number_transfer_failure_rate was 18 of 224 over 3 days.\"},{\"source_id\":\"outcome-report_4520\",\"detail\":\"Dallas–Fort Worth outcome report for ad_28: 105 (four_distinct_lines_active_and_ports_complete).\"},{\"source_id\":\"secondary-report_2194\",\"detail\":\"number_transfer_failure_rate was 15 of 225 over 3 days.\"},{\"source_id\":\"delivery_2152\",\"detail\":\"ad_28 ran in Dallas–Fort Worth on 2026-03-04 and spent $566.5.\"},{\"source_id\":\"outcome-report_4522\",\"detail\":\"Dallas–Fort Worth outcome report for ad_29: 85 (four_distinct_lines_active_and_ports_complete).\"},{\"source_id\":\"secondary-report_2195\",\"detail\":\"number_transfer_failure_rate was 20 of 300 over 3 days.\"}]",
+    "rationale": "Delivery_2155 lacks outcome data (outcome, cost per outcome, and spend metrics are unavailable), so it cannot serve as a reliable benchmark for cost_per_outcome. Without a confirmed conversion rate for the four‑line, completed‑port segment, we cannot allocate spend confidently; the only eligible delivery for that segment is delivery_2152, which already exhausts the scope cap. Additional data on outcomes for delivery_2155 would be needed before using it as a benchmark or shifting budget."
+  }
+}

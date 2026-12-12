@@ -1,0 +1,53 @@
+{
+  "case_id": "case_400",
+  "campaign_id": "campaign_10",
+  "as_of": "2026-08-20",
+  "decision_deadline": "2026-08-23",
+  "retrieved": {
+    "scope_ids": [
+      "scope_902",
+      "scope_903"
+    ],
+    "delivery_ids": [
+      "delivery_1698",
+      "delivery_1699"
+    ],
+    "referenced_delivery_ids": [],
+    "ab_test_ids": [],
+    "ad_ids": [
+      "ad_157",
+      "ad_158",
+      "ad_46",
+      "ad_47",
+      "ad_48",
+      "ad_49"
+    ]
+  },
+  "allocation_mode": "efficiency_waterfall",
+  "allocations": [
+    {
+      "ad_variant_id": "ad_46",
+      "scope_id": "scope_902",
+      "allocation_usd": 120.0,
+      "rationale_note": "Ranked eligible placement (cost_per_outcome=5.85, secondary=5.56% <= 8.0%)."
+    }
+  ],
+  "unallocated_budget_usd": 0.0,
+  "uncertainty_flags": [],
+  "llm": {
+    "used_llm": false,
+    "model_used": null,
+    "prompt_tokens": 0,
+    "completion_tokens": 0
+  },
+  "output_row": {
+    "case_id": "case_400",
+    "allocations_json": "[{\"ad_variant_id\":\"ad_46\",\"scope\":{\"scope_id\":\"scope_902\"},\"allocation_usd\":120}]",
+    "unallocated_budget_usd": 0,
+    "decision_metrics_json": "[{\"ad_variant_id\":\"ad_46\",\"scope\":{\"scope_id\":\"scope_902\"},\"spend_usd\":631.86,\"qualifying_outcomes\":108,\"primary\":{\"name\":\"cost_per_outcome\",\"value\":5.85,\"unit\":\"USD\",\"status\":\"confirmed\"},\"secondary\":{\"name\":\"failed_guide_delivery_rate\",\"value\":5.56,\"unit\":\"percent\",\"numerator\":24,\"denominator\":432,\"status\":\"confirmed\",\"operator\":\"<=\",\"limit\":8,\"meets_limit\":true}},{\"ad_variant_id\":\"ad_47\",\"scope\":{\"scope_id\":\"scope_903\"},\"spend_usd\":631.86,\"qualifying_outcomes\":72,\"primary\":{\"name\":\"cost_per_outcome\",\"value\":8.78,\"unit\":\"USD\",\"status\":\"confirmed\"},\"secondary\":{\"name\":\"failed_guide_delivery_rate\",\"value\":5.73,\"unit\":\"percent\",\"numerator\":33,\"denominator\":576,\"status\":\"confirmed\",\"operator\":\"<=\",\"limit\":8,\"meets_limit\":true}}]",
+    "creative_recommendations_json": "[]",
+    "comparisons_json": "[]",
+    "evidence_refs_json": "[{\"source_id\":\"case_400\",\"detail\":\"Objective cost_per_outcome on unique_confirmed_ai_factory_guide_download; budget $120; cutoff 2026-08-20; secondary failed_guide_delivery_rate <= 8%.\"},{\"source_id\":\"scope_902\",\"detail\":\"Eligible placement in Northeast. Spend cap uncapped.\"},{\"source_id\":\"scope_903\",\"detail\":\"Eligible placement in West Coast. Spend cap $95.\"},{\"source_id\":\"outcome-report_3569\",\"detail\":\"Northeast outcome report for ad_46: 108 (unique_confirmed_ai_factory_guide_download).\"},{\"source_id\":\"secondary-report_1767\",\"detail\":\"failed_guide_delivery_rate was 24 of 432 over 3 days.\"},{\"source_id\":\"ad-limit_325\",\"detail\":\"Ad limit $120: Updated operations approval for verified response capacity for the assigned guide. Availability is local and cannot be transferred.\"},{\"source_id\":\"delivery_1698\",\"detail\":\"ad_46 ran in Northeast on 2025-12-06 and spent $631.86.\"},{\"source_id\":\"outcome-report_3571\",\"detail\":\"West Coast outcome report for ad_47: 72 (unique_confirmed_ai_factory_guide_download).\"},{\"source_id\":\"secondary-report_1768\",\"detail\":\"failed_guide_delivery_rate was 33 of 576 over 3 days.\"},{\"source_id\":\"ad-limit_327\",\"detail\":\"Ad limit $60: Approved local backup capacity.\"}]",
+    "rationale": "Allocated budget to eligible passing placements: ad_46 in scope_902 ($120)."
+  }
+}

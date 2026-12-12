@@ -227,6 +227,31 @@ class TestAgentComponents(unittest.TestCase):
                             parsed = json.loads(r[col])
                             self.assertIsInstance(parsed, list)
 
+    def test_resume_rejects_trace_from_a_different_request_context(self) -> None:
+        with tempfile.TemporaryDirectory() as tmp_dir:
+            tmp = Path(tmp_dir)
+            traces_dir = tmp / "traces"
+            first = AgentOrchestrator(
+                config=self.cfg,
+                corpus=self.sample_corpus,
+                decision_engine=DecisionEngine(llm_client=_MockLLMClient(), use_llm=True),
+            )
+            first.run_all(traces_dir=traces_dir, limit=1)
+
+            trace_path = traces_dir / "case_01.json"
+            trace = json.loads(trace_path.read_text(encoding="utf-8"))
+            trace["as_of"] = "1900-01-01"
+            trace_path.write_text(json.dumps(trace), encoding="utf-8")
+
+            second_client = _MockLLMClient()
+            second = AgentOrchestrator(
+                config=self.cfg,
+                corpus=self.sample_corpus,
+                decision_engine=DecisionEngine(llm_client=second_client, use_llm=True),
+            )
+            second.run_all(traces_dir=traces_dir, limit=1, resume=True)
+            self.assertEqual(second_client.calls, 1)
+
 
 if __name__ == "__main__":
     unittest.main()

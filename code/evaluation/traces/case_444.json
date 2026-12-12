@@ -1,0 +1,67 @@
+{
+  "case_id": "case_444",
+  "campaign_id": "campaign_19",
+  "as_of": "2026-11-18",
+  "decision_deadline": "2026-11-21",
+  "retrieved": {
+    "scope_ids": [
+      "scope_925",
+      "scope_926"
+    ],
+    "delivery_ids": [
+      "delivery_1727",
+      "delivery_1728",
+      "delivery_1729"
+    ],
+    "referenced_delivery_ids": [],
+    "ab_test_ids": [],
+    "ad_ids": [
+      "ad_171",
+      "ad_172",
+      "ad_189",
+      "ad_190",
+      "ad_216",
+      "ad_217",
+      "ad_85",
+      "ad_86",
+      "ad_87",
+      "ad_88",
+      "ad_89",
+      "ad_90",
+      "ad_91"
+    ]
+  },
+  "allocation_mode": "efficiency_waterfall",
+  "allocations": [
+    {
+      "ad_variant_id": "ad_85",
+      "scope_id": "scope_925",
+      "allocation_usd": 60.0,
+      "rationale_note": "Ranked eligible placement (cost_per_outcome=3.83, secondary=7.65% <= 10.0%)."
+    },
+    {
+      "ad_variant_id": "ad_86",
+      "scope_id": "scope_926",
+      "allocation_usd": 35.0,
+      "rationale_note": "Ranked eligible placement (cost_per_outcome=7.12, secondary=7.41% <= 10.0%)."
+    }
+  ],
+  "unallocated_budget_usd": 25.0,
+  "uncertainty_flags": [],
+  "llm": {
+    "used_llm": false,
+    "model_used": null,
+    "prompt_tokens": 0,
+    "completion_tokens": 0
+  },
+  "output_row": {
+    "case_id": "case_444",
+    "allocations_json": "[{\"ad_variant_id\":\"ad_85\",\"scope\":{\"scope_id\":\"scope_925\"},\"allocation_usd\":60},{\"ad_variant_id\":\"ad_86\",\"scope\":{\"scope_id\":\"scope_926\"},\"allocation_usd\":35}]",
+    "unallocated_budget_usd": 25,
+    "decision_metrics_json": "[{\"ad_variant_id\":\"ad_86\",\"scope\":{\"scope_id\":\"scope_925\"},\"spend_usd\":562.73,\"qualifying_outcomes\":105,\"primary\":{\"name\":\"cost_per_outcome\",\"value\":5.36,\"unit\":\"USD\",\"status\":\"confirmed\"},\"secondary\":{\"name\":\"first_order_delivery_failure_rate\",\"value\":7.14,\"unit\":\"percent\",\"numerator\":54,\"denominator\":756,\"status\":\"confirmed\",\"operator\":\"<=\",\"limit\":10,\"meets_limit\":true}},{\"ad_variant_id\":\"ad_85\",\"scope\":{\"scope_id\":\"scope_925\"},\"spend_usd\":562.73,\"qualifying_outcomes\":147,\"primary\":{\"name\":\"cost_per_outcome\",\"value\":3.83,\"unit\":\"USD\",\"status\":\"confirmed\"},\"secondary\":{\"name\":\"first_order_delivery_failure_rate\",\"value\":7.65,\"unit\":\"percent\",\"numerator\":91,\"denominator\":1190,\"status\":\"confirmed\",\"operator\":\"<=\",\"limit\":10,\"meets_limit\":true}},{\"ad_variant_id\":\"ad_86\",\"scope\":{\"scope_id\":\"scope_926\"},\"spend_usd\":597.94,\"qualifying_outcomes\":84,\"primary\":{\"name\":\"cost_per_outcome\",\"value\":7.12,\"unit\":\"USD\",\"status\":\"confirmed\"},\"secondary\":{\"name\":\"first_order_delivery_failure_rate\",\"value\":7.41,\"unit\":\"percent\",\"numerator\":42,\"denominator\":567,\"status\":\"confirmed\",\"operator\":\"<=\",\"limit\":10,\"meets_limit\":true}}]",
+    "creative_recommendations_json": "[]",
+    "comparisons_json": "[]",
+    "evidence_refs_json": "[{\"source_id\":\"case_444\",\"detail\":\"Objective cost_per_outcome on first_paid_delivered_eligible_app_order; budget $120; cutoff 2026-11-18; secondary first_order_delivery_failure_rate <= 10%.\"},{\"source_id\":\"scope_925\",\"detail\":\"Eligible placement in Hyderabad. Spend cap $60.\"},{\"source_id\":\"scope_926\",\"detail\":\"Eligible placement in Pune. Spend cap $35.\"},{\"source_id\":\"outcome-report_3630\",\"detail\":\"Hyderabad outcome report for ad_86: 105 (first_paid_delivered_eligible_app_order).\"},{\"source_id\":\"secondary-report_1796\",\"detail\":\"first_order_delivery_failure_rate was 54 of 756 over 3 days.\"},{\"source_id\":\"ad-limit_350\",\"detail\":\"Ad limit $60: Placement approval for this variant and segment.\"},{\"source_id\":\"outcome-report_3632\",\"detail\":\"Hyderabad outcome report for ad_85: 147 (first_paid_delivered_eligible_app_order).\"},{\"source_id\":\"secondary-report_1797\",\"detail\":\"first_order_delivery_failure_rate was 91 of 1190 over 3 days.\"},{\"source_id\":\"ad-limit_351\",\"detail\":\"Ad limit $60: Placement approval for this variant and segment.\"},{\"source_id\":\"delivery_1728\",\"detail\":\"ad_85 ran in Hyderabad on 2026-02-06 and spent $562.73.\"},{\"source_id\":\"outcome-report_3634\",\"detail\":\"Pune outcome report for ad_86: 84 (first_paid_delivered_eligible_app_order).\"},{\"source_id\":\"secondary-report_1798\",\"detail\":\"first_order_delivery_failure_rate was 42 of 567 over 3 days.\"},{\"source_id\":\"delivery_1729\",\"detail\":\"ad_86 ran in Pune on 2026-02-06 and spent $597.94.\"}]",
+    "rationale": "Allocated budget to eligible passing placements: ad_85 in scope_925 ($60), ad_86 in scope_926 ($35). Left $25 unallocated due to caps or unconfirmed evidence."
+  }
+}

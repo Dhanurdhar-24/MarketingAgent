@@ -1,0 +1,99 @@
+{
+  "case_id": "case_140",
+  "campaign_id": "campaign_24",
+  "as_of": "2026-02-08",
+  "decision_deadline": "2026-02-11",
+  "retrieved": {
+    "scope_ids": [
+      "scope_1132",
+      "scope_1133",
+      "scope_1134"
+    ],
+    "delivery_ids": [
+      "delivery_2034",
+      "delivery_2035",
+      "delivery_2032",
+      "delivery_2033"
+    ],
+    "referenced_delivery_ids": [],
+    "ab_test_ids": [],
+    "ad_ids": [
+      "ad_113",
+      "ad_114",
+      "ad_115",
+      "ad_116",
+      "ad_179",
+      "ad_180",
+      "ad_198",
+      "ad_199"
+    ]
+  },
+  "allocation_mode": "efficiency_waterfall",
+  "allocations": [
+    {
+      "ad_variant_id": "ad_113",
+      "scope_id": "scope_1133",
+      "allocation_usd": 145.0,
+      "rationale_note": "Ranked eligible placement (cost_per_outcome=4.52, secondary=7.32% <= 10.0%)."
+    }
+  ],
+  "unallocated_budget_usd": 0.0,
+  "uncertainty_flags": [
+    {
+      "category": "ineligible_scope",
+      "severity": "blocking",
+      "delivery_id": "delivery_2034",
+      "ad_id": "ad_114",
+      "scope_id": "scope_1134",
+      "source_id": "scope_1134",
+      "message": "Scope scope_1134 (West Coast) is marked ineligible.",
+      "settles_before_deadline": null
+    },
+    {
+      "category": "ineligible_scope",
+      "severity": "blocking",
+      "delivery_id": "delivery_2035",
+      "ad_id": "ad_113",
+      "scope_id": "scope_1132",
+      "source_id": "scope_1132",
+      "message": "Scope scope_1132 (Northeast) is marked ineligible.",
+      "settles_before_deadline": null
+    },
+    {
+      "category": "unavailable_metric",
+      "severity": "blocking",
+      "delivery_id": "delivery_2035",
+      "ad_id": "ad_113",
+      "scope_id": "scope_1132",
+      "source_id": "delivery_2035",
+      "message": "Primary metric is unavailable for ad_113 in scope_1132.",
+      "settles_before_deadline": null
+    },
+    {
+      "category": "unavailable_metric",
+      "severity": "blocking",
+      "delivery_id": "delivery_2035",
+      "ad_id": "ad_113",
+      "scope_id": "scope_1132",
+      "source_id": "delivery_2035",
+      "message": "Secondary metric post_publish_verification_failure_rate is unavailable for ad_113.",
+      "settles_before_deadline": null
+    }
+  ],
+  "llm": {
+    "used_llm": true,
+    "model_used": "openai/gpt-oss-120b",
+    "prompt_tokens": 717,
+    "completion_tokens": 168
+  },
+  "output_row": {
+    "case_id": "case_140",
+    "allocations_json": "[{\"ad_variant_id\":\"ad_113\",\"scope\":{\"scope_id\":\"scope_1133\"},\"allocation_usd\":145}]",
+    "unallocated_budget_usd": 0,
+    "decision_metrics_json": "[{\"ad_variant_id\":\"ad_114\",\"scope\":{\"scope_id\":\"scope_1134\"},\"spend_usd\":542.76,\"qualifying_outcomes\":162,\"primary\":{\"name\":\"cost_per_outcome\",\"value\":3.35,\"unit\":\"USD\",\"status\":\"confirmed\"},\"secondary\":{\"name\":\"post_publish_verification_failure_rate\",\"value\":7.83,\"unit\":\"percent\",\"numerator\":54,\"denominator\":690,\"status\":\"confirmed\",\"operator\":\"<=\",\"limit\":10,\"meets_limit\":true}},{\"ad_variant_id\":\"ad_113\",\"scope\":{\"scope_id\":\"scope_1132\"},\"spend_usd\":435.24,\"qualifying_outcomes\":null,\"primary\":{\"name\":\"cost_per_outcome\",\"value\":null,\"unit\":\"USD\",\"status\":\"unavailable\"},\"secondary\":{\"name\":\"post_publish_verification_failure_rate\",\"value\":null,\"unit\":\"percent\",\"numerator\":null,\"denominator\":0,\"status\":\"unavailable\",\"operator\":\"<=\",\"limit\":10,\"meets_limit\":null}},{\"ad_variant_id\":\"ad_113\",\"scope\":{\"scope_id\":\"scope_1133\"},\"spend_usd\":460.86,\"qualifying_outcomes\":102,\"primary\":{\"name\":\"cost_per_outcome\",\"value\":4.52,\"unit\":\"USD\",\"status\":\"confirmed\"},\"secondary\":{\"name\":\"post_publish_verification_failure_rate\",\"value\":7.32,\"unit\":\"percent\",\"numerator\":18,\"denominator\":246,\"status\":\"confirmed\",\"operator\":\"<=\",\"limit\":10,\"meets_limit\":true}},{\"ad_variant_id\":\"ad_114\",\"scope\":{\"scope_id\":\"scope_1133\"},\"spend_usd\":460.86,\"qualifying_outcomes\":78,\"primary\":{\"name\":\"cost_per_outcome\",\"value\":5.91,\"unit\":\"USD\",\"status\":\"confirmed\"},\"secondary\":{\"name\":\"post_publish_verification_failure_rate\",\"value\":6.38,\"unit\":\"percent\",\"numerator\":18,\"denominator\":282,\"status\":\"confirmed\",\"operator\":\"<=\",\"limit\":10,\"meets_limit\":true}}]",
+    "creative_recommendations_json": "[]",
+    "comparisons_json": "[]",
+    "evidence_refs_json": "[{\"source_id\":\"case_140\",\"detail\":\"Objective cost_per_outcome on verified_first_published_working_project; budget $145; cutoff 2026-02-08; secondary post_publish_verification_failure_rate <= 10%.\"},{\"source_id\":\"scope_1132\",\"detail\":\"Ineligible placement in Northeast. Spend cap uncapped.\"},{\"source_id\":\"scope_1133\",\"detail\":\"Eligible placement in Northeast. Spend cap $145.\"},{\"source_id\":\"scope_1134\",\"detail\":\"Ineligible placement in West Coast. Spend cap uncapped.\"},{\"source_id\":\"outcome-report_4274\",\"detail\":\"West Coast outcome report for ad_114: 162 (verified_first_published_working_project).\"},{\"source_id\":\"secondary-report_2094\",\"detail\":\"post_publish_verification_failure_rate was 54 of 690 over 3 days.\"},{\"source_id\":\"outcome-report_4270\",\"detail\":\"Northeast outcome report for ad_113: 102 (verified_first_published_working_project).\"},{\"source_id\":\"secondary-report_2092\",\"detail\":\"post_publish_verification_failure_rate was 18 of 246 over 3 days.\"},{\"source_id\":\"delivery_2032\",\"detail\":\"ad_113 ran in Northeast on 2026-01-28 and spent $460.86.\"},{\"source_id\":\"outcome-report_4272\",\"detail\":\"Northeast outcome report for ad_114: 78 (verified_first_published_working_project).\"},{\"source_id\":\"secondary-report_2093\",\"detail\":\"post_publish_verification_failure_rate was 18 of 282 over 3 days.\"}]",
+    "rationale": "Both delivery_2032 and delivery_2033 exceed the allocated budget and are ineligible for a benchmark because their spend surpasses the $145 cap. delivery_2035, the requested reference, is flagged as ineligible (eligibility false), so it cannot serve as a usable benchmark. Without a valid first‑published project, we cannot allocate spend for verified projects at this time."
+  }
+}

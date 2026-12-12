@@ -1,0 +1,69 @@
+{
+  "case_id": "case_371",
+  "campaign_id": "campaign_17",
+  "as_of": "2026-04-26",
+  "decision_deadline": "2026-04-30",
+  "retrieved": {
+    "scope_ids": [
+      "scope_1261",
+      "scope_1262"
+    ],
+    "delivery_ids": [
+      "delivery_2210",
+      "delivery_2208",
+      "delivery_2209"
+    ],
+    "referenced_delivery_ids": [
+      "delivery_2211"
+    ],
+    "ab_test_ids": [],
+    "ad_ids": [
+      "ad_168",
+      "ad_169",
+      "ad_75",
+      "ad_76",
+      "ad_77",
+      "ad_78",
+      "ad_79",
+      "ad_80"
+    ]
+  },
+  "allocation_mode": "efficiency_waterfall",
+  "allocations": [
+    {
+      "ad_variant_id": "ad_75",
+      "scope_id": "scope_1261",
+      "allocation_usd": 155.0,
+      "rationale_note": "Ranked eligible placement (cost_per_outcome=5.01, secondary=14.29% <= 18.0%)."
+    }
+  ],
+  "unallocated_budget_usd": 0.0,
+  "uncertainty_flags": [
+    {
+      "category": "ineligible_scope",
+      "severity": "blocking",
+      "delivery_id": "delivery_2210",
+      "ad_id": "ad_76",
+      "scope_id": "scope_1262",
+      "source_id": "scope_1262",
+      "message": "Scope scope_1262 (West Midlands) is marked ineligible.",
+      "settles_before_deadline": null
+    }
+  ],
+  "llm": {
+    "used_llm": true,
+    "model_used": "openai/gpt-oss-120b",
+    "prompt_tokens": 1022,
+    "completion_tokens": 392
+  },
+  "output_row": {
+    "case_id": "case_371",
+    "allocations_json": "[{\"ad_variant_id\":\"ad_75\",\"scope\":{\"scope_id\":\"scope_1261\"},\"allocation_usd\":155}]",
+    "unallocated_budget_usd": 0,
+    "decision_metrics_json": "[{\"ad_variant_id\":\"ad_76\",\"scope\":{\"scope_id\":\"scope_1262\"},\"spend_usd\":707.68,\"qualifying_outcomes\":200,\"primary\":{\"name\":\"cost_per_outcome\",\"value\":3.54,\"unit\":\"USD\",\"status\":\"confirmed\"},\"secondary\":{\"name\":\"dealer_no_show_rate\",\"value\":15.38,\"unit\":\"percent\",\"numerator\":66,\"denominator\":429,\"status\":\"confirmed\",\"operator\":\"<=\",\"limit\":18,\"meets_limit\":true}},{\"ad_variant_id\":\"ad_75\",\"scope\":{\"scope_id\":\"scope_1261\"},\"spend_usd\":600.88,\"qualifying_outcomes\":120,\"primary\":{\"name\":\"cost_per_outcome\",\"value\":5.01,\"unit\":\"USD\",\"status\":\"confirmed\"},\"secondary\":{\"name\":\"dealer_no_show_rate\",\"value\":14.29,\"unit\":\"percent\",\"numerator\":25,\"denominator\":175,\"status\":\"confirmed\",\"operator\":\"<=\",\"limit\":18,\"meets_limit\":true}},{\"ad_variant_id\":\"ad_76\",\"scope\":{\"scope_id\":\"scope_1261\"},\"spend_usd\":600.88,\"qualifying_outcomes\":88,\"primary\":{\"name\":\"cost_per_outcome\",\"value\":6.83,\"unit\":\"USD\",\"status\":\"confirmed\"},\"secondary\":{\"name\":\"dealer_no_show_rate\",\"value\":14.06,\"unit\":\"percent\",\"numerator\":27,\"denominator\":192,\"status\":\"confirmed\",\"operator\":\"<=\",\"limit\":18,\"meets_limit\":true}}]",
+    "creative_recommendations_json": "[]",
+    "comparisons_json": "[]",
+    "evidence_refs_json": "[{\"source_id\":\"case_371\",\"detail\":\"Objective cost_per_outcome on attended_eligible_kangoo_e_tech_test_drive; budget $155; cutoff 2026-04-26; secondary dealer_no_show_rate <= 18%.\"},{\"source_id\":\"scope_1261\",\"detail\":\"Eligible placement in Greater London. Spend cap $155.\"},{\"source_id\":\"scope_1262\",\"detail\":\"Ineligible placement in West Midlands. Spend cap uncapped.\"},{\"source_id\":\"outcome-report_4644\",\"detail\":\"West Midlands outcome report for ad_76: 200 (attended_eligible_kangoo_e_tech_test_drive).\"},{\"source_id\":\"secondary-report_2241\",\"detail\":\"dealer_no_show_rate was 66 of 429 over 3 days.\"},{\"source_id\":\"outcome-report_4640\",\"detail\":\"Greater London outcome report for ad_75: 120 (attended_eligible_kangoo_e_tech_test_drive).\"},{\"source_id\":\"secondary-report_2239\",\"detail\":\"dealer_no_show_rate was 25 of 175 over 3 days.\"},{\"source_id\":\"delivery_2208\",\"detail\":\"ad_75 ran in Greater London on 2026-04-15 and spent $600.88.\"},{\"source_id\":\"outcome-report_4642\",\"detail\":\"Greater London outcome report for ad_76: 88 (attended_eligible_kangoo_e_tech_test_drive).\"},{\"source_id\":\"secondary-report_2240\",\"detail\":\"dealer_no_show_rate was 27 of 192 over 3 days.\"},{\"source_id\":\"delivery_2211\",\"detail\":\"Referenced delivery delivery_2211 (ad_78, peer, Greater London).\"}]",
+    "rationale": "Ford Pro UK (ad_78) cannot be used directly to set an engagement target because it lacks the required client outcome metric and dealer no‑show rate. However, the two eligible client deliveries (delivery_2208 and delivery_2209) each provide one attended Kangoo E‑Tech test drive, giving a baseline of 2 attended drives to benchmark the next test. A new creative test should aim for at least the same engagement (2 attended eligible test drives) while leveraging the grant incentive idea from the peer ad."
+  }
+}

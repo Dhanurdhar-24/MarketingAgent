@@ -4,7 +4,7 @@ from __future__ import annotations
 
 import json
 import time
-from dataclasses import asdict, dataclass
+from dataclasses import asdict, dataclass, field
 from pathlib import Path
 from typing import Any, Optional
 
@@ -23,6 +23,7 @@ from utils.logging_config import get_logger
 from .budget_allocator import BudgetAllocator
 from .decision_engine import DecisionEngine
 from .recommendation_generator import RecommendationGenerator
+from .recommendation_generator import OUTPUT_CSV_COLUMNS
 
 logger = get_logger("agent.orchestrator")
 
@@ -42,6 +43,33 @@ class RunUsageStats:
     vision_prompt_tokens: int = 0
     vision_completion_tokens: int = 0
     elapsed_seconds: float = 0.0
+    by_model: dict[str, dict[str, Any]] = field(default_factory=dict)
+
+    def record_model_usage(
+        self,
+        model: str,
+        role: str,
+        calls: int,
+        prompt_tokens: int,
+        completion_tokens: int,
+    ) -> None:
+        """Accumulate exact call and token usage keyed by model name."""
+        if not model or calls <= 0:
+            return
+        entry = self.by_model.setdefault(
+            model,
+            {
+                "provider": "Groq",
+                "model": model,
+                "role": role,
+                "calls": 0,
+                "input_tokens": 0,
+                "output_tokens": 0,
+            },
+        )
+        entry["calls"] += calls
+        entry["input_tokens"] += prompt_tokens
+        entry["output_tokens"] += completion_tokens
 
     @property
     def total_tokens(self) -> int:
@@ -223,6 +251,7 @@ class AgentOrchestrator:
         inspect_media: bool = False,
         limit: Optional[int] = None,
         requests_filename: str = "marketing_requests.csv",
+        resume: bool = False,
     ) -> tuple[list[dict[str, Any]], RunUsageStats]:
         """Run the pipeline across all loaded requests, writing CSV and trace artifacts."""
         start_time = time.monotonic()
@@ -243,33 +272,79 @@ class AgentOrchestrator:
             traces_dir.mkdir(parents=True, exist_ok=True)
 
         for idx, req in enumerate(requests, start=1):
-            result = self.process_request(req, inspect_media=inspect_media)
-            rows.append(result.output_row)
+            trace_file = (traces_dir / f"{req.case_id}.json") if traces_dir is not None else None
+            reused_trace: Optional[dict[str, Any]] = None
+            if resume and trace_file is not None and trace_file.is_file():
+                try:
+                    candidate_trace = json.loads(trace_file.read_text(encoding="utf-8"))
+                    candidate_row = candidate_trace.get("output_row")
+                    candidate_llm = candidate_trace.get("llm")
+                    # Reuse only a complete trace produced for this exact request.
+                    # Case ID alone is insufficient when input data changes in place.
+                    if (
+                        isinstance(candidate_trace, dict)
+                        and candidate_trace.get("case_id") == req.case_id
+                        and candidate_trace.get("campaign_id") == req.campaign_id
+                        and candidate_trace.get("as_of") == str(req.as_of)
+                        and candidate_trace.get("decision_deadline") == str(req.decision_deadline)
+                        and isinstance(candidate_row, dict)
+                        and candidate_row.get("case_id") == req.case_id
+                        and all(column in candidate_row for column in OUTPUT_CSV_COLUMNS)
+                        and isinstance(candidate_llm, dict)
+                        and candidate_llm.get("used_llm") is True
+                    ):
+                        reused_trace = candidate_trace
+                except (OSError, json.JSONDecodeError):
+                    reused_trace = None
+
+            if reused_trace is not None:
+                output_row = reused_trace["output_row"]
+                llm_info = reused_trace["llm"]
+            else:
+                result = self.process_request(req, inspect_media=inspect_media)
+                output_row = result.output_row
+                llm_info = result.trace["llm"]
+                if trace_file is not None:
+                    trace_file.write_text(
+                        json.dumps(result.trace, indent=2, ensure_ascii=False, default=str),
+                        encoding="utf-8",
+                    )
+
+            rows.append(output_row)
             stats.cases_processed += 1
 
-            llm_info = result.trace["llm"]
-            if llm_info["used_llm"]:
+            if llm_info.get("used_llm"):
+                pt = int(llm_info.get("prompt_tokens", 0))
+                ct = int(llm_info.get("completion_tokens", 0))
+                m_used = str(llm_info.get("model_used") or self._config.groq_text_model)
                 stats.text_calls += 1
-                stats.text_prompt_tokens += int(llm_info["prompt_tokens"])
-                stats.text_completion_tokens += int(llm_info["completion_tokens"])
-                if llm_info["model_used"]:
-                    stats.text_model = llm_info["model_used"]
+                stats.text_prompt_tokens += pt
+                stats.text_completion_tokens += ct
+                stats.text_model = m_used
+                stats.record_model_usage(m_used, "Structured Decision Reasoning", 1, pt, ct)
 
-            if traces_dir is not None:
-                trace_file = traces_dir / f"{req.case_id}.json"
-                trace_file.write_text(
-                    json.dumps(result.trace, indent=2, ensure_ascii=False, default=str),
-                    encoding="utf-8",
+            if idx % 25 == 0 or idx == len(requests):
+                logger.info(
+                    "Processed %d / %d requests (text_calls=%d, total_tokens=%d)",
+                    idx,
+                    len(requests),
+                    stats.text_calls,
+                    stats.total_tokens,
                 )
-
-            if idx % 50 == 0 or idx == len(requests):
-                logger.info("Processed %d / %d requests", idx, len(requests))
 
         stats.vision_calls = self._creative_analyzer.total_vision_calls - prev_vision_calls
         stats.vision_prompt_tokens = self._creative_analyzer.total_prompt_tokens - prev_vision_pt
         stats.vision_completion_tokens = (
             self._creative_analyzer.total_completion_tokens - prev_vision_ct
         )
+        if stats.vision_calls > 0:
+            stats.record_model_usage(
+                self._config.groq_vision_model,
+                "Multimodal Creative Inspection",
+                stats.vision_calls,
+                stats.vision_prompt_tokens,
+                stats.vision_completion_tokens,
+            )
         stats.elapsed_seconds = round(time.monotonic() - start_time, 2)
 
         if output_path is not None:

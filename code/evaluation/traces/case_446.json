@@ -1,0 +1,73 @@
+{
+  "case_id": "case_446",
+  "campaign_id": "campaign_22",
+  "as_of": "2026-07-22",
+  "decision_deadline": "2026-07-24",
+  "retrieved": {
+    "scope_ids": [
+      "scope_323",
+      "scope_324"
+    ],
+    "delivery_ids": [
+      "delivery_804",
+      "delivery_805",
+      "delivery_806"
+    ],
+    "referenced_delivery_ids": [],
+    "ab_test_ids": [],
+    "ad_ids": [
+      "ad_101",
+      "ad_102",
+      "ad_103",
+      "ad_104",
+      "ad_105",
+      "ad_106",
+      "ad_175",
+      "ad_176"
+    ]
+  },
+  "allocation_mode": "efficiency_waterfall",
+  "allocations": [
+    {
+      "ad_variant_id": "ad_102",
+      "scope_id": "scope_323",
+      "allocation_usd": 51.0,
+      "rationale_note": "Ranked eligible placement (cost_per_outcome=5.05, secondary=4.17% <= 8.0%)."
+    },
+    {
+      "ad_variant_id": "ad_101",
+      "scope_id": "scope_324",
+      "allocation_usd": 71.0,
+      "rationale_note": "Ranked eligible placement (cost_per_outcome=7.07, secondary=6.67% <= 8.0%)."
+    }
+  ],
+  "unallocated_budget_usd": 54.0,
+  "uncertainty_flags": [
+    {
+      "category": "near_limit",
+      "severity": "info",
+      "delivery_id": "delivery_805",
+      "ad_id": "ad_101",
+      "scope_id": "scope_324",
+      "source_id": "secondary-report_874",
+      "message": "ad_101 in scope_324 passes at 6.67% (3/45), but a 1-event shift moves it to 8.89% (breaches 8.0%).",
+      "settles_before_deadline": null
+    }
+  ],
+  "llm": {
+    "used_llm": false,
+    "model_used": null,
+    "prompt_tokens": 0,
+    "completion_tokens": 0
+  },
+  "output_row": {
+    "case_id": "case_446",
+    "allocations_json": "[{\"ad_variant_id\":\"ad_102\",\"scope\":{\"scope_id\":\"scope_323\"},\"allocation_usd\":51},{\"ad_variant_id\":\"ad_101\",\"scope\":{\"scope_id\":\"scope_324\"},\"allocation_usd\":71}]",
+    "unallocated_budget_usd": 54,
+    "decision_metrics_json": "[{\"ad_variant_id\":\"ad_102\",\"scope\":{\"scope_id\":\"scope_323\"},\"spend_usd\":106,\"qualifying_outcomes\":21,\"primary\":{\"name\":\"cost_per_outcome\",\"value\":5.05,\"unit\":\"USD\",\"status\":\"confirmed\"},\"secondary\":{\"name\":\"paid_pickup_cancellation_rate\",\"value\":4.17,\"unit\":\"percent\",\"numerator\":2,\"denominator\":48,\"status\":\"confirmed\",\"operator\":\"<=\",\"limit\":8,\"meets_limit\":true}},{\"ad_variant_id\":\"ad_101\",\"scope\":{\"scope_id\":\"scope_324\"},\"spend_usd\":106,\"qualifying_outcomes\":15,\"primary\":{\"name\":\"cost_per_outcome\",\"value\":7.07,\"unit\":\"USD\",\"status\":\"confirmed\"},\"secondary\":{\"name\":\"paid_pickup_cancellation_rate\",\"value\":6.67,\"unit\":\"percent\",\"numerator\":3,\"denominator\":45,\"status\":\"confirmed\",\"operator\":\"<=\",\"limit\":8,\"meets_limit\":true}},{\"ad_variant_id\":\"ad_101\",\"scope\":{\"scope_id\":\"scope_323\"},\"spend_usd\":106,\"qualifying_outcomes\":28,\"primary\":{\"name\":\"cost_per_outcome\",\"value\":3.79,\"unit\":\"USD\",\"status\":\"confirmed\"},\"secondary\":{\"name\":\"paid_pickup_cancellation_rate\",\"value\":10.71,\"unit\":\"percent\",\"numerator\":6,\"denominator\":56,\"status\":\"confirmed\",\"operator\":\"<=\",\"limit\":8,\"meets_limit\":false}}]",
+    "creative_recommendations_json": "[]",
+    "comparisons_json": "[]",
+    "evidence_refs_json": "[{\"source_id\":\"case_446\",\"detail\":\"Objective cost_per_outcome on fulfilled_paid_featured_tiramisu_drink_order; budget $176; cutoff 2026-07-22; secondary paid_pickup_cancellation_rate <= 8%.\"},{\"source_id\":\"scope_323\",\"detail\":\"Eligible placement in Los Angeles. Spend cap $86.\"},{\"source_id\":\"scope_324\",\"detail\":\"Eligible placement in Orange County. Spend cap $71.\"},{\"source_id\":\"outcome-report_1607\",\"detail\":\"Los Angeles outcome report for ad_102: 21 (fulfilled_paid_featured_tiramisu_drink_order).\"},{\"source_id\":\"secondary-report_873\",\"detail\":\"paid_pickup_cancellation_rate was 2 of 48 over 3 days.\"},{\"source_id\":\"ad-limit_64\",\"detail\":\"Ad limit $51: Signed placement clearance for the current rollout.\"},{\"source_id\":\"delivery_804\",\"detail\":\"ad_102 ran in Los Angeles on 2026-07-11 and spent $106.\"},{\"source_id\":\"outcome-report_1609\",\"detail\":\"Orange County outcome report for ad_101: 15 (fulfilled_paid_featured_tiramisu_drink_order).\"},{\"source_id\":\"secondary-report_874\",\"detail\":\"paid_pickup_cancellation_rate was 3 of 45 over 3 days.\"},{\"source_id\":\"delivery_805\",\"detail\":\"ad_101 ran in Orange County on 2026-07-11 and spent $106.\"},{\"source_id\":\"outcome-report_1611\",\"detail\":\"Los Angeles outcome report for ad_101: 28 (fulfilled_paid_featured_tiramisu_drink_order).\"},{\"source_id\":\"secondary-report_875\",\"detail\":\"paid_pickup_cancellation_rate was 6 of 56 over 3 days.\"}]",
+    "rationale": "Allocated budget to eligible passing placements: ad_102 in scope_323 ($51), ad_101 in scope_324 ($71). Left $54 unallocated due to caps or unconfirmed evidence."
+  }
+}

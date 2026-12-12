@@ -1,0 +1,98 @@
+{
+  "case_id": "case_638",
+  "campaign_id": "campaign_16",
+  "as_of": "2026-05-22",
+  "decision_deadline": "2026-05-24",
+  "retrieved": {
+    "scope_ids": [
+      "scope_1453",
+      "scope_1454"
+    ],
+    "delivery_ids": [
+      "delivery_2468",
+      "delivery_2469",
+      "delivery_2470",
+      "delivery_2471"
+    ],
+    "referenced_delivery_ids": [],
+    "ab_test_ids": [
+      "ab-test_638"
+    ],
+    "ad_ids": [
+      "ad_167",
+      "ad_188",
+      "ad_71",
+      "ad_72",
+      "ad_73",
+      "ad_74"
+    ]
+  },
+  "allocation_mode": "efficiency_waterfall",
+  "allocations": [
+    {
+      "ad_variant_id": "ad_188",
+      "scope_id": "scope_1453",
+      "allocation_usd": 150.0,
+      "rationale_note": "Ranked eligible placement (cost_per_outcome=2.43, secondary=8.51% <= 10.0%)."
+    }
+  ],
+  "unallocated_budget_usd": 0.0,
+  "uncertainty_flags": [
+    {
+      "category": "near_limit",
+      "severity": "info",
+      "delivery_id": "delivery_2468",
+      "ad_id": "ad_71",
+      "scope_id": "scope_1453",
+      "source_id": "secondary-report_2479",
+      "message": "ad_71 in scope_1453 passes at 9.17% (10/109), but a 1-event shift moves it to 10.09% (breaches 10.0%).",
+      "settles_before_deadline": null
+    },
+    {
+      "category": "small_sample",
+      "severity": "warning",
+      "delivery_id": "delivery_2469",
+      "ad_id": "ad_188",
+      "scope_id": "scope_1453",
+      "source_id": "outcome-report_5174",
+      "message": "ad_188 in scope_1453 has a small outcome sample (8 outcomes).",
+      "settles_before_deadline": null
+    },
+    {
+      "category": "near_limit",
+      "severity": "info",
+      "delivery_id": "delivery_2470",
+      "ad_id": "ad_188",
+      "scope_id": "scope_1453",
+      "source_id": "secondary-report_2481",
+      "message": "ad_188 in scope_1453 passes at 8.51% (4/47), but a 1-event shift moves it to 10.64% (breaches 10.0%).",
+      "settles_before_deadline": null
+    },
+    {
+      "category": "ineligible_scope",
+      "severity": "blocking",
+      "delivery_id": "delivery_2471",
+      "ad_id": "ad_72",
+      "scope_id": "scope_1454",
+      "source_id": "scope_1454",
+      "message": "Scope scope_1454 (Parbhani) is marked ineligible.",
+      "settles_before_deadline": null
+    }
+  ],
+  "llm": {
+    "used_llm": false,
+    "model_used": null,
+    "prompt_tokens": 0,
+    "completion_tokens": 0
+  },
+  "output_row": {
+    "case_id": "case_638",
+    "allocations_json": "[{\"ad_variant_id\":\"ad_188\",\"scope\":{\"scope_id\":\"scope_1453\"},\"allocation_usd\":150}]",
+    "unallocated_budget_usd": 0,
+    "decision_metrics_json": "[{\"ad_variant_id\":\"ad_71\",\"scope\":{\"scope_id\":\"scope_1453\"},\"spend_usd\":115.62,\"qualifying_outcomes\":16,\"primary\":{\"name\":\"cost_per_outcome\",\"value\":7.23,\"unit\":\"USD\",\"status\":\"confirmed\"},\"secondary\":{\"name\":\"invalid_campaign_code_rate\",\"value\":9.17,\"unit\":\"percent\",\"numerator\":10,\"denominator\":109,\"status\":\"confirmed\",\"operator\":\"<=\",\"limit\":10,\"meets_limit\":true}},{\"ad_variant_id\":\"ad_188\",\"scope\":{\"scope_id\":\"scope_1453\"},\"spend_usd\":69.37,\"qualifying_outcomes\":8,\"primary\":{\"name\":\"cost_per_outcome\",\"value\":8.67,\"unit\":\"USD\",\"status\":\"confirmed\"},\"secondary\":{\"name\":\"invalid_campaign_code_rate\",\"value\":8.33,\"unit\":\"percent\",\"numerator\":5,\"denominator\":60,\"status\":\"confirmed\",\"operator\":\"<=\",\"limit\":10,\"meets_limit\":true}},{\"ad_variant_id\":\"ad_188\",\"scope\":{\"scope_id\":\"scope_1453\"},\"spend_usd\":46.25,\"qualifying_outcomes\":19,\"primary\":{\"name\":\"cost_per_outcome\",\"value\":2.43,\"unit\":\"USD\",\"status\":\"confirmed\"},\"secondary\":{\"name\":\"invalid_campaign_code_rate\",\"value\":8.51,\"unit\":\"percent\",\"numerator\":4,\"denominator\":47,\"status\":\"confirmed\",\"operator\":\"<=\",\"limit\":10,\"meets_limit\":true}},{\"ad_variant_id\":\"ad_72\",\"scope\":{\"scope_id\":\"scope_1454\"},\"spend_usd\":98.27,\"qualifying_outcomes\":32,\"primary\":{\"name\":\"cost_per_outcome\",\"value\":3.07,\"unit\":\"USD\",\"status\":\"confirmed\"},\"secondary\":{\"name\":\"invalid_campaign_code_rate\",\"value\":8.87,\"unit\":\"percent\",\"numerator\":11,\"denominator\":124,\"status\":\"confirmed\",\"operator\":\"<=\",\"limit\":10,\"meets_limit\":true}}]",
+    "creative_recommendations_json": "[]",
+    "comparisons_json": "[{\"status\":\"analyzed\",\"comparison_id\":\"ab-test_638\",\"arms\":[\"arm_01\",\"arm_02\"],\"varied\":[\"This is the Amul control in Nashik. The caption opens with “In Panchvati, Nashik? Visit the Amul Scooping Parlour and pick a flavour at the counter.” The button reads “Learn more”. Arm B contains the change. Primary ad copy language from English to Marathi.\",\"This is the Amul treatment in Nashik. The caption opens with “पंचवटी, नाशिकमध्ये आहात? अमूल स्कूपिंग पार्लरला भेट द्या आणि काउंटरवर तुमच्या आवडीचा फ्लेवर निवडा.” The button reads “Learn more”. Primary ad copy language from English to Marathi.\"],\"held_fixed\":[\"Both arms shared audience eligibility, platform and placement, delivery dates, media asset, offer, destination, CTA label, and total arm spend. The Amul control ran on Facebook feed in Nashik on 2026-05-11.\",\"Both arms shared audience eligibility, platform and placement, delivery dates, media asset, offer, destination, CTA label, and total arm spend. The Amul treatment ran on Facebook feed in Nashik on 2026-05-11.\"],\"finding\":\"arm_01 ($116, outcomes=16, primary=7.23, secondary=9.17% (10/109), meets_limit=True); arm_02 ($116, outcomes=27, primary=4.28, secondary=8.41% (9/107), meets_limit=True).\"}]",
+    "evidence_refs_json": "[{\"source_id\":\"case_638\",\"detail\":\"Objective cost_per_outcome on verified_eligible_in_store_purchase; budget $150; cutoff 2026-05-22; secondary invalid_campaign_code_rate <= 10%.\"},{\"source_id\":\"scope_1453\",\"detail\":\"Eligible placement in Nashik. Spend cap $150.\"},{\"source_id\":\"scope_1454\",\"detail\":\"Ineligible placement in Parbhani. Spend cap uncapped.\"},{\"source_id\":\"outcome-report_5172\",\"detail\":\"Nashik outcome report for ad_71: 16 (verified_eligible_in_store_purchase).\"},{\"source_id\":\"secondary-report_2479\",\"detail\":\"invalid_campaign_code_rate was 10 of 109 over 3 days.\"},{\"source_id\":\"outcome-report_5174\",\"detail\":\"Nashik outcome report for ad_188: 8 (verified_eligible_in_store_purchase).\"},{\"source_id\":\"secondary-report_2480\",\"detail\":\"invalid_campaign_code_rate was 5 of 60 over 3 days.\"},{\"source_id\":\"delivery_2469\",\"detail\":\"ad_188 ran in Nashik on 2026-05-11 and spent $69.37.\"},{\"source_id\":\"outcome-report_5176\",\"detail\":\"Nashik outcome report for ad_188: 19 (verified_eligible_in_store_purchase).\"},{\"source_id\":\"secondary-report_2481\",\"detail\":\"invalid_campaign_code_rate was 4 of 47 over 3 days.\"},{\"source_id\":\"delivery_2470\",\"detail\":\"ad_188 ran in Nashik on 2026-05-11 and spent $46.25.\"},{\"source_id\":\"outcome-report_5178\",\"detail\":\"Parbhani outcome report for ad_72: 32 (verified_eligible_in_store_purchase).\"},{\"source_id\":\"secondary-report_2482\",\"detail\":\"invalid_campaign_code_rate was 11 of 124 over 3 days.\"},{\"source_id\":\"ab-test_638\",\"detail\":\"Completed comparison ab-test_638 retrieved at cutoff 2026-05-22.\"}]",
+    "rationale": "Allocated budget to eligible passing placements: ad_188 in scope_1453 ($150)."
+  }
+}

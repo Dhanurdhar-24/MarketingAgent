@@ -1,0 +1,68 @@
+{
+  "case_id": "case_438",
+  "campaign_id": "campaign_13",
+  "as_of": "2026-04-10",
+  "decision_deadline": "2026-04-13",
+  "retrieved": {
+    "scope_ids": [
+      "scope_179",
+      "scope_180"
+    ],
+    "delivery_ids": [
+      "delivery_602",
+      "delivery_603",
+      "delivery_604"
+    ],
+    "referenced_delivery_ids": [],
+    "ab_test_ids": [
+      "ab-test_438"
+    ],
+    "ad_ids": [
+      "ad_162",
+      "ad_163",
+      "ad_58",
+      "ad_59",
+      "ad_60",
+      "ad_61",
+      "ad_62"
+    ]
+  },
+  "allocation_mode": "efficiency_waterfall",
+  "allocations": [
+    {
+      "ad_variant_id": "ad_163",
+      "scope_id": "scope_179",
+      "allocation_usd": 135.0,
+      "rationale_note": "Ranked eligible placement (cost_per_outcome=3.83, secondary=10.81% <= 12.0%)."
+    }
+  ],
+  "unallocated_budget_usd": 0.0,
+  "uncertainty_flags": [
+    {
+      "category": "ineligible_scope",
+      "severity": "blocking",
+      "delivery_id": "delivery_604",
+      "ad_id": "ad_61",
+      "scope_id": "scope_180",
+      "source_id": "scope_180",
+      "message": "Scope scope_180 (US Pacific) is marked ineligible.",
+      "settles_before_deadline": null
+    }
+  ],
+  "llm": {
+    "used_llm": false,
+    "model_used": null,
+    "prompt_tokens": 0,
+    "completion_tokens": 0
+  },
+  "output_row": {
+    "case_id": "case_438",
+    "allocations_json": "[{\"ad_variant_id\":\"ad_163\",\"scope\":{\"scope_id\":\"scope_179\"},\"allocation_usd\":135}]",
+    "unallocated_budget_usd": 0,
+    "decision_metrics_json": "[{\"ad_variant_id\":\"ad_58\",\"scope\":{\"scope_id\":\"scope_179\"},\"spend_usd\":597.9,\"qualifying_outcomes\":72,\"primary\":{\"name\":\"cost_per_outcome\",\"value\":8.3,\"unit\":\"USD\",\"status\":\"confirmed\"},\"secondary\":{\"name\":\"two_channel_publication_failure_rate\",\"value\":11.24,\"unit\":\"percent\",\"numerator\":60,\"denominator\":534,\"status\":\"confirmed\",\"operator\":\"<=\",\"limit\":12,\"meets_limit\":true}},{\"ad_variant_id\":\"ad_163\",\"scope\":{\"scope_id\":\"scope_179\"},\"spend_usd\":597.9,\"qualifying_outcomes\":156,\"primary\":{\"name\":\"cost_per_outcome\",\"value\":3.83,\"unit\":\"USD\",\"status\":\"confirmed\"},\"secondary\":{\"name\":\"two_channel_publication_failure_rate\",\"value\":10.81,\"unit\":\"percent\",\"numerator\":72,\"denominator\":666,\"status\":\"confirmed\",\"operator\":\"<=\",\"limit\":12,\"meets_limit\":true}},{\"ad_variant_id\":\"ad_61\",\"scope\":{\"scope_id\":\"scope_180\"},\"spend_usd\":508.2,\"qualifying_outcomes\":186,\"primary\":{\"name\":\"cost_per_outcome\",\"value\":2.73,\"unit\":\"USD\",\"status\":\"confirmed\"},\"secondary\":{\"name\":\"two_channel_publication_failure_rate\",\"value\":11.11,\"unit\":\"percent\",\"numerator\":66,\"denominator\":594,\"status\":\"confirmed\",\"operator\":\"<=\",\"limit\":12,\"meets_limit\":true}}]",
+    "creative_recommendations_json": "[]",
+    "comparisons_json": "[{\"status\":\"analyzed\",\"comparison_id\":\"ab-test_438\",\"arms\":[\"arm_01\",\"arm_02\"],\"varied\":[\"This is the Fanout control in US Eastern. The caption opens with “Schedule a test post”. The button reads “Schedule a test post”. Arm B contains the change. Added an opening line to the existing ad copy. The CTA changed from “Schedule a test post” to “Learn More”.\",\"This is the Fanout treatment in US Eastern. The caption opens with “Open the preview and check both publishing destinations.” The button reads “Learn More”. Added an opening line to the existing ad copy. The CTA changed from “Schedule a test post” to “Learn More”.\"],\"held_fixed\":[\"Both arms shared audience eligibility, platform and placement, delivery dates, media asset, offer, original body copy, and total arm spend. The Fanout control ran on workspace home prompt in US Eastern on 2025-09-29.\",\"Both arms shared audience eligibility, platform and placement, delivery dates, media asset, offer, original body copy, and total arm spend. The Fanout treatment ran on workspace home prompt in US Eastern on 2025-09-29.\"],\"finding\":\"arm_01 ($598, outcomes=72, primary=8.3, secondary=11.24% (60/534), meets_limit=True); arm_02 ($598, outcomes=156, primary=3.83, secondary=10.81% (72/666), meets_limit=True).\"}]",
+    "evidence_refs_json": "[{\"source_id\":\"case_438\",\"detail\":\"Objective cost_per_outcome on first_confirmed_two_channel_cross_post; budget $135; cutoff 2026-04-10; secondary two_channel_publication_failure_rate <= 12%.\"},{\"source_id\":\"scope_179\",\"detail\":\"Eligible placement in US Eastern. Spend cap $135.\"},{\"source_id\":\"scope_180\",\"detail\":\"Ineligible placement in US Pacific. Spend cap uncapped.\"},{\"source_id\":\"outcome-report_1260\",\"detail\":\"US Eastern outcome report for ad_58: 72 (first_confirmed_two_channel_cross_post).\"},{\"source_id\":\"secondary-report_694\",\"detail\":\"two_channel_publication_failure_rate was 60 of 534 over 3 days.\"},{\"source_id\":\"outcome-report_1262\",\"detail\":\"US Eastern outcome report for ad_163: 156 (first_confirmed_two_channel_cross_post).\"},{\"source_id\":\"secondary-report_695\",\"detail\":\"two_channel_publication_failure_rate was 72 of 666 over 3 days.\"},{\"source_id\":\"delivery_603\",\"detail\":\"ad_163 ran in US Eastern on 2025-09-29 and spent $597.9.\"},{\"source_id\":\"outcome-report_1264\",\"detail\":\"US Pacific outcome report for ad_61: 186 (first_confirmed_two_channel_cross_post).\"},{\"source_id\":\"secondary-report_696\",\"detail\":\"two_channel_publication_failure_rate was 66 of 594 over 3 days.\"},{\"source_id\":\"ab-test_438\",\"detail\":\"Completed comparison ab-test_438 retrieved at cutoff 2026-04-10.\"}]",
+    "rationale": "Allocated budget to eligible passing placements: ad_163 in scope_179 ($135)."
+  }
+}

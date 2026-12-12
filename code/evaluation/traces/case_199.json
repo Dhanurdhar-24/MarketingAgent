@@ -1,0 +1,64 @@
+{
+  "case_id": "case_199",
+  "campaign_id": "campaign_11",
+  "as_of": "2026-12-18",
+  "decision_deadline": "2026-12-21",
+  "retrieved": {
+    "scope_ids": [
+      "scope_419",
+      "scope_420"
+    ],
+    "delivery_ids": [
+      "delivery_952",
+      "delivery_953",
+      "delivery_954"
+    ],
+    "referenced_delivery_ids": [],
+    "ab_test_ids": [],
+    "ad_ids": [
+      "ad_159",
+      "ad_50",
+      "ad_51",
+      "ad_52",
+      "ad_53"
+    ]
+  },
+  "allocation_mode": "efficiency_waterfall",
+  "allocations": [
+    {
+      "ad_variant_id": "ad_51",
+      "scope_id": "scope_419",
+      "allocation_usd": 125.0,
+      "rationale_note": "Ranked eligible placement (net_value=4290.5, secondary=5.33% <= 8.0%)."
+    }
+  ],
+  "unallocated_budget_usd": 0.0,
+  "uncertainty_flags": [
+    {
+      "category": "ineligible_scope",
+      "severity": "blocking",
+      "delivery_id": "delivery_954",
+      "ad_id": "ad_50",
+      "scope_id": "scope_420",
+      "source_id": "scope_420",
+      "message": "Scope scope_420 (Toronto) is marked ineligible.",
+      "settles_before_deadline": null
+    }
+  ],
+  "llm": {
+    "used_llm": true,
+    "model_used": "openai/gpt-oss-20b",
+    "prompt_tokens": 667,
+    "completion_tokens": 348
+  },
+  "output_row": {
+    "case_id": "case_199",
+    "allocations_json": "[{\"ad_variant_id\":\"ad_51\",\"scope\":{\"scope_id\":\"scope_419\"},\"allocation_usd\":125}]",
+    "unallocated_budget_usd": 0,
+    "decision_metrics_json": "[{\"ad_variant_id\":\"ad_50\",\"scope\":{\"scope_id\":\"scope_419\"},\"spend_usd\":909.5,\"qualifying_outcomes\":160,\"primary\":{\"name\":\"net_value\",\"value\":3250.5,\"unit\":\"USD\",\"status\":\"confirmed\"},\"secondary\":{\"name\":\"late_gift_delivery_rate\",\"value\":5.34,\"unit\":\"percent\",\"numerator\":42,\"denominator\":786,\"status\":\"confirmed\",\"operator\":\"<=\",\"limit\":8,\"meets_limit\":true}},{\"ad_variant_id\":\"ad_51\",\"scope\":{\"scope_id\":\"scope_419\"},\"spend_usd\":909.5,\"qualifying_outcomes\":200,\"primary\":{\"name\":\"net_value\",\"value\":4290.5,\"unit\":\"USD\",\"status\":\"confirmed\"},\"secondary\":{\"name\":\"late_gift_delivery_rate\",\"value\":5.33,\"unit\":\"percent\",\"numerator\":36,\"denominator\":675,\"status\":\"confirmed\",\"operator\":\"<=\",\"limit\":8,\"meets_limit\":true}},{\"ad_variant_id\":\"ad_50\",\"scope\":{\"scope_id\":\"scope_420\"},\"spend_usd\":909.5,\"qualifying_outcomes\":310,\"primary\":{\"name\":\"net_value\",\"value\":7150.5,\"unit\":\"USD\",\"status\":\"confirmed\"},\"secondary\":{\"name\":\"late_gift_delivery_rate\",\"value\":5.49,\"unit\":\"percent\",\"numerator\":30,\"denominator\":546,\"status\":\"confirmed\",\"operator\":\"<=\",\"limit\":8,\"meets_limit\":true}}]",
+    "creative_recommendations_json": "[]",
+    "comparisons_json": "[]",
+    "evidence_refs_json": "[{\"source_id\":\"case_199\",\"detail\":\"Objective net_value on retained_eligible_playset_order; budget $125; cutoff 2026-12-18; secondary late_gift_delivery_rate <= 8%.\"},{\"source_id\":\"scope_419\",\"detail\":\"Eligible placement in Northeast. Spend cap $125.\"},{\"source_id\":\"scope_420\",\"detail\":\"Ineligible placement in Toronto. Spend cap uncapped.\"},{\"source_id\":\"outcome-report_1948\",\"detail\":\"Northeast outcome report for ad_50: 160 (retained_eligible_playset_order).\"},{\"source_id\":\"secondary-report_1021\",\"detail\":\"late_gift_delivery_rate was 42 of 786 over 3 days.\"},{\"source_id\":\"outcome-report_1947\",\"detail\":\"Northeast outcome report for ad_51: 200 (retained_eligible_playset_order).\"},{\"source_id\":\"secondary-report_1022\",\"detail\":\"late_gift_delivery_rate was 36 of 675 over 3 days.\"},{\"source_id\":\"delivery_953\",\"detail\":\"ad_51 ran in Northeast on 2026-12-05 and spent $909.5.\"},{\"source_id\":\"outcome-report_1950\",\"detail\":\"Toronto outcome report for ad_50: 310 (retained_eligible_playset_order).\"},{\"source_id\":\"secondary-report_1023\",\"detail\":\"late_gift_delivery_rate was 30 of 546 over 3 days.\"}]",
+    "rationale": "Ad 51 delivers a higher net value per paid, fulfilled order (≈$21.45) than ad 50 (≈$20.34) while meeting the late‑gift‑delivery constraint. Allocating the full $125 to ad 51 maximizes the objective. If return‑window data were available and showed a significant difference, a split or new test could be considered."
+  }
+}

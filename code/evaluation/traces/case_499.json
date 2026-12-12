@@ -1,0 +1,55 @@
+{
+  "case_id": "case_499",
+  "campaign_id": "campaign_09",
+  "as_of": "2026-03-25",
+  "decision_deadline": "2026-03-28",
+  "retrieved": {
+    "scope_ids": [
+      "scope_970",
+      "scope_971"
+    ],
+    "delivery_ids": [
+      "delivery_1792",
+      "delivery_1793"
+    ],
+    "referenced_delivery_ids": [],
+    "ab_test_ids": [],
+    "ad_ids": [
+      "ad_156",
+      "ad_194",
+      "ad_195",
+      "ad_41",
+      "ad_42",
+      "ad_43",
+      "ad_44",
+      "ad_45"
+    ]
+  },
+  "allocation_mode": "efficiency_waterfall",
+  "allocations": [
+    {
+      "ad_variant_id": "ad_41",
+      "scope_id": "scope_970",
+      "allocation_usd": 160.0,
+      "rationale_note": "Ranked eligible placement (cost_per_outcome=4.44, secondary=7.94% <= 10.0%)."
+    }
+  ],
+  "unallocated_budget_usd": 0.0,
+  "uncertainty_flags": [],
+  "llm": {
+    "used_llm": false,
+    "model_used": null,
+    "prompt_tokens": 0,
+    "completion_tokens": 0
+  },
+  "output_row": {
+    "case_id": "case_499",
+    "allocations_json": "[{\"ad_variant_id\":\"ad_41\",\"scope\":{\"scope_id\":\"scope_970\"},\"allocation_usd\":160}]",
+    "unallocated_budget_usd": 0,
+    "decision_metrics_json": "[{\"ad_variant_id\":\"ad_41\",\"scope\":{\"scope_id\":\"scope_970\"},\"spend_usd\":1212.64,\"qualifying_outcomes\":273,\"primary\":{\"name\":\"cost_per_outcome\",\"value\":4.44,\"unit\":\"USD\",\"status\":\"confirmed\"},\"secondary\":{\"name\":\"eligible_fold8_return_rate\",\"value\":7.94,\"unit\":\"percent\",\"numerator\":65,\"denominator\":819,\"status\":\"confirmed\",\"operator\":\"<=\",\"limit\":10,\"meets_limit\":true}},{\"ad_variant_id\":\"ad_42\",\"scope\":{\"scope_id\":\"scope_971\"},\"spend_usd\":1212.64,\"qualifying_outcomes\":195,\"primary\":{\"name\":\"cost_per_outcome\",\"value\":6.22,\"unit\":\"USD\",\"status\":\"confirmed\"},\"secondary\":{\"name\":\"eligible_fold8_return_rate\",\"value\":4.88,\"unit\":\"percent\",\"numerator\":26,\"denominator\":533,\"status\":\"confirmed\",\"operator\":\"<=\",\"limit\":10,\"meets_limit\":true}}]",
+    "creative_recommendations_json": "[]",
+    "comparisons_json": "[]",
+    "evidence_refs_json": "[{\"source_id\":\"case_499\",\"detail\":\"Objective cost_per_outcome on retained_eligible_fold8_switcher_order; budget $160; cutoff 2026-03-25; secondary eligible_fold8_return_rate <= 10%.\"},{\"source_id\":\"scope_970\",\"detail\":\"Eligible placement in California. Spend cap $160.\"},{\"source_id\":\"scope_971\",\"detail\":\"Eligible placement in Texas. Spend cap uncapped.\"},{\"source_id\":\"outcome-report_3765\",\"detail\":\"California outcome report for ad_41: 273 (retained_eligible_fold8_switcher_order).\"},{\"source_id\":\"secondary-report_1861\",\"detail\":\"eligible_fold8_return_rate was 65 of 819 over 7 days.\"},{\"source_id\":\"ad-limit_393\",\"detail\":\"Ad limit $160: Updated operations approval for inventory for eligible Fold8 switchers. Availability is local and cannot be transferred.\"},{\"source_id\":\"delivery_1792\",\"detail\":\"ad_41 ran in California on 2026-02-12 and spent $1212.64.\"},{\"source_id\":\"outcome-report_3767\",\"detail\":\"Texas outcome report for ad_42: 195 (retained_eligible_fold8_switcher_order).\"},{\"source_id\":\"secondary-report_1862\",\"detail\":\"eligible_fold8_return_rate was 26 of 533 over 7 days.\"},{\"source_id\":\"ad-limit_395\",\"detail\":\"Ad limit $80: Approved local backup capacity.\"}]",
+    "rationale": "Allocated budget to eligible passing placements: ad_41 in scope_970 ($160)."
+  }
+}

@@ -1,0 +1,69 @@
+{
+  "case_id": "case_347",
+  "campaign_id": "campaign_08",
+  "as_of": "2026-11-07",
+  "decision_deadline": "2026-11-11",
+  "retrieved": {
+    "scope_ids": [
+      "scope_158",
+      "scope_159"
+    ],
+    "delivery_ids": [
+      "delivery_570",
+      "delivery_571",
+      "delivery_572"
+    ],
+    "referenced_delivery_ids": [],
+    "ab_test_ids": [
+      "ab-test_347"
+    ],
+    "ad_ids": [
+      "ad_154",
+      "ad_155",
+      "ad_214",
+      "ad_215",
+      "ad_37",
+      "ad_38",
+      "ad_39",
+      "ad_40"
+    ]
+  },
+  "allocation_mode": "efficiency_waterfall",
+  "allocations": [
+    {
+      "ad_variant_id": "ad_155",
+      "scope_id": "scope_158",
+      "allocation_usd": 155.0,
+      "rationale_note": "Ranked eligible placement (cost_per_outcome=3.17, secondary=6.8% <= 8.0%)."
+    }
+  ],
+  "unallocated_budget_usd": 0.0,
+  "uncertainty_flags": [
+    {
+      "category": "ineligible_scope",
+      "severity": "blocking",
+      "delivery_id": "delivery_572",
+      "ad_id": "ad_38",
+      "scope_id": "scope_159",
+      "source_id": "scope_159",
+      "message": "Scope scope_159 (New York) is marked ineligible.",
+      "settles_before_deadline": null
+    }
+  ],
+  "llm": {
+    "used_llm": true,
+    "model_used": "openai/gpt-oss-120b",
+    "prompt_tokens": 1177,
+    "completion_tokens": 467
+  },
+  "output_row": {
+    "case_id": "case_347",
+    "allocations_json": "[{\"ad_variant_id\":\"ad_155\",\"scope\":{\"scope_id\":\"scope_158\"},\"allocation_usd\":155}]",
+    "unallocated_budget_usd": 0,
+    "decision_metrics_json": "[{\"ad_variant_id\":\"ad_37\",\"scope\":{\"scope_id\":\"scope_158\"},\"spend_usd\":475.92,\"qualifying_outcomes\":66,\"primary\":{\"name\":\"cost_per_outcome\",\"value\":7.21,\"unit\":\"USD\",\"status\":\"confirmed\"},\"secondary\":{\"name\":\"invalid_estimate_rate\",\"value\":7.02,\"unit\":\"percent\",\"numerator\":28,\"denominator\":399,\"status\":\"confirmed\",\"operator\":\"<=\",\"limit\":8,\"meets_limit\":true}},{\"ad_variant_id\":\"ad_155\",\"scope\":{\"scope_id\":\"scope_158\"},\"spend_usd\":475.92,\"qualifying_outcomes\":150,\"primary\":{\"name\":\"cost_per_outcome\",\"value\":3.17,\"unit\":\"USD\",\"status\":\"confirmed\"},\"secondary\":{\"name\":\"invalid_estimate_rate\",\"value\":6.8,\"unit\":\"percent\",\"numerator\":35,\"denominator\":515,\"status\":\"confirmed\",\"operator\":\"<=\",\"limit\":8,\"meets_limit\":true}},{\"ad_variant_id\":\"ad_38\",\"scope\":{\"scope_id\":\"scope_159\"},\"spend_usd\":404.52,\"qualifying_outcomes\":180,\"primary\":{\"name\":\"cost_per_outcome\",\"value\":2.25,\"unit\":\"USD\",\"status\":\"confirmed\"},\"secondary\":{\"name\":\"invalid_estimate_rate\",\"value\":6.9,\"unit\":\"percent\",\"numerator\":36,\"denominator\":522,\"status\":\"confirmed\",\"operator\":\"<=\",\"limit\":8,\"meets_limit\":true}}]",
+    "creative_recommendations_json": "[]",
+    "comparisons_json": "[{\"status\":\"analyzed\",\"comparison_id\":\"ab-test_347\",\"arms\":[\"arm_01\",\"arm_02\"],\"varied\":[\"opening line copy\",\"CTA text\"],\"held_fixed\":[\"audience eligibility\",\"platform and placement\",\"delivery dates\",\"media asset\",\"offer\",\"original body copy\",\"total arm spend\"],\"finding\":\"arm_01 ($476, outcomes=66, primary=7.21, secondary=7.02% (28/399), meets_limit=True); arm_02 ($476, outcomes=150, primary=3.17, secondary=6.8% (35/515), meets_limit=True).\"}]",
+    "evidence_refs_json": "[{\"source_id\":\"case_347\",\"detail\":\"Objective cost_per_outcome on first_completed_eligible_trade_in_estimate; budget $155; cutoff 2026-11-07; secondary invalid_estimate_rate <= 8%.\"},{\"source_id\":\"scope_158\",\"detail\":\"Eligible placement in California. Spend cap $155.\"},{\"source_id\":\"scope_159\",\"detail\":\"Ineligible placement in New York. Spend cap uncapped.\"},{\"source_id\":\"outcome-report_1196\",\"detail\":\"California outcome report for ad_37: 66 (first_completed_eligible_trade_in_estimate).\"},{\"source_id\":\"secondary-report_661\",\"detail\":\"invalid_estimate_rate was 28 of 399 over 3 days.\"},{\"source_id\":\"outcome-report_1198\",\"detail\":\"California outcome report for ad_155: 150 (first_completed_eligible_trade_in_estimate).\"},{\"source_id\":\"secondary-report_662\",\"detail\":\"invalid_estimate_rate was 35 of 515 over 3 days.\"},{\"source_id\":\"delivery_571\",\"detail\":\"ad_155 ran in California on 2026-10-20 and spent $475.92.\"},{\"source_id\":\"outcome-report_1200\",\"detail\":\"New York outcome report for ad_38: 180 (first_completed_eligible_trade_in_estimate).\"},{\"source_id\":\"secondary-report_663\",\"detail\":\"invalid_estimate_rate was 36 of 522 over 3 days.\"},{\"source_id\":\"ab-test_347\",\"detail\":\"Completed comparison ab-test_347 retrieved at cutoff 2026-11-07.\"}]",
+    "rationale": "The data shows the creative edit (added opening line and CTA change) drove a substantial increase in first completed trade‑in estimates while cutting cost per outcome. We can claim this lift for the supported Android‑to‑iPhone 18 Pro trade‑in scenario in California and repeat the edit for other devices and regions to replicate the benefit. Additional A/B tests on new segments would confirm broader applicability."
+  }
+}

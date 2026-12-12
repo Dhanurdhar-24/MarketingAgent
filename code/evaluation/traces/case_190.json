@@ -1,0 +1,99 @@
+{
+  "case_id": "case_190",
+  "campaign_id": "campaign_22",
+  "as_of": "2026-07-26",
+  "decision_deadline": "2026-07-28",
+  "retrieved": {
+    "scope_ids": [
+      "scope_1158",
+      "scope_1159",
+      "scope_1160"
+    ],
+    "delivery_ids": [
+      "delivery_2070",
+      "delivery_2071",
+      "delivery_2068",
+      "delivery_2069"
+    ],
+    "referenced_delivery_ids": [],
+    "ab_test_ids": [],
+    "ad_ids": [
+      "ad_101",
+      "ad_102",
+      "ad_103",
+      "ad_104",
+      "ad_105",
+      "ad_106",
+      "ad_175",
+      "ad_176"
+    ]
+  },
+  "allocation_mode": "efficiency_waterfall",
+  "allocations": [
+    {
+      "ad_variant_id": "ad_102",
+      "scope_id": "scope_1159",
+      "allocation_usd": 135.0,
+      "rationale_note": "Ranked eligible placement (cost_per_outcome=4.33, secondary=4.35% <= 8.0%)."
+    }
+  ],
+  "unallocated_budget_usd": 0.0,
+  "uncertainty_flags": [
+    {
+      "category": "ineligible_scope",
+      "severity": "blocking",
+      "delivery_id": "delivery_2070",
+      "ad_id": "ad_101",
+      "scope_id": "scope_1160",
+      "source_id": "scope_1160",
+      "message": "Scope scope_1160 (Orange County) is marked ineligible.",
+      "settles_before_deadline": null
+    },
+    {
+      "category": "ineligible_scope",
+      "severity": "blocking",
+      "delivery_id": "delivery_2071",
+      "ad_id": "ad_102",
+      "scope_id": "scope_1158",
+      "source_id": "scope_1158",
+      "message": "Scope scope_1158 (Los Angeles) is marked ineligible.",
+      "settles_before_deadline": null
+    },
+    {
+      "category": "unavailable_metric",
+      "severity": "blocking",
+      "delivery_id": "delivery_2071",
+      "ad_id": "ad_102",
+      "scope_id": "scope_1158",
+      "source_id": "delivery_2071",
+      "message": "Primary metric is unavailable for ad_102 in scope_1158.",
+      "settles_before_deadline": null
+    },
+    {
+      "category": "unavailable_metric",
+      "severity": "blocking",
+      "delivery_id": "delivery_2071",
+      "ad_id": "ad_102",
+      "scope_id": "scope_1158",
+      "source_id": "delivery_2071",
+      "message": "Secondary metric paid_pickup_cancellation_rate is unavailable for ad_102.",
+      "settles_before_deadline": null
+    }
+  ],
+  "llm": {
+    "used_llm": true,
+    "model_used": "openai/gpt-oss-20b",
+    "prompt_tokens": 1398,
+    "completion_tokens": 573
+  },
+  "output_row": {
+    "case_id": "case_190",
+    "allocations_json": "[{\"ad_variant_id\":\"ad_102\",\"scope\":{\"scope_id\":\"scope_1159\"},\"allocation_usd\":135}]",
+    "unallocated_budget_usd": 0,
+    "decision_metrics_json": "[{\"ad_variant_id\":\"ad_101\",\"scope\":{\"scope_id\":\"scope_1160\"},\"spend_usd\":774.72,\"qualifying_outcomes\":232,\"primary\":{\"name\":\"cost_per_outcome\",\"value\":3.34,\"unit\":\"USD\",\"status\":\"confirmed\"},\"secondary\":{\"name\":\"paid_pickup_cancellation_rate\",\"value\":5.05,\"unit\":\"percent\",\"numerator\":25,\"denominator\":495,\"status\":\"confirmed\",\"operator\":\"<=\",\"limit\":8,\"meets_limit\":true}},{\"ad_variant_id\":\"ad_102\",\"scope\":{\"scope_id\":\"scope_1158\"},\"spend_usd\":621.28,\"qualifying_outcomes\":null,\"primary\":{\"name\":\"cost_per_outcome\",\"value\":null,\"unit\":\"USD\",\"status\":\"unavailable\"},\"secondary\":{\"name\":\"paid_pickup_cancellation_rate\",\"value\":null,\"unit\":\"percent\",\"numerator\":null,\"denominator\":0,\"status\":\"unavailable\",\"operator\":\"<=\",\"limit\":8,\"meets_limit\":null}},{\"ad_variant_id\":\"ad_102\",\"scope\":{\"scope_id\":\"scope_1159\"},\"spend_usd\":657.76,\"qualifying_outcomes\":152,\"primary\":{\"name\":\"cost_per_outcome\",\"value\":4.33,\"unit\":\"USD\",\"status\":\"confirmed\"},\"secondary\":{\"name\":\"paid_pickup_cancellation_rate\",\"value\":4.35,\"unit\":\"percent\",\"numerator\":10,\"denominator\":230,\"status\":\"confirmed\",\"operator\":\"<=\",\"limit\":8,\"meets_limit\":true}},{\"ad_variant_id\":\"ad_101\",\"scope\":{\"scope_id\":\"scope_1159\"},\"spend_usd\":657.76,\"qualifying_outcomes\":120,\"primary\":{\"name\":\"cost_per_outcome\",\"value\":5.48,\"unit\":\"USD\",\"status\":\"confirmed\"},\"secondary\":{\"name\":\"paid_pickup_cancellation_rate\",\"value\":5.56,\"unit\":\"percent\",\"numerator\":24,\"denominator\":432,\"status\":\"confirmed\",\"operator\":\"<=\",\"limit\":8,\"meets_limit\":true}}]",
+    "creative_recommendations_json": "[]",
+    "comparisons_json": "[]",
+    "evidence_refs_json": "[{\"source_id\":\"case_190\",\"detail\":\"Objective cost_per_outcome on fulfilled_paid_featured_tiramisu_drink_order; budget $135; cutoff 2026-07-26; secondary paid_pickup_cancellation_rate <= 8%.\"},{\"source_id\":\"scope_1158\",\"detail\":\"Ineligible placement in Los Angeles. Spend cap uncapped.\"},{\"source_id\":\"scope_1159\",\"detail\":\"Eligible placement in Los Angeles. Spend cap $135.\"},{\"source_id\":\"scope_1160\",\"detail\":\"Ineligible placement in Orange County. Spend cap uncapped.\"},{\"source_id\":\"outcome-report_4350\",\"detail\":\"Orange County outcome report for ad_101: 232 (fulfilled_paid_featured_tiramisu_drink_order).\"},{\"source_id\":\"secondary-report_2124\",\"detail\":\"paid_pickup_cancellation_rate was 25 of 495 over 3 days.\"},{\"source_id\":\"outcome-report_4346\",\"detail\":\"Los Angeles outcome report for ad_102: 152 (fulfilled_paid_featured_tiramisu_drink_order).\"},{\"source_id\":\"secondary-report_2122\",\"detail\":\"paid_pickup_cancellation_rate was 10 of 230 over 3 days.\"},{\"source_id\":\"delivery_2068\",\"detail\":\"ad_102 ran in Los Angeles on 2026-07-15 and spent $657.76.\"},{\"source_id\":\"outcome-report_4348\",\"detail\":\"Los Angeles outcome report for ad_101: 120 (fulfilled_paid_featured_tiramisu_drink_order).\"},{\"source_id\":\"secondary-report_2123\",\"detail\":\"paid_pickup_cancellation_rate was 24 of 432 over 3 days.\"}]",
+    "rationale": "The only available paid‑order data for fulfilled featured‑drink orders comes from delivery_2068 (scope_1159) and delivery_2069 (scope_1159), both in Los Angeles. Using Gong Cha Vietnam (delivery_2071) as a target is not supported because its spend and outcome data are unavailable (p_st=\"unavailable\"). Therefore, the next creative test should focus on the existing Los Angeles scope_1159 data, using the current ad_102 creative. A peer creative that could inspire a new variant is ad_105, which showcases a mint‑themed trio of drinks; the detail that motivates this idea is the “Three mint‑green beverages arranged on a light blue surface” description. This suggests a fresh, color‑driven concept that could boost engagement while staying within the $135 budget and the 8 % cancellation constraint."
+  }
+}

@@ -1,0 +1,63 @@
+{
+  "case_id": "case_320",
+  "campaign_id": "campaign_25",
+  "as_of": "2026-07-14",
+  "decision_deadline": "2026-07-17",
+  "retrieved": {
+    "scope_ids": [
+      "scope_1407",
+      "scope_1408"
+    ],
+    "delivery_ids": [
+      "delivery_2410",
+      "delivery_2411",
+      "delivery_2412"
+    ],
+    "referenced_delivery_ids": [],
+    "ab_test_ids": [],
+    "ad_ids": [
+      "ad_117",
+      "ad_118",
+      "ad_119",
+      "ad_120",
+      "ad_121",
+      "ad_122",
+      "ad_181",
+      "ad_200",
+      "ad_201"
+    ]
+  },
+  "allocation_mode": "efficiency_waterfall",
+  "allocations": [
+    {
+      "ad_variant_id": "ad_117",
+      "scope_id": "scope_1407",
+      "allocation_usd": 55.0,
+      "rationale_note": "Ranked eligible placement (cost_per_outcome=3.18, secondary=6.45% <= 10.0%)."
+    },
+    {
+      "ad_variant_id": "ad_118",
+      "scope_id": "scope_1408",
+      "allocation_usd": 85.0,
+      "rationale_note": "Ranked eligible placement (cost_per_outcome=4.66, secondary=6.67% <= 10.0%)."
+    }
+  ],
+  "unallocated_budget_usd": 10.0,
+  "uncertainty_flags": [],
+  "llm": {
+    "used_llm": true,
+    "model_used": "openai/gpt-oss-20b",
+    "prompt_tokens": 1424,
+    "completion_tokens": 498
+  },
+  "output_row": {
+    "case_id": "case_320",
+    "allocations_json": "[{\"ad_variant_id\":\"ad_117\",\"scope\":{\"scope_id\":\"scope_1407\"},\"allocation_usd\":55},{\"ad_variant_id\":\"ad_118\",\"scope\":{\"scope_id\":\"scope_1408\"},\"allocation_usd\":85}]",
+    "unallocated_budget_usd": 10,
+    "decision_metrics_json": "[{\"ad_variant_id\":\"ad_117\",\"scope\":{\"scope_id\":\"scope_1407\"},\"spend_usd\":349.35,\"qualifying_outcomes\":110,\"primary\":{\"name\":\"cost_per_outcome\",\"value\":3.18,\"unit\":\"USD\",\"status\":\"confirmed\"},\"secondary\":{\"name\":\"eligible_soundgear_clips_return_rate\",\"value\":6.45,\"unit\":\"percent\",\"numerator\":10,\"denominator\":155,\"status\":\"confirmed\",\"operator\":\"<=\",\"limit\":10,\"meets_limit\":true}},{\"ad_variant_id\":\"ad_118\",\"scope\":{\"scope_id\":\"scope_1408\"},\"spend_usd\":349.35,\"qualifying_outcomes\":75,\"primary\":{\"name\":\"cost_per_outcome\",\"value\":4.66,\"unit\":\"USD\",\"status\":\"confirmed\"},\"secondary\":{\"name\":\"eligible_soundgear_clips_return_rate\",\"value\":6.67,\"unit\":\"percent\",\"numerator\":15,\"denominator\":225,\"status\":\"confirmed\",\"operator\":\"<=\",\"limit\":10,\"meets_limit\":true}},{\"ad_variant_id\":\"ad_121\",\"scope\":{\"scope_id\":\"scope_1407\"},\"spend_usd\":349.35,\"qualifying_outcomes\":150,\"primary\":{\"name\":\"cost_per_outcome\",\"value\":2.33,\"unit\":\"USD\",\"status\":\"confirmed\"},\"secondary\":{\"name\":\"eligible_soundgear_clips_return_rate\",\"value\":14.94,\"unit\":\"percent\",\"numerator\":65,\"denominator\":435,\"status\":\"confirmed\",\"operator\":\"<=\",\"limit\":10,\"meets_limit\":false}}]",
+    "creative_recommendations_json": "[]",
+    "comparisons_json": "[{\"status\":\"proposed\",\"comparison_id\":null,\"arms\":[\"{'ad': 'ad_117', 'sc': 'scope_1407'}\",\"{'ad': 'ad_119', 'sc': 'scope_1407'}\"],\"varied\":[\"first shot ear fit\"],\"held_fixed\":[\"use case description\"],\"decision_rule\":\"Allocate spend to the arm with lower cost_per_outcome while keeping return rate <=10%\",\"estimated_cost_usd\":150.0,\"available_for_test_usd\":150.0,\"fits_budget\":true,\"fits_deadline\":true}]",
+    "evidence_refs_json": "[{\"source_id\":\"case_320\",\"detail\":\"Objective cost_per_outcome on retained_eligible_soundgear_clips_order; budget $150; cutoff 2026-07-14; secondary eligible_soundgear_clips_return_rate <= 10%.\"},{\"source_id\":\"scope_1407\",\"detail\":\"Eligible placement in California. Spend cap uncapped.\"},{\"source_id\":\"scope_1408\",\"detail\":\"Eligible placement in Florida. Spend cap $130.\"},{\"source_id\":\"outcome-report_5056\",\"detail\":\"California outcome report for ad_117: 110 (retained_eligible_soundgear_clips_order).\"},{\"source_id\":\"secondary-report_2421\",\"detail\":\"eligible_soundgear_clips_return_rate was 10 of 155 over 7 days.\"},{\"source_id\":\"ad-limit_538\",\"detail\":\"Ad limit $55: Current signed spend clearance for this placement.\"},{\"source_id\":\"delivery_2410\",\"detail\":\"ad_117 ran in California on 2026-07-03 and spent $349.35.\"},{\"source_id\":\"outcome-report_5058\",\"detail\":\"Florida outcome report for ad_118: 75 (retained_eligible_soundgear_clips_order).\"},{\"source_id\":\"secondary-report_2422\",\"detail\":\"eligible_soundgear_clips_return_rate was 15 of 225 over 7 days.\"},{\"source_id\":\"ad-limit_539\",\"detail\":\"Ad limit $85: Current signed spend clearance for this placement.\"},{\"source_id\":\"delivery_2411\",\"detail\":\"ad_118 ran in Florida on 2026-07-03 and spent $349.35.\"},{\"source_id\":\"outcome-report_5060\",\"detail\":\"California outcome report for ad_121: 150 (retained_eligible_soundgear_clips_order).\"},{\"source_id\":\"secondary-report_2423\",\"detail\":\"eligible_soundgear_clips_return_rate was 65 of 435 over 7 days.\"}]",
+    "rationale": "The current rollout splits the $150 budget as 55 to California (ad_117) and 85 to Florida (ad_118). The draft creative question asks whether showing the ear fit in the first shot, while keeping the use case fixed, improves performance. No existing A/B test addresses this, so a new comparison between the current ad_117 and the peer ad_119 (which shows the ear fit) is recommended. The test will run within the remaining budget and deadline, and will be evaluated on cost_per_outcome with the return‑rate constraint of ≤10%."
+  }
+}

@@ -1,0 +1,59 @@
+{
+  "case_id": "case_526",
+  "campaign_id": "campaign_21",
+  "as_of": "2026-10-15",
+  "decision_deadline": "2026-10-19",
+  "retrieved": {
+    "scope_ids": [
+      "scope_990",
+      "scope_991"
+    ],
+    "delivery_ids": [
+      "delivery_1821",
+      "delivery_1822",
+      "delivery_1823"
+    ],
+    "referenced_delivery_ids": [],
+    "ab_test_ids": [],
+    "ad_ids": [
+      "ad_100",
+      "ad_174",
+      "ad_97",
+      "ad_98",
+      "ad_99"
+    ]
+  },
+  "allocation_mode": "efficiency_waterfall",
+  "allocations": [
+    {
+      "ad_variant_id": "ad_97",
+      "scope_id": "scope_990",
+      "allocation_usd": 65.0,
+      "rationale_note": "Ranked eligible placement (cost_per_outcome=5.87, secondary=5.88% <= 10.0%)."
+    },
+    {
+      "ad_variant_id": "ad_98",
+      "scope_id": "scope_991",
+      "allocation_usd": 35.0,
+      "rationale_note": "Ranked eligible placement (cost_per_outcome=17.46, secondary=6.25% <= 10.0%)."
+    }
+  ],
+  "unallocated_budget_usd": 30.0,
+  "uncertainty_flags": [],
+  "llm": {
+    "used_llm": false,
+    "model_used": null,
+    "prompt_tokens": 0,
+    "completion_tokens": 0
+  },
+  "output_row": {
+    "case_id": "case_526",
+    "allocations_json": "[{\"ad_variant_id\":\"ad_97\",\"scope\":{\"scope_id\":\"scope_990\"},\"allocation_usd\":65},{\"ad_variant_id\":\"ad_98\",\"scope\":{\"scope_id\":\"scope_991\"},\"allocation_usd\":35}]",
+    "unallocated_budget_usd": 30,
+    "decision_metrics_json": "[{\"ad_variant_id\":\"ad_98\",\"scope\":{\"scope_id\":\"scope_990\"},\"spend_usd\":903.87,\"qualifying_outcomes\":88,\"primary\":{\"name\":\"cost_per_outcome\",\"value\":10.27,\"unit\":\"USD\",\"status\":\"confirmed\"},\"secondary\":{\"name\":\"seven_day_uninstall_rate\",\"value\":7.91,\"unit\":\"percent\",\"numerator\":66,\"denominator\":834,\"status\":\"confirmed\",\"operator\":\"<=\",\"limit\":10,\"meets_limit\":true}},{\"ad_variant_id\":\"ad_97\",\"scope\":{\"scope_id\":\"scope_990\"},\"spend_usd\":903.87,\"qualifying_outcomes\":154,\"primary\":{\"name\":\"cost_per_outcome\",\"value\":5.87,\"unit\":\"USD\",\"status\":\"confirmed\"},\"secondary\":{\"name\":\"seven_day_uninstall_rate\",\"value\":5.88,\"unit\":\"percent\",\"numerator\":33,\"denominator\":561,\"status\":\"confirmed\",\"operator\":\"<=\",\"limit\":10,\"meets_limit\":true}},{\"ad_variant_id\":\"ad_98\",\"scope\":{\"scope_id\":\"scope_991\"},\"spend_usd\":960.41,\"qualifying_outcomes\":55,\"primary\":{\"name\":\"cost_per_outcome\",\"value\":17.46,\"unit\":\"USD\",\"status\":\"confirmed\"},\"secondary\":{\"name\":\"seven_day_uninstall_rate\",\"value\":6.25,\"unit\":\"percent\",\"numerator\":22,\"denominator\":352,\"status\":\"confirmed\",\"operator\":\"<=\",\"limit\":10,\"meets_limit\":true}}]",
+    "creative_recommendations_json": "[]",
+    "comparisons_json": "[]",
+    "evidence_refs_json": "[{\"source_id\":\"case_526\",\"detail\":\"Objective cost_per_outcome on fulfilled_first_app_order_from_new_install; budget $130; cutoff 2026-10-15; secondary seven_day_uninstall_rate <= 10%.\"},{\"source_id\":\"scope_990\",\"detail\":\"Eligible placement in Colorado. Spend cap $65.\"},{\"source_id\":\"scope_991\",\"detail\":\"Eligible placement in Texas. Spend cap $35.\"},{\"source_id\":\"outcome-report_3826\",\"detail\":\"Colorado outcome report for ad_98: 88 (fulfilled_first_app_order_from_new_install).\"},{\"source_id\":\"secondary-report_1890\",\"detail\":\"seven_day_uninstall_rate was 66 of 834 over 7 days.\"},{\"source_id\":\"ad-limit_406\",\"detail\":\"Ad limit $65: Placement approval for this variant and segment.\"},{\"source_id\":\"outcome-report_3828\",\"detail\":\"Colorado outcome report for ad_97: 154 (fulfilled_first_app_order_from_new_install).\"},{\"source_id\":\"secondary-report_1891\",\"detail\":\"seven_day_uninstall_rate was 33 of 561 over 7 days.\"},{\"source_id\":\"ad-limit_407\",\"detail\":\"Ad limit $65: Placement approval for this variant and segment.\"},{\"source_id\":\"delivery_1822\",\"detail\":\"ad_97 ran in Colorado on 2026-09-17 and spent $903.87.\"},{\"source_id\":\"outcome-report_3830\",\"detail\":\"Texas outcome report for ad_98: 55 (fulfilled_first_app_order_from_new_install).\"},{\"source_id\":\"secondary-report_1892\",\"detail\":\"seven_day_uninstall_rate was 22 of 352 over 7 days.\"},{\"source_id\":\"delivery_1823\",\"detail\":\"ad_98 ran in Texas on 2026-09-17 and spent $960.41.\"}]",
+    "rationale": "Allocated budget to eligible passing placements: ad_97 in scope_990 ($65), ad_98 in scope_991 ($35). Left $30 unallocated due to caps or unconfirmed evidence."
+  }
+}

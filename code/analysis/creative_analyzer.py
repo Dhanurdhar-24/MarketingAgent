@@ -8,6 +8,7 @@ import re
 import shutil
 import subprocess
 import tempfile
+import time
 from dataclasses import asdict, dataclass
 from pathlib import Path
 from typing import Any, Literal, Optional, Protocol
@@ -17,6 +18,7 @@ import httpx
 from config import AppConfig
 from ingestion.file_registry import MediaAsset
 from retrieval.creative_retriever import CreativeAssetBundle, RetrievedCreatives
+from utils.helpers import parse_rate_limit_reset
 from utils.logging_config import get_logger
 
 from .comparison_engine import ComparisonEngine, VideoSegmentInsight
@@ -56,14 +58,16 @@ class GroqVisionClient:
     def __init__(
         self,
         api_key: str,
-        model: str = "meta-llama/llama-4-scout-17b-16e-instruct",
+        model: str = "qwen/qwen3.8-27b",
         timeout_seconds: float = 45.0,
+        max_retries: int = 6,
     ) -> None:
         if not api_key:
             raise ValueError("Groq API key must be non-empty")
         self._api_key = api_key
         self._model = model
         self._timeout = timeout_seconds
+        self._max_retries = max_retries
 
     @property
     def model(self) -> str:
@@ -99,20 +103,55 @@ class GroqVisionClient:
             "Authorization": f"Bearer {self._api_key}",
             "Content-Type": "application/json",
         }
-        with httpx.Client(timeout=self._timeout) as client:
-            resp = client.post(self.API_URL, json=payload, headers=headers)
-            resp.raise_for_status()
-            data = resp.json()
+        last_exc: Optional[Exception] = None
+        for attempt in range(self._max_retries):
+            try:
+                with httpx.Client(timeout=self._timeout) as client:
+                    resp = client.post(self.API_URL, json=payload, headers=headers)
+                    if resp.status_code in (429, 500, 502, 503, 504):
+                        body_lower = resp.text.lower()
+                        if resp.status_code == 429 and (
+                            "tokens per day" in body_lower or "tpd" in body_lower
+                        ):
+                            raise RuntimeError(f"Groq Vision daily quota (TPD) reached: {resp.text[:200]}")
+                        retry_after = float(resp.headers.get("retry-after", 0.0))
+                        reset_wait = parse_rate_limit_reset(
+                            resp.headers.get("x-ratelimit-reset-tokens"),
+                            default_seconds=2.0 * (attempt + 1),
+                        )
+                        wait_s = min(max(retry_after, reset_wait, 1.5), 30.0)
+                        logger.warning(
+                            "Groq Vision HTTP %d on attempt %d; waiting %.1fs",
+                            resp.status_code,
+                            attempt + 1,
+                            wait_s,
+                        )
+                        time.sleep(wait_s)
+                        continue
+                    resp.raise_for_status()
+                    data = resp.json()
+                    rem_tok = resp.headers.get("x-ratelimit-remaining-tokens")
+                    if rem_tok is not None and int(rem_tok) < 1500:
+                        pace_s = parse_rate_limit_reset(
+                            resp.headers.get("x-ratelimit-reset-tokens"),
+                            default_seconds=3.0,
+                        )
+                        time.sleep(min(pace_s + 0.3, 20.0))
+                    choices = data.get("choices") or []
+                    text = choices[0]["message"]["content"].strip() if choices else ""
+                    usage = data.get("usage") or {}
+                    return VisionCallResult(
+                        summary_text=text,
+                        model=data.get("model", self._model),
+                        prompt_tokens=int(usage.get("prompt_tokens", 0)),
+                        completion_tokens=int(usage.get("completion_tokens", 0)),
+                    )
+            except (httpx.HTTPError, ValueError) as exc:
+                last_exc = exc
+                if attempt + 1 < self._max_retries:
+                    time.sleep(1.5 * (attempt + 1))
 
-        choices = data.get("choices") or []
-        text = choices[0]["message"]["content"].strip() if choices else ""
-        usage = data.get("usage") or {}
-        return VisionCallResult(
-            summary_text=text,
-            model=data.get("model", self._model),
-            prompt_tokens=int(usage.get("prompt_tokens", 0)),
-            completion_tokens=int(usage.get("completion_tokens", 0)),
-        )
+        raise RuntimeError(f"Groq Vision API call failed after {self._max_retries} attempts: {last_exc}")
 
 
 @dataclass(frozen=True)
@@ -159,6 +198,7 @@ class CreativeAnalyzer:
         self.total_vision_calls = 0
         self.total_prompt_tokens = 0
         self.total_completion_tokens = 0
+        self._vision_quota_exhausted = False
 
     @classmethod
     def from_config(
@@ -250,7 +290,8 @@ class CreativeAnalyzer:
             )
 
         media_types = tuple(dict.fromkeys(m.media_type for m in media_assets))
-        cached = self._cache.get(ad_id)
+        media_key = "|".join(m.relative_path for m in media_assets)
+        cached = self._cache.get(media_key) or self._cache.get(ad_id)
         if cached and cached.get("status") == "inspected":
             return MediaVisualSummary(
                 ad_id=ad_id,
@@ -260,7 +301,12 @@ class CreativeAnalyzer:
                 model=cached.get("model"),
             )
 
-        if not inspect_media or not self._enable_vision or self._vision_client is None:
+        if (
+            not inspect_media
+            or not self._enable_vision
+            or self._vision_client is None
+            or self._vision_quota_exhausted
+        ):
             return MediaVisualSummary(
                 ad_id=ad_id,
                 status="not_inspected",
@@ -297,10 +343,14 @@ class CreativeAnalyzer:
                     visual_description=res.summary_text,
                     model=res.model,
                 )
+                self._cache[media_key] = asdict(summary)
                 self._cache[ad_id] = asdict(summary)
                 self._save_cache()
                 return summary
         except Exception as exc:  # noqa: BLE001
+            err_str = str(exc)
+            if "daily quota" in err_str.lower() or "tokens per day" in err_str.lower():
+                self._vision_quota_exhausted = True
             logger.warning("Vision inspection failed for %s: %s", ad_id, exc)
             return MediaVisualSummary(
                 ad_id=ad_id,
@@ -381,18 +431,44 @@ def _prepare_images_for_vision(
     segment_insights: list[VideoSegmentInsight],
     tmp_dir: Path,
 ) -> list[Path]:
-    """Collect image assets directly or extract keyframes from video assets via ffmpeg."""
+    """Collect downscaled image assets or extract keyframes from video assets via ffmpeg."""
     images: list[Path] = []
     for asset in media_assets:
         if not asset.exists:
             continue
         if asset.media_type == "image":
-            images.append(asset.absolute_path)
+            images.append(_downscale_image(asset.absolute_path, tmp_dir))
         elif asset.media_type == "video":
             images.extend(_extract_video_keyframes(asset.absolute_path, segment_insights, tmp_dir))
-        if len(images) >= 5:
+        if len(images) >= 4:
             break
-    return images[:5]
+    return images[:4]
+
+
+def _downscale_image(image_path: Path, tmp_dir: Path) -> Path:
+    """Resize large images to max 512px width via ffmpeg to keep vision token usage low."""
+    ffmpeg_bin = shutil.which("ffmpeg")
+    if not ffmpeg_bin:
+        return image_path
+    out_img = tmp_dir / f"{image_path.stem}_512.jpg"
+    proc = subprocess.run(
+        [
+            ffmpeg_bin,
+            "-y",
+            "-i",
+            str(image_path),
+            "-vf",
+            "scale='min(512,iw)':-2",
+            "-q:v",
+            "4",
+            str(out_img),
+        ],
+        capture_output=True,
+        check=False,
+    )
+    if proc.returncode == 0 and out_img.is_file() and out_img.stat().st_size > 0:
+        return out_img
+    return image_path
 
 
 def _extract_video_keyframes(
@@ -404,14 +480,14 @@ def _extract_video_keyframes(
     if not ffmpeg_bin:
         return []
 
-    # Align keyframes to segment midpoints when available, else sample 0.5s, 2.5s, 5.0s, 8.0s
+    # Align up to 3 keyframes to segment midpoints when available, else sample 0.5s, 3.5s, 7.0s
     timestamps_sec: list[float] = []
     if segment_insights:
-        for seg in segment_insights[:4]:
+        for seg in segment_insights[:3]:
             mid = (seg.segment_start_ms + seg.segment_end_ms) / 2000.0
             timestamps_sec.append(round(mid, 2))
     else:
-        timestamps_sec = [0.5, 2.5, 5.0, 8.0]
+        timestamps_sec = [0.5, 3.5, 7.0]
 
     extracted: list[Path] = []
     for idx, ts in enumerate(timestamps_sec):
@@ -425,8 +501,10 @@ def _extract_video_keyframes(
             str(video_path),
             "-frames:v",
             "1",
+            "-vf",
+            "scale=512:-2",
             "-q:v",
-            "3",
+            "4",
             str(out_img),
         ]
         proc = subprocess.run(cmd, capture_output=True, check=False)

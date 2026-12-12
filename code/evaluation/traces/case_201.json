@@ -1,0 +1,62 @@
+{
+  "case_id": "case_201",
+  "campaign_id": "campaign_09",
+  "as_of": "2026-03-25",
+  "decision_deadline": "2026-03-28",
+  "retrieved": {
+    "scope_ids": [
+      "scope_760",
+      "scope_761"
+    ],
+    "delivery_ids": [
+      "delivery_1476",
+      "delivery_1477",
+      "delivery_1478"
+    ],
+    "referenced_delivery_ids": [],
+    "ab_test_ids": [],
+    "ad_ids": [
+      "ad_156",
+      "ad_194",
+      "ad_195",
+      "ad_41",
+      "ad_42",
+      "ad_43",
+      "ad_44",
+      "ad_45"
+    ]
+  },
+  "allocation_mode": "efficiency_waterfall",
+  "allocations": [
+    {
+      "ad_variant_id": "ad_41",
+      "scope_id": "scope_760",
+      "allocation_usd": 80.0,
+      "rationale_note": "Ranked eligible placement (cost_per_outcome=5.55, secondary=7.06% <= 10.0%)."
+    },
+    {
+      "ad_variant_id": "ad_42",
+      "scope_id": "scope_761",
+      "allocation_usd": 35.0,
+      "rationale_note": "Ranked eligible placement (cost_per_outcome=16.5, secondary=7.25% <= 10.0%)."
+    }
+  ],
+  "unallocated_budget_usd": 45.0,
+  "uncertainty_flags": [],
+  "llm": {
+    "used_llm": true,
+    "model_used": "openai/gpt-oss-20b",
+    "prompt_tokens": 1280,
+    "completion_tokens": 530
+  },
+  "output_row": {
+    "case_id": "case_201",
+    "allocations_json": "[{\"ad_variant_id\":\"ad_41\",\"scope\":{\"scope_id\":\"scope_760\"},\"allocation_usd\":80},{\"ad_variant_id\":\"ad_42\",\"scope\":{\"scope_id\":\"scope_761\"},\"allocation_usd\":35}]",
+    "unallocated_budget_usd": 45,
+    "decision_metrics_json": "[{\"ad_variant_id\":\"ad_41\",\"scope\":{\"scope_id\":\"scope_760\"},\"spend_usd\":1242.56,\"qualifying_outcomes\":224,\"primary\":{\"name\":\"cost_per_outcome\",\"value\":5.55,\"unit\":\"USD\",\"status\":\"confirmed\"},\"secondary\":{\"name\":\"eligible_fold8_return_rate\",\"value\":7.06,\"unit\":\"percent\",\"numerator\":84,\"denominator\":1190,\"status\":\"confirmed\",\"operator\":\"<=\",\"limit\":10,\"meets_limit\":true}},{\"ad_variant_id\":\"ad_42\",\"scope\":{\"scope_id\":\"scope_760\"},\"spend_usd\":1242.56,\"qualifying_outcomes\":128,\"primary\":{\"name\":\"cost_per_outcome\",\"value\":9.71,\"unit\":\"USD\",\"status\":\"confirmed\"},\"secondary\":{\"name\":\"eligible_fold8_return_rate\",\"value\":6.25,\"unit\":\"percent\",\"numerator\":64,\"denominator\":1024,\"status\":\"confirmed\",\"operator\":\"<=\",\"limit\":10,\"meets_limit\":true}},{\"ad_variant_id\":\"ad_42\",\"scope\":{\"scope_id\":\"scope_761\"},\"spend_usd\":1320.16,\"qualifying_outcomes\":80,\"primary\":{\"name\":\"cost_per_outcome\",\"value\":16.5,\"unit\":\"USD\",\"status\":\"confirmed\"},\"secondary\":{\"name\":\"eligible_fold8_return_rate\",\"value\":7.25,\"unit\":\"percent\",\"numerator\":75,\"denominator\":1035,\"status\":\"confirmed\",\"operator\":\"<=\",\"limit\":10,\"meets_limit\":true}}]",
+    "creative_recommendations_json": "[]",
+    "comparisons_json": "[]",
+    "evidence_refs_json": "[{\"source_id\":\"case_201\",\"detail\":\"Objective cost_per_outcome on retained_eligible_fold8_switcher_order; budget $160; cutoff 2026-03-25; secondary eligible_fold8_return_rate <= 10%.\"},{\"source_id\":\"scope_760\",\"detail\":\"Eligible placement in California. Spend cap $80.\"},{\"source_id\":\"scope_761\",\"detail\":\"Eligible placement in Texas. Spend cap $35.\"},{\"source_id\":\"outcome-report_3105\",\"detail\":\"California outcome report for ad_41: 224 (retained_eligible_fold8_switcher_order).\"},{\"source_id\":\"secondary-report_1545\",\"detail\":\"eligible_fold8_return_rate was 84 of 1190 over 7 days.\"},{\"source_id\":\"ad-limit_208\",\"detail\":\"Ad limit $80: Placement approval for this variant and segment.\"},{\"source_id\":\"delivery_1476\",\"detail\":\"ad_41 ran in California on 2026-03-11 and spent $1242.56.\"},{\"source_id\":\"outcome-report_3107\",\"detail\":\"California outcome report for ad_42: 128 (retained_eligible_fold8_switcher_order).\"},{\"source_id\":\"secondary-report_1546\",\"detail\":\"eligible_fold8_return_rate was 64 of 1024 over 7 days.\"},{\"source_id\":\"ad-limit_209\",\"detail\":\"Ad limit $80: Placement approval for this variant and segment.\"},{\"source_id\":\"outcome-report_3109\",\"detail\":\"Texas outcome report for ad_42: 80 (retained_eligible_fold8_switcher_order).\"},{\"source_id\":\"secondary-report_1547\",\"detail\":\"eligible_fold8_return_rate was 75 of 1035 over 7 days.\"},{\"source_id\":\"delivery_1478\",\"detail\":\"ad_42 ran in Texas on 2026-03-11 and spent $1320.16.\"}]",
+    "rationale": "Ad_41 delivers the lowest cost per retained Fold8 switcher order (USD 5.55) versus Ad_42 (USD 9.71) and meets the eligibility constraint (eligible_fold8_return_rate ≤ 10.0%). The approved allocation for Ad_41 in California (USD 80) fully utilizes the available room in that market. No additional budget can be allocated to other creatives because the scope caps for both markets are already met. If future data shows a lower return rate or higher lift for Ad_42, the plan would shift accordingly."
+  }
+}

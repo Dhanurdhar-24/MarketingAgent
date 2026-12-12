@@ -1,0 +1,61 @@
+{
+  "case_id": "case_165",
+  "campaign_id": "campaign_29",
+  "as_of": "2026-10-06",
+  "decision_deadline": "2026-10-09",
+  "retrieved": {
+    "scope_ids": [
+      "scope_1388",
+      "scope_1389"
+    ],
+    "delivery_ids": [
+      "delivery_2385",
+      "delivery_2386"
+    ],
+    "referenced_delivery_ids": [],
+    "ab_test_ids": [],
+    "ad_ids": [
+      "ad_135",
+      "ad_136",
+      "ad_137",
+      "ad_138",
+      "ad_185",
+      "ad_186",
+      "ad_206",
+      "ad_207"
+    ]
+  },
+  "allocation_mode": "efficiency_waterfall",
+  "allocations": [
+    {
+      "ad_variant_id": "ad_135",
+      "scope_id": "scope_1388",
+      "allocation_usd": 72.0,
+      "rationale_note": "Ranked eligible placement (cost_per_outcome=4.56, secondary=9.09% <= 12.0%)."
+    },
+    {
+      "ad_variant_id": "ad_136",
+      "scope_id": "scope_1389",
+      "allocation_usd": 53.0,
+      "rationale_note": "Ranked eligible placement (cost_per_outcome=7.3, secondary=10.47% <= 12.0%)."
+    }
+  ],
+  "unallocated_budget_usd": 0.0,
+  "uncertainty_flags": [],
+  "llm": {
+    "used_llm": true,
+    "model_used": "openai/gpt-oss-120b",
+    "prompt_tokens": 971,
+    "completion_tokens": 514
+  },
+  "output_row": {
+    "case_id": "case_165",
+    "allocations_json": "[{\"ad_variant_id\":\"ad_135\",\"scope\":{\"scope_id\":\"scope_1388\"},\"allocation_usd\":72},{\"ad_variant_id\":\"ad_136\",\"scope\":{\"scope_id\":\"scope_1389\"},\"allocation_usd\":53}]",
+    "unallocated_budget_usd": 0,
+    "decision_metrics_json": "[{\"ad_variant_id\":\"ad_135\",\"scope\":{\"scope_id\":\"scope_1388\"},\"spend_usd\":438.06,\"qualifying_outcomes\":96,\"primary\":{\"name\":\"cost_per_outcome\",\"value\":4.56,\"unit\":\"USD\",\"status\":\"confirmed\"},\"secondary\":{\"name\":\"first_exercise_test_failure_rate\",\"value\":9.09,\"unit\":\"percent\",\"numerator\":46,\"denominator\":506,\"status\":\"confirmed\",\"operator\":\"<=\",\"limit\":12,\"meets_limit\":true}},{\"ad_variant_id\":\"ad_136\",\"scope\":{\"scope_id\":\"scope_1389\"},\"spend_usd\":438.06,\"qualifying_outcomes\":60,\"primary\":{\"name\":\"cost_per_outcome\",\"value\":7.3,\"unit\":\"USD\",\"status\":\"confirmed\"},\"secondary\":{\"name\":\"first_exercise_test_failure_rate\",\"value\":10.47,\"unit\":\"percent\",\"numerator\":27,\"denominator\":258,\"status\":\"confirmed\",\"operator\":\"<=\",\"limit\":12,\"meets_limit\":true}}]",
+    "creative_recommendations_json": "[]",
+    "comparisons_json": "[{\"status\":\"proposed\",\"comparison_id\":null,\"arms\":[\"{'ad': 'ad_136', 'copy': 'Try Cursor on the starter repository. Check that the assigned change passes the exercise tests before submitting your first review.'}\",\"{'ad': 'ad_136_variant', 'copy': 'Try Cursor on the starter repository. See the passing test result before previewing the demo, then submit your first review.'}\"],\"varied\":[\"copy\"],\"held_fixed\":[\"ad\",\"cta\"],\"decision_rule\":\"Declare win if variant lifts cost_per_outcome by ≥5% with p‑value ≤0.05.\",\"estimated_cost_usd\":125.0,\"available_for_test_usd\":0.0,\"fits_budget\":false,\"fits_deadline\":true}]",
+    "evidence_refs_json": "[{\"source_id\":\"case_165\",\"detail\":\"Objective cost_per_outcome on first_submitted_review_of_passing_agent_change; budget $125; cutoff 2026-10-06; secondary first_exercise_test_failure_rate <= 12%.\"},{\"source_id\":\"scope_1388\",\"detail\":\"Eligible placement in Northeast. Spend cap $125.\"},{\"source_id\":\"scope_1389\",\"detail\":\"Eligible placement in West Coast. Spend cap $125.\"},{\"source_id\":\"outcome-report_5006\",\"detail\":\"Northeast outcome report for ad_135: 96 (first_submitted_review_of_passing_agent_change).\"},{\"source_id\":\"secondary-report_2396\",\"detail\":\"first_exercise_test_failure_rate was 46 of 506 over 3 days.\"},{\"source_id\":\"ad-limit_502\",\"detail\":\"Ad limit $72: Current signed spend clearance for this placement.\"},{\"source_id\":\"delivery_2385\",\"detail\":\"ad_135 ran in Northeast on 2026-08-26 and spent $438.06.\"},{\"source_id\":\"outcome-report_5008\",\"detail\":\"West Coast outcome report for ad_136: 60 (first_submitted_review_of_passing_agent_change).\"},{\"source_id\":\"secondary-report_2397\",\"detail\":\"first_exercise_test_failure_rate was 27 of 258 over 3 days.\"},{\"source_id\":\"ad-limit_503\",\"detail\":\"Ad limit $53: Current signed spend clearance for this placement.\"},{\"source_id\":\"delivery_2386\",\"detail\":\"ad_136 ran in West Coast on 2026-08-26 and spent $438.06.\"}]",
+    "rationale": "The $125 budget is already fully allocated to ad_135 and ad_136, leaving no unallocated funds for a new test, so the proposed comparison exceeds current budget. The test would directly answer the creative question about showing a passing test result before the demo preview. Additional budget or reallocation would be needed to execute the test before the 2026-10-09 deadline."
+  }
+}

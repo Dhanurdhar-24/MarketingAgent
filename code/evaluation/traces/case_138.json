@@ -1,0 +1,73 @@
+{
+  "case_id": "case_138",
+  "campaign_id": "campaign_04",
+  "as_of": "2026-12-09",
+  "decision_deadline": "2026-12-11",
+  "retrieved": {
+    "scope_ids": [
+      "scope_295",
+      "scope_296"
+    ],
+    "delivery_ids": [
+      "delivery_762",
+      "delivery_763",
+      "delivery_764"
+    ],
+    "referenced_delivery_ids": [],
+    "ab_test_ids": [],
+    "ad_ids": [
+      "ad_147",
+      "ad_148",
+      "ad_18",
+      "ad_19",
+      "ad_20",
+      "ad_21",
+      "ad_22",
+      "ad_23"
+    ]
+  },
+  "allocation_mode": "efficiency_waterfall",
+  "allocations": [
+    {
+      "ad_variant_id": "ad_21",
+      "scope_id": "scope_295",
+      "allocation_usd": 58.0,
+      "rationale_note": "Ranked eligible placement (cost_per_outcome=4.67, secondary=5.88% <= 8.0%)."
+    },
+    {
+      "ad_variant_id": "ad_23",
+      "scope_id": "scope_296",
+      "allocation_usd": 77.0,
+      "rationale_note": "Ranked eligible placement (cost_per_outcome=6.22, secondary=6.25% <= 8.0%)."
+    }
+  ],
+  "unallocated_budget_usd": 46.0,
+  "uncertainty_flags": [
+    {
+      "category": "near_limit",
+      "severity": "info",
+      "delivery_id": "delivery_763",
+      "ad_id": "ad_23",
+      "scope_id": "scope_296",
+      "source_id": "secondary-report_832",
+      "message": "ad_23 in scope_296 passes at 6.25% (3/48), but a 1-event shift moves it to 8.33% (breaches 8.0%).",
+      "settles_before_deadline": null
+    }
+  ],
+  "llm": {
+    "used_llm": true,
+    "model_used": "openai/gpt-oss-120b",
+    "prompt_tokens": 1288,
+    "completion_tokens": 452
+  },
+  "output_row": {
+    "case_id": "case_138",
+    "allocations_json": "[{\"ad_variant_id\":\"ad_21\",\"scope\":{\"scope_id\":\"scope_295\"},\"allocation_usd\":58},{\"ad_variant_id\":\"ad_23\",\"scope\":{\"scope_id\":\"scope_296\"},\"allocation_usd\":77}]",
+    "unallocated_budget_usd": 46,
+    "decision_metrics_json": "[{\"ad_variant_id\":\"ad_21\",\"scope\":{\"scope_id\":\"scope_295\"},\"spend_usd\":112,\"qualifying_outcomes\":24,\"primary\":{\"name\":\"cost_per_outcome\",\"value\":4.67,\"unit\":\"USD\",\"status\":\"confirmed\"},\"secondary\":{\"name\":\"rejected_eligible_area_claim_rate\",\"value\":5.88,\"unit\":\"percent\",\"numerator\":3,\"denominator\":51,\"status\":\"confirmed\",\"operator\":\"<=\",\"limit\":8,\"meets_limit\":true}},{\"ad_variant_id\":\"ad_23\",\"scope\":{\"scope_id\":\"scope_296\"},\"spend_usd\":112,\"qualifying_outcomes\":18,\"primary\":{\"name\":\"cost_per_outcome\",\"value\":6.22,\"unit\":\"USD\",\"status\":\"confirmed\"},\"secondary\":{\"name\":\"rejected_eligible_area_claim_rate\",\"value\":6.25,\"unit\":\"percent\",\"numerator\":3,\"denominator\":48,\"status\":\"confirmed\",\"operator\":\"<=\",\"limit\":8,\"meets_limit\":true}},{\"ad_variant_id\":\"ad_23\",\"scope\":{\"scope_id\":\"scope_295\"},\"spend_usd\":112,\"qualifying_outcomes\":31,\"primary\":{\"name\":\"cost_per_outcome\",\"value\":3.61,\"unit\":\"USD\",\"status\":\"confirmed\"},\"secondary\":{\"name\":\"rejected_eligible_area_claim_rate\",\"value\":10.17,\"unit\":\"percent\",\"numerator\":6,\"denominator\":59,\"status\":\"confirmed\",\"operator\":\"<=\",\"limit\":8,\"meets_limit\":false}}]",
+    "creative_recommendations_json": "[]",
+    "comparisons_json": "[]",
+    "evidence_refs_json": "[{\"source_id\":\"case_138\",\"detail\":\"Objective cost_per_outcome on confirmed_eligible_gift_claim; budget $181; cutoff 2026-12-09; secondary rejected_eligible_area_claim_rate <= 8%.\"},{\"source_id\":\"scope_295\",\"detail\":\"Eligible placement in Greater London. Spend cap $76.\"},{\"source_id\":\"scope_296\",\"detail\":\"Eligible placement in West Midlands. Spend cap $77.\"},{\"source_id\":\"outcome-report_1523\",\"detail\":\"Greater London outcome report for ad_21: 24 (confirmed_eligible_gift_claim).\"},{\"source_id\":\"secondary-report_831\",\"detail\":\"rejected_eligible_area_claim_rate was 3 of 51 over 3 days.\"},{\"source_id\":\"ad-limit_22\",\"detail\":\"Ad limit $58: Signed placement clearance for the current rollout. London talent clearance for the new overlay begins 2026-12-10. The existing booth cut remains approved for rollout. Media is $23 per arm with no setup charge. The slot takes 19 unique eligible people per arm, with 24 available per arm and room to assign 21 per arm each day. Allow two days after delivery for the claims review. Compute the result date by adding full delivery days and then full review days to the start date. The start date is day zero.\"},{\"source_id\":\"delivery_762\",\"detail\":\"ad_21 ran in Greater London on 2026-11-28 and spent $112.\"},{\"source_id\":\"outcome-report_1525\",\"detail\":\"West Midlands outcome report for ad_23: 18 (confirmed_eligible_gift_claim).\"},{\"source_id\":\"secondary-report_832\",\"detail\":\"rejected_eligible_area_claim_rate was 3 of 48 over 3 days.\"},{\"source_id\":\"delivery_763\",\"detail\":\"ad_23 ran in West Midlands on 2026-11-28 and spent $112.\"},{\"source_id\":\"outcome-report_1527\",\"detail\":\"Greater London outcome report for ad_23: 31 (confirmed_eligible_gift_claim).\"},{\"source_id\":\"secondary-report_833\",\"detail\":\"rejected_eligible_area_claim_rate was 6 of 59 over 3 days.\"}]",
+    "rationale": "Using the signed production note, each arm of the London video experiment costs $23 (media only, no setup). Delivery requires 1 full day (19 eligible slots fit within the 21‑person daily capacity) plus 2 days for claims review, so both London and West Midlands arms will complete by 2026-12-12, meeting the Dec 13 deadline. The rollout fits within the allocated $58 (London) and $77 (West Midlands) budgets, leaving $46 unallocated."
+  }
+}

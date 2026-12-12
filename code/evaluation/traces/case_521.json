@@ -1,0 +1,77 @@
+{
+  "case_id": "case_521",
+  "campaign_id": "campaign_17",
+  "as_of": "2026-04-26",
+  "decision_deadline": "2026-04-30",
+  "retrieved": {
+    "scope_ids": [
+      "scope_598",
+      "scope_599"
+    ],
+    "delivery_ids": [
+      "delivery_1226",
+      "delivery_1224",
+      "delivery_1225"
+    ],
+    "referenced_delivery_ids": [],
+    "ab_test_ids": [],
+    "ad_ids": [
+      "ad_168",
+      "ad_169",
+      "ad_75",
+      "ad_76",
+      "ad_77",
+      "ad_78",
+      "ad_79",
+      "ad_80"
+    ]
+  },
+  "allocation_mode": "efficiency_waterfall",
+  "allocations": [
+    {
+      "ad_variant_id": "ad_75",
+      "scope_id": "scope_598",
+      "allocation_usd": 155.0,
+      "rationale_note": "Ranked eligible placement (cost_per_outcome=4.4, secondary=18.0% <= 18.0%)."
+    }
+  ],
+  "unallocated_budget_usd": 0.0,
+  "uncertainty_flags": [
+    {
+      "category": "ineligible_scope",
+      "severity": "blocking",
+      "delivery_id": "delivery_1226",
+      "ad_id": "ad_75",
+      "scope_id": "scope_599",
+      "source_id": "scope_599",
+      "message": "Scope scope_599 (West Midlands) is marked ineligible.",
+      "settles_before_deadline": null
+    },
+    {
+      "category": "near_limit",
+      "severity": "info",
+      "delivery_id": "delivery_1224",
+      "ad_id": "ad_75",
+      "scope_id": "scope_598",
+      "source_id": "secondary-report_1293",
+      "message": "ad_75 in scope_598 passes at 18.0% (90/500), but a 1-event shift moves it to 18.2% (breaches 18.0%).",
+      "settles_before_deadline": null
+    }
+  ],
+  "llm": {
+    "used_llm": false,
+    "model_used": null,
+    "prompt_tokens": 0,
+    "completion_tokens": 0
+  },
+  "output_row": {
+    "case_id": "case_521",
+    "allocations_json": "[{\"ad_variant_id\":\"ad_75\",\"scope\":{\"scope_id\":\"scope_598\"},\"allocation_usd\":155}]",
+    "unallocated_budget_usd": 0,
+    "decision_metrics_json": "[{\"ad_variant_id\":\"ad_75\",\"scope\":{\"scope_id\":\"scope_599\"},\"spend_usd\":605.15,\"qualifying_outcomes\":140,\"primary\":{\"name\":\"cost_per_outcome\",\"value\":4.32,\"unit\":\"USD\",\"status\":\"confirmed\"},\"secondary\":{\"name\":\"dealer_no_show_rate\",\"value\":17.0,\"unit\":\"percent\",\"numerator\":85,\"denominator\":500,\"status\":\"confirmed\",\"operator\":\"<=\",\"limit\":18,\"meets_limit\":true}},{\"ad_variant_id\":\"ad_75\",\"scope\":{\"scope_id\":\"scope_598\"},\"spend_usd\":484.15,\"qualifying_outcomes\":110,\"primary\":{\"name\":\"cost_per_outcome\",\"value\":4.4,\"unit\":\"USD\",\"status\":\"confirmed\"},\"secondary\":{\"name\":\"dealer_no_show_rate\",\"value\":18.0,\"unit\":\"percent\",\"numerator\":90,\"denominator\":500,\"status\":\"confirmed\",\"operator\":\"<=\",\"limit\":18,\"meets_limit\":true}},{\"ad_variant_id\":\"ad_76\",\"scope\":{\"scope_id\":\"scope_598\"},\"spend_usd\":484.15,\"qualifying_outcomes\":85,\"primary\":{\"name\":\"cost_per_outcome\",\"value\":5.7,\"unit\":\"USD\",\"status\":\"confirmed\"},\"secondary\":{\"name\":\"dealer_no_show_rate\",\"value\":16.0,\"unit\":\"percent\",\"numerator\":68,\"denominator\":425,\"status\":\"confirmed\",\"operator\":\"<=\",\"limit\":18,\"meets_limit\":true}}]",
+    "creative_recommendations_json": "[]",
+    "comparisons_json": "[]",
+    "evidence_refs_json": "[{\"source_id\":\"case_521\",\"detail\":\"Objective cost_per_outcome on attended_eligible_kangoo_e_tech_test_drive; budget $155; cutoff 2026-04-26; secondary dealer_no_show_rate <= 18%.\"},{\"source_id\":\"scope_598\",\"detail\":\"Eligible placement in Greater London. Spend cap $155.\"},{\"source_id\":\"scope_599\",\"detail\":\"Ineligible placement in West Midlands. Spend cap uncapped.\"},{\"source_id\":\"outcome-report_2566\",\"detail\":\"West Midlands outcome report for ad_75: 140 (attended_eligible_kangoo_e_tech_test_drive).\"},{\"source_id\":\"secondary-report_1295\",\"detail\":\"dealer_no_show_rate was 85 of 500 over 3 days.\"},{\"source_id\":\"outcome-report_2562\",\"detail\":\"Greater London outcome report for ad_75: 110 (attended_eligible_kangoo_e_tech_test_drive).\"},{\"source_id\":\"secondary-report_1293\",\"detail\":\"dealer_no_show_rate was 90 of 500 over 3 days.\"},{\"source_id\":\"delivery_1224\",\"detail\":\"ad_75 ran in Greater London on 2026-04-05 and spent $484.15.\"},{\"source_id\":\"outcome-report_2564\",\"detail\":\"Greater London outcome report for ad_76: 85 (attended_eligible_kangoo_e_tech_test_drive).\"},{\"source_id\":\"secondary-report_1294\",\"detail\":\"dealer_no_show_rate was 68 of 425 over 3 days.\"}]",
+    "rationale": "Allocated budget to eligible passing placements: ad_75 in scope_598 ($155)."
+  }
+}

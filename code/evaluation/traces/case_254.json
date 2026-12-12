@@ -1,0 +1,64 @@
+{
+  "case_id": "case_254",
+  "campaign_id": "campaign_27",
+  "as_of": "2026-05-05",
+  "decision_deadline": "2026-05-09",
+  "retrieved": {
+    "scope_ids": [
+      "scope_454"
+    ],
+    "delivery_ids": [
+      "delivery_1005",
+      "delivery_1006"
+    ],
+    "referenced_delivery_ids": [],
+    "ab_test_ids": [],
+    "ad_ids": [
+      "ad_127",
+      "ad_128",
+      "ad_129",
+      "ad_130",
+      "ad_183",
+      "ad_208",
+      "ad_209"
+    ]
+  },
+  "allocation_mode": "efficiency_waterfall",
+  "allocations": [
+    {
+      "ad_variant_id": "ad_128",
+      "scope_id": "scope_454",
+      "allocation_usd": 80.0,
+      "rationale_note": "Ranked eligible placement (cost_per_outcome=6.29, secondary=8.11% <= 10.0%)."
+    }
+  ],
+  "unallocated_budget_usd": 80.0,
+  "uncertainty_flags": [
+    {
+      "category": "pending_outcome",
+      "severity": "blocking",
+      "delivery_id": "delivery_1005",
+      "ad_id": "ad_127",
+      "scope_id": "scope_454",
+      "source_id": "outcome-report_2070",
+      "message": "Primary outcome for ad_127 in scope_454 is pending (expected 2026-05-10).",
+      "settles_before_deadline": false
+    }
+  ],
+  "llm": {
+    "used_llm": true,
+    "model_used": "openai/gpt-oss-20b",
+    "prompt_tokens": 718,
+    "completion_tokens": 335
+  },
+  "output_row": {
+    "case_id": "case_254",
+    "allocations_json": "[{\"ad_variant_id\":\"ad_128\",\"scope\":{\"scope_id\":\"scope_454\"},\"allocation_usd\":80}]",
+    "unallocated_budget_usd": 80,
+    "decision_metrics_json": "[{\"ad_variant_id\":\"ad_127\",\"scope\":{\"scope_id\":\"scope_454\"},\"spend_usd\":81.74,\"qualifying_outcomes\":null,\"primary\":{\"name\":\"cost_per_outcome\",\"value\":null,\"unit\":\"USD\",\"status\":\"pending\"},\"secondary\":{\"name\":\"featured_bar_substitution_rate\",\"value\":7.27,\"unit\":\"percent\",\"numerator\":4,\"denominator\":55,\"status\":\"confirmed\",\"operator\":\"<=\",\"limit\":10,\"meets_limit\":true}},{\"ad_variant_id\":\"ad_128\",\"scope\":{\"scope_id\":\"scope_454\"},\"spend_usd\":81.74,\"qualifying_outcomes\":13,\"primary\":{\"name\":\"cost_per_outcome\",\"value\":6.29,\"unit\":\"USD\",\"status\":\"confirmed\"},\"secondary\":{\"name\":\"featured_bar_substitution_rate\",\"value\":8.11,\"unit\":\"percent\",\"numerator\":6,\"denominator\":74,\"status\":\"confirmed\",\"operator\":\"<=\",\"limit\":10,\"meets_limit\":true}}]",
+    "creative_recommendations_json": "[]",
+    "comparisons_json": "[]",
+    "evidence_refs_json": "[{\"source_id\":\"case_254\",\"detail\":\"Objective cost_per_outcome on retained_order_with_featured_creme_bar; budget $160; cutoff 2026-05-05; secondary featured_bar_substitution_rate <= 10%.\"},{\"source_id\":\"scope_454\",\"detail\":\"Eligible placement in Northeast. Spend cap uncapped.\"},{\"source_id\":\"outcome-report_2070\",\"detail\":\"Northeast outcome report for ad_127: pending (retained_order_with_featured_creme_bar).\"},{\"source_id\":\"secondary-report_1074\",\"detail\":\"featured_bar_substitution_rate was 4 of 55 over 3 days.\"},{\"source_id\":\"outcome-report_2069\",\"detail\":\"Northeast outcome report for ad_128: 13 (retained_order_with_featured_creme_bar).\"},{\"source_id\":\"secondary-report_1075\",\"detail\":\"featured_bar_substitution_rate was 6 of 74 over 3 days.\"},{\"source_id\":\"ad-limit_97\",\"detail\":\"Ad limit $80: Current approved ceiling for this delivery line.\"},{\"source_id\":\"delivery_1006\",\"detail\":\"ad_128 ran in Northeast on 2026-04-24 and spent $81.74.\"}]",
+    "rationale": "The only confirmed delivery (delivery_1006) has 13 outcomes at a cost per outcome of $6.29, satisfying the requirement of at least 11 confirmed outcomes before funding an unproven option. However, the ad limit for ad_128 caps spend at $80, and the remaining $80 unallocated budget cannot be used without exceeding this ceiling. Therefore, we cannot commit the full $160 today; only the $80 already allocated to ad_128 can be used, and the additional $80 must remain uncommitted until further evidence or a new allocation is approved."
+  }
+}

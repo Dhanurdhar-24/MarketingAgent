@@ -1,0 +1,69 @@
+{
+  "case_id": "case_166",
+  "campaign_id": "campaign_24",
+  "as_of": "2026-02-07",
+  "decision_deadline": "2026-02-10",
+  "retrieved": {
+    "scope_ids": [
+      "scope_223",
+      "scope_224"
+    ],
+    "delivery_ids": [
+      "delivery_669",
+      "delivery_670",
+      "delivery_671"
+    ],
+    "referenced_delivery_ids": [],
+    "ab_test_ids": [
+      "ab-test_166"
+    ],
+    "ad_ids": [
+      "ad_113",
+      "ad_114",
+      "ad_115",
+      "ad_116",
+      "ad_179",
+      "ad_180",
+      "ad_198",
+      "ad_199"
+    ]
+  },
+  "allocation_mode": "efficiency_waterfall",
+  "allocations": [
+    {
+      "ad_variant_id": "ad_179",
+      "scope_id": "scope_223",
+      "allocation_usd": 145.0,
+      "rationale_note": "Ranked eligible placement (cost_per_outcome=4.67, secondary=8.54% <= 10.0%)."
+    }
+  ],
+  "unallocated_budget_usd": 0.0,
+  "uncertainty_flags": [
+    {
+      "category": "ineligible_scope",
+      "severity": "blocking",
+      "delivery_id": "delivery_671",
+      "ad_id": "ad_114",
+      "scope_id": "scope_224",
+      "source_id": "scope_224",
+      "message": "Scope scope_224 (West Coast) is marked ineligible.",
+      "settles_before_deadline": null
+    }
+  ],
+  "llm": {
+    "used_llm": true,
+    "model_used": "openai/gpt-oss-120b",
+    "prompt_tokens": 1188,
+    "completion_tokens": 387
+  },
+  "output_row": {
+    "case_id": "case_166",
+    "allocations_json": "[{\"ad_variant_id\":\"ad_179\",\"scope\":{\"scope_id\":\"scope_223\"},\"allocation_usd\":145}]",
+    "unallocated_budget_usd": 0,
+    "decision_metrics_json": "[{\"ad_variant_id\":\"ad_113\",\"scope\":{\"scope_id\":\"scope_223\"},\"spend_usd\":1050.3,\"qualifying_outcomes\":99,\"primary\":{\"name\":\"cost_per_outcome\",\"value\":10.61,\"unit\":\"USD\",\"status\":\"confirmed\"},\"secondary\":{\"name\":\"post_publish_verification_failure_rate\",\"value\":8.8,\"unit\":\"percent\",\"numerator\":99,\"denominator\":1125,\"status\":\"confirmed\",\"operator\":\"<=\",\"limit\":10,\"meets_limit\":true}},{\"ad_variant_id\":\"ad_179\",\"scope\":{\"scope_id\":\"scope_223\"},\"spend_usd\":1050.3,\"qualifying_outcomes\":225,\"primary\":{\"name\":\"cost_per_outcome\",\"value\":4.67,\"unit\":\"USD\",\"status\":\"confirmed\"},\"secondary\":{\"name\":\"post_publish_verification_failure_rate\",\"value\":8.54,\"unit\":\"percent\",\"numerator\":63,\"denominator\":738,\"status\":\"confirmed\",\"operator\":\"<=\",\"limit\":10,\"meets_limit\":true}},{\"ad_variant_id\":\"ad_114\",\"scope\":{\"scope_id\":\"scope_224\"},\"spend_usd\":892.71,\"qualifying_outcomes\":270,\"primary\":{\"name\":\"cost_per_outcome\",\"value\":3.31,\"unit\":\"USD\",\"status\":\"confirmed\"},\"secondary\":{\"name\":\"post_publish_verification_failure_rate\",\"value\":8.62,\"unit\":\"percent\",\"numerator\":90,\"denominator\":1044,\"status\":\"confirmed\",\"operator\":\"<=\",\"limit\":10,\"meets_limit\":true}}]",
+    "creative_recommendations_json": "[]",
+    "comparisons_json": "[{\"status\":\"analyzed\",\"comparison_id\":\"ab-test_166\",\"arms\":[\"arm_01\",\"arm_02\"],\"varied\":[\"opening line added to ad copy\"],\"held_fixed\":[\"audience eligibility\",\"platform and placement\",\"delivery dates\",\"media asset\",\"offer\",\"original body copy (core message)\",\"CTA label (none)\",\"total arm spend\"],\"finding\":\"arm_01 ($1050, outcomes=99, primary=10.61, secondary=8.8% (99/1125), meets_limit=True); arm_02 ($1050, outcomes=225, primary=4.67, secondary=8.54% (63/738), meets_limit=True).\"}]",
+    "evidence_refs_json": "[{\"source_id\":\"case_166\",\"detail\":\"Objective cost_per_outcome on verified_first_published_working_project; budget $145; cutoff 2026-02-07; secondary post_publish_verification_failure_rate <= 10%.\"},{\"source_id\":\"scope_223\",\"detail\":\"Eligible placement in Northeast. Spend cap $145.\"},{\"source_id\":\"scope_224\",\"detail\":\"Ineligible placement in West Coast. Spend cap uncapped.\"},{\"source_id\":\"outcome-report_1394\",\"detail\":\"Northeast outcome report for ad_113: 99 (verified_first_published_working_project).\"},{\"source_id\":\"secondary-report_764\",\"detail\":\"post_publish_verification_failure_rate was 99 of 1125 over 3 days.\"},{\"source_id\":\"outcome-report_1396\",\"detail\":\"Northeast outcome report for ad_179: 225 (verified_first_published_working_project).\"},{\"source_id\":\"secondary-report_765\",\"detail\":\"post_publish_verification_failure_rate was 63 of 738 over 3 days.\"},{\"source_id\":\"delivery_670\",\"detail\":\"ad_179 ran in Northeast on 2025-12-03 and spent $1050.3.\"},{\"source_id\":\"outcome-report_1398\",\"detail\":\"West Coast outcome report for ad_114: 270 (verified_first_published_working_project).\"},{\"source_id\":\"secondary-report_766\",\"detail\":\"post_publish_verification_failure_rate was 90 of 1044 over 3 days.\"},{\"source_id\":\"ab-test_166\",\"detail\":\"Completed comparison ab-test_166 retrieved at cutoff 2026-02-07.\"}]",
+    "rationale": "The verified data shows the single creative edit (adding an opening line) drives a substantial cost‑per‑outcome drop while keeping post‑publish verification failure under the 10% threshold. We can claim the edit improves efficiency and repeat it in the same Northeast YouTube feed context; additional evidence would be needed only to confirm performance in other regions or platforms."
+  }
+}

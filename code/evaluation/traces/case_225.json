@@ -1,0 +1,64 @@
+{
+  "case_id": "case_225",
+  "campaign_id": "campaign_16",
+  "as_of": "2026-05-19",
+  "decision_deadline": "2026-05-21",
+  "retrieved": {
+    "scope_ids": [
+      "scope_431",
+      "scope_432"
+    ],
+    "delivery_ids": [
+      "delivery_970",
+      "delivery_971"
+    ],
+    "referenced_delivery_ids": [],
+    "ab_test_ids": [],
+    "ad_ids": [
+      "ad_167",
+      "ad_188",
+      "ad_71",
+      "ad_72",
+      "ad_73",
+      "ad_74"
+    ]
+  },
+  "allocation_mode": "efficiency_waterfall",
+  "allocations": [
+    {
+      "ad_variant_id": "ad_71",
+      "scope_id": "scope_432",
+      "allocation_usd": 75.0,
+      "rationale_note": "Ranked eligible placement (cost_per_outcome=6.79, secondary=7.96% <= 10.0%)."
+    }
+  ],
+  "unallocated_budget_usd": 75.0,
+  "uncertainty_flags": [
+    {
+      "category": "pending_outcome",
+      "severity": "blocking",
+      "delivery_id": "delivery_970",
+      "ad_id": "ad_72",
+      "scope_id": "scope_431",
+      "source_id": "outcome-report_1989",
+      "message": "Primary outcome for ad_72 in scope_431 is pending (expected 2026-05-22).",
+      "settles_before_deadline": false
+    }
+  ],
+  "llm": {
+    "used_llm": true,
+    "model_used": "openai/gpt-oss-120b",
+    "prompt_tokens": 1066,
+    "completion_tokens": 246
+  },
+  "output_row": {
+    "case_id": "case_225",
+    "allocations_json": "[{\"ad_variant_id\":\"ad_71\",\"scope\":{\"scope_id\":\"scope_432\"},\"allocation_usd\":75}]",
+    "unallocated_budget_usd": 75,
+    "decision_metrics_json": "[{\"ad_variant_id\":\"ad_72\",\"scope\":{\"scope_id\":\"scope_431\"},\"spend_usd\":67.94,\"qualifying_outcomes\":null,\"primary\":{\"name\":\"cost_per_outcome\",\"value\":null,\"unit\":\"USD\",\"status\":\"pending\"},\"secondary\":{\"name\":\"invalid_campaign_code_rate\",\"value\":7.56,\"unit\":\"percent\",\"numerator\":9,\"denominator\":119,\"status\":\"confirmed\",\"operator\":\"<=\",\"limit\":10,\"meets_limit\":true}},{\"ad_variant_id\":\"ad_71\",\"scope\":{\"scope_id\":\"scope_432\"},\"spend_usd\":67.94,\"qualifying_outcomes\":10,\"primary\":{\"name\":\"cost_per_outcome\",\"value\":6.79,\"unit\":\"USD\",\"status\":\"confirmed\"},\"secondary\":{\"name\":\"invalid_campaign_code_rate\",\"value\":7.96,\"unit\":\"percent\",\"numerator\":9,\"denominator\":113,\"status\":\"confirmed\",\"operator\":\"<=\",\"limit\":10,\"meets_limit\":true}}]",
+    "creative_recommendations_json": "[]",
+    "comparisons_json": "[]",
+    "evidence_refs_json": "[{\"source_id\":\"case_225\",\"detail\":\"Objective cost_per_outcome on verified_eligible_in_store_purchase; budget $150; cutoff 2026-05-19; secondary invalid_campaign_code_rate <= 10%.\"},{\"source_id\":\"scope_431\",\"detail\":\"Eligible placement in Parbhani. Spend cap $150.\"},{\"source_id\":\"scope_432\",\"detail\":\"Eligible placement in Nashik. Spend cap $150.\"},{\"source_id\":\"outcome-report_1989\",\"detail\":\"Parbhani outcome report for ad_72: pending (verified_eligible_in_store_purchase).\"},{\"source_id\":\"secondary-report_1039\",\"detail\":\"invalid_campaign_code_rate was 9 of 119 over 3 days.\"},{\"source_id\":\"outcome-report_1988\",\"detail\":\"Nashik outcome report for ad_71: 10 (verified_eligible_in_store_purchase).\"},{\"source_id\":\"secondary-report_1040\",\"detail\":\"invalid_campaign_code_rate was 9 of 113 over 3 days.\"},{\"source_id\":\"ad-limit_91\",\"detail\":\"Ad limit $75: Current approved ceiling for this delivery line.\"},{\"source_id\":\"delivery_971\",\"detail\":\"ad_71 ran in Nashik on 2026-05-08 and spent $67.94.\"}]",
+    "rationale": "Delivery 971 already reports 10 confirmed outcomes, satisfying the requirement of at least 8 confirmed outcomes before funding any unproven option. Both deliveries are marked eligible and have receipt‑verified in‑store purchase criteria met. The remaining unallocated $75 can be allocated to the pending delivery 970, bringing total spend to the requested $150 before the May 21 deadline."
+  }
+}

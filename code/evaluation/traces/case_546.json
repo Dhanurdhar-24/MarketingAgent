@@ -1,0 +1,62 @@
+{
+  "case_id": "case_546",
+  "campaign_id": "campaign_06",
+  "as_of": "2026-03-12",
+  "decision_deadline": "2026-03-16",
+  "retrieved": {
+    "scope_ids": [
+      "scope_1008",
+      "scope_1009"
+    ],
+    "delivery_ids": [
+      "delivery_1849",
+      "delivery_1850",
+      "delivery_1851"
+    ],
+    "referenced_delivery_ids": [],
+    "ab_test_ids": [],
+    "ad_ids": [
+      "ad_151",
+      "ad_152",
+      "ad_196",
+      "ad_197",
+      "ad_28",
+      "ad_29",
+      "ad_30",
+      "ad_31"
+    ]
+  },
+  "allocation_mode": "efficiency_waterfall",
+  "allocations": [
+    {
+      "ad_variant_id": "ad_29",
+      "scope_id": "scope_1008",
+      "allocation_usd": 72.0,
+      "rationale_note": "Ranked eligible placement (cost_per_outcome=4.12, secondary=8.51% <= 10.0%)."
+    },
+    {
+      "ad_variant_id": "ad_29",
+      "scope_id": "scope_1009",
+      "allocation_usd": 35.0,
+      "rationale_note": "Ranked eligible placement (cost_per_outcome=7.42, secondary=5.88% <= 10.0%)."
+    }
+  ],
+  "unallocated_budget_usd": 38.0,
+  "uncertainty_flags": [],
+  "llm": {
+    "used_llm": false,
+    "model_used": null,
+    "prompt_tokens": 0,
+    "completion_tokens": 0
+  },
+  "output_row": {
+    "case_id": "case_546",
+    "allocations_json": "[{\"ad_variant_id\":\"ad_29\",\"scope\":{\"scope_id\":\"scope_1008\"},\"allocation_usd\":72},{\"ad_variant_id\":\"ad_29\",\"scope\":{\"scope_id\":\"scope_1009\"},\"allocation_usd\":35}]",
+    "unallocated_budget_usd": 38,
+    "decision_metrics_json": "[{\"ad_variant_id\":\"ad_28\",\"scope\":{\"scope_id\":\"scope_1008\"},\"spend_usd\":362.88,\"qualifying_outcomes\":64,\"primary\":{\"name\":\"cost_per_outcome\",\"value\":5.67,\"unit\":\"USD\",\"status\":\"confirmed\"},\"secondary\":{\"name\":\"number_transfer_failure_rate\",\"value\":8.06,\"unit\":\"percent\",\"numerator\":40,\"denominator\":496,\"status\":\"confirmed\",\"operator\":\"<=\",\"limit\":10,\"meets_limit\":true}},{\"ad_variant_id\":\"ad_29\",\"scope\":{\"scope_id\":\"scope_1008\"},\"spend_usd\":362.88,\"qualifying_outcomes\":88,\"primary\":{\"name\":\"cost_per_outcome\",\"value\":4.12,\"unit\":\"USD\",\"status\":\"confirmed\"},\"secondary\":{\"name\":\"number_transfer_failure_rate\",\"value\":8.51,\"unit\":\"percent\",\"numerator\":16,\"denominator\":188,\"status\":\"confirmed\",\"operator\":\"<=\",\"limit\":10,\"meets_limit\":true}},{\"ad_variant_id\":\"ad_29\",\"scope\":{\"scope_id\":\"scope_1009\"},\"spend_usd\":385.6,\"qualifying_outcomes\":52,\"primary\":{\"name\":\"cost_per_outcome\",\"value\":7.42,\"unit\":\"USD\",\"status\":\"confirmed\"},\"secondary\":{\"name\":\"number_transfer_failure_rate\",\"value\":5.88,\"unit\":\"percent\",\"numerator\":12,\"denominator\":204,\"status\":\"confirmed\",\"operator\":\"<=\",\"limit\":10,\"meets_limit\":true}}]",
+    "creative_recommendations_json": "[]",
+    "comparisons_json": "[]",
+    "evidence_refs_json": "[{\"source_id\":\"case_546\",\"detail\":\"Objective cost_per_outcome on four_distinct_lines_active_and_ports_complete; budget $145; cutoff 2026-03-12; secondary number_transfer_failure_rate <= 10%.\"},{\"source_id\":\"scope_1008\",\"detail\":\"Eligible placement in Dallas–Fort Worth. Spend cap $72.\"},{\"source_id\":\"scope_1009\",\"detail\":\"Eligible placement in Houston. Spend cap $35.\"},{\"source_id\":\"outcome-report_3886\",\"detail\":\"Dallas–Fort Worth outcome report for ad_28: 64 (four_distinct_lines_active_and_ports_complete).\"},{\"source_id\":\"secondary-report_1918\",\"detail\":\"number_transfer_failure_rate was 40 of 496 over 3 days.\"},{\"source_id\":\"ad-limit_422\",\"detail\":\"Ad limit $72: Placement approval for this variant and segment.\"},{\"source_id\":\"outcome-report_3888\",\"detail\":\"Dallas–Fort Worth outcome report for ad_29: 88 (four_distinct_lines_active_and_ports_complete).\"},{\"source_id\":\"secondary-report_1919\",\"detail\":\"number_transfer_failure_rate was 16 of 188 over 3 days.\"},{\"source_id\":\"ad-limit_423\",\"detail\":\"Ad limit $72: Placement approval for this variant and segment.\"},{\"source_id\":\"delivery_1850\",\"detail\":\"ad_29 ran in Dallas–Fort Worth on 2025-05-15 and spent $362.88.\"},{\"source_id\":\"outcome-report_3890\",\"detail\":\"Houston outcome report for ad_29: 52 (four_distinct_lines_active_and_ports_complete).\"},{\"source_id\":\"secondary-report_1920\",\"detail\":\"number_transfer_failure_rate was 12 of 204 over 3 days.\"},{\"source_id\":\"delivery_1851\",\"detail\":\"ad_29 ran in Houston on 2025-05-15 and spent $385.6.\"}]",
+    "rationale": "Allocated budget to eligible passing placements: ad_29 in scope_1008 ($72), ad_29 in scope_1009 ($35). Left $38 unallocated due to caps or unconfirmed evidence."
+  }
+}

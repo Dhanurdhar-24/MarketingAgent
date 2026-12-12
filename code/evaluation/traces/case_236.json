@@ -1,0 +1,68 @@
+{
+  "case_id": "case_236",
+  "campaign_id": "campaign_03",
+  "as_of": "2026-06-04",
+  "decision_deadline": "2026-06-06",
+  "retrieved": {
+    "scope_ids": [
+      "scope_1179",
+      "scope_1180"
+    ],
+    "delivery_ids": [
+      "delivery_2099",
+      "delivery_2097",
+      "delivery_2098"
+    ],
+    "referenced_delivery_ids": [],
+    "ab_test_ids": [],
+    "ad_ids": [
+      "ad_12",
+      "ad_13",
+      "ad_14",
+      "ad_146",
+      "ad_15",
+      "ad_16",
+      "ad_17",
+      "ad_192",
+      "ad_193"
+    ]
+  },
+  "allocation_mode": "efficiency_waterfall",
+  "allocations": [
+    {
+      "ad_variant_id": "ad_12",
+      "scope_id": "scope_1179",
+      "allocation_usd": 130.0,
+      "rationale_note": "Ranked eligible placement (cost_per_outcome=6.41, secondary=6.52% <= 10.0%)."
+    }
+  ],
+  "unallocated_budget_usd": 0.0,
+  "uncertainty_flags": [
+    {
+      "category": "ineligible_scope",
+      "severity": "blocking",
+      "delivery_id": "delivery_2099",
+      "ad_id": "ad_146",
+      "scope_id": "scope_1180",
+      "source_id": "scope_1180",
+      "message": "Scope scope_1180 (Boston) is marked ineligible.",
+      "settles_before_deadline": null
+    }
+  ],
+  "llm": {
+    "used_llm": true,
+    "model_used": "openai/gpt-oss-120b",
+    "prompt_tokens": 1193,
+    "completion_tokens": 549
+  },
+  "output_row": {
+    "case_id": "case_236",
+    "allocations_json": "[{\"ad_variant_id\":\"ad_12\",\"scope\":{\"scope_id\":\"scope_1179\"},\"allocation_usd\":130}]",
+    "unallocated_budget_usd": 0,
+    "decision_metrics_json": "[{\"ad_variant_id\":\"ad_146\",\"scope\":{\"scope_id\":\"scope_1180\"},\"spend_usd\":753.52,\"qualifying_outcomes\":152,\"primary\":{\"name\":\"cost_per_outcome\",\"value\":4.96,\"unit\":\"USD\",\"status\":\"confirmed\"},\"secondary\":{\"name\":\"seven_day_uninstall_rate\",\"value\":7.33,\"unit\":\"percent\",\"numerator\":55,\"denominator\":750,\"status\":\"confirmed\",\"operator\":\"<=\",\"limit\":10,\"meets_limit\":true}},{\"ad_variant_id\":\"ad_13\",\"scope\":{\"scope_id\":\"scope_1179\"},\"spend_usd\":666.32,\"qualifying_outcomes\":104,\"primary\":{\"name\":\"cost_per_outcome\",\"value\":6.41,\"unit\":\"USD\",\"status\":\"confirmed\"},\"secondary\":{\"name\":\"seven_day_uninstall_rate\",\"value\":7.84,\"unit\":\"percent\",\"numerator\":32,\"denominator\":408,\"status\":\"confirmed\",\"operator\":\"<=\",\"limit\":10,\"meets_limit\":true}},{\"ad_variant_id\":\"ad_12\",\"scope\":{\"scope_id\":\"scope_1179\"},\"spend_usd\":666.32,\"qualifying_outcomes\":104,\"primary\":{\"name\":\"cost_per_outcome\",\"value\":6.41,\"unit\":\"USD\",\"status\":\"confirmed\"},\"secondary\":{\"name\":\"seven_day_uninstall_rate\",\"value\":6.52,\"unit\":\"percent\",\"numerator\":24,\"denominator\":368,\"status\":\"confirmed\",\"operator\":\"<=\",\"limit\":10,\"meets_limit\":true}}]",
+    "creative_recommendations_json": "[]",
+    "comparisons_json": "[]",
+    "evidence_refs_json": "[{\"source_id\":\"case_236\",\"detail\":\"Objective cost_per_outcome on first_fulfilled_attributed_app_order; budget $130; cutoff 2026-06-04; secondary seven_day_uninstall_rate <= 10%.\"},{\"source_id\":\"scope_1179\",\"detail\":\"Eligible placement in Seattle. Spend cap $130.\"},{\"source_id\":\"scope_1180\",\"detail\":\"Ineligible placement in Boston. Spend cap uncapped.\"},{\"source_id\":\"outcome-report_4410\",\"detail\":\"Boston outcome report for ad_146: 152 (first_fulfilled_attributed_app_order).\"},{\"source_id\":\"secondary-report_2148\",\"detail\":\"seven_day_uninstall_rate was 55 of 750 over 7 days.\"},{\"source_id\":\"outcome-report_4406\",\"detail\":\"Seattle outcome report for ad_13: 104 (first_fulfilled_attributed_app_order).\"},{\"source_id\":\"secondary-report_2146\",\"detail\":\"seven_day_uninstall_rate was 32 of 408 over 7 days.\"},{\"source_id\":\"ad-limit_626\",\"detail\":\"Ad limit $105: Seattle mobile video clearance. Keep the app order-ahead message and show a working pickup-time choice in the video itself. The caption and destination must stay unchanged.\"},{\"source_id\":\"outcome-report_4408\",\"detail\":\"Seattle outcome report for ad_12: 104 (first_fulfilled_attributed_app_order).\"},{\"source_id\":\"secondary-report_2147\",\"detail\":\"seven_day_uninstall_rate was 24 of 368 over 7 days.\"},{\"source_id\":\"ad-limit_629\",\"detail\":\"Ad limit $130: Cross-check this unit against the same placement sign-off. Seattle mobile video clearance. Keep the app order-ahead message and show a working pickup-time choice in the video itself. The caption and destination must stay unchanged.\"},{\"source_id\":\"delivery_2098\",\"detail\":\"ad_12 ran in Seattle on 2026-04-21 and spent $666.32.\"},{\"source_id\":\"video-segment_449\",\"detail\":\"First 3 seconds of ad_13 clip, 114 CTA clicks, per‑100 view rate 0.9\"},{\"source_id\":\"video-segment_451\",\"detail\":\"Mid‑clip (00:04–00:07.8) shows higher CTA density (244 clicks, 3.6 per‑100), useful for later test creative.\"}]",
+    "rationale": "Ad_13 is the only Seattle‑eligible creative with remaining budget and approved placement; its video segment data confirms the opening seconds effectively communicate the pickup‑time choice. Bringing forward the 0‑3 s segment and preserving the copy will maximize early engagement for the next test. Additional segment insights (e.g., 00:04–00:07.8) could be tested if more slots become available."
+  }
+}

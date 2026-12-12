@@ -1,0 +1,64 @@
+{
+  "case_id": "case_335",
+  "campaign_id": "campaign_07",
+  "as_of": "2026-05-14",
+  "decision_deadline": "2026-05-16",
+  "retrieved": {
+    "scope_ids": [
+      "scope_852",
+      "scope_853"
+    ],
+    "delivery_ids": [
+      "delivery_1619",
+      "delivery_1620"
+    ],
+    "referenced_delivery_ids": [],
+    "ab_test_ids": [],
+    "ad_ids": [
+      "ad_153",
+      "ad_32",
+      "ad_33",
+      "ad_34",
+      "ad_35",
+      "ad_36"
+    ]
+  },
+  "allocation_mode": "efficiency_waterfall",
+  "allocations": [
+    {
+      "ad_variant_id": "ad_34",
+      "scope_id": "scope_853",
+      "allocation_usd": 75.0,
+      "rationale_note": "Ranked eligible placement (cost_per_outcome=6.89, secondary=7.14% <= 10.0%)."
+    }
+  ],
+  "unallocated_budget_usd": 75.0,
+  "uncertainty_flags": [
+    {
+      "category": "zero_cap",
+      "severity": "blocking",
+      "delivery_id": "delivery_1619",
+      "ad_id": "ad_33",
+      "scope_id": "scope_852",
+      "source_id": "ad-limit_283",
+      "message": "Ad ad_33 in scope_852 has $0 cap: Updated operations approval for compatible case models in serviceable pin codes. Availability is local and cannot be transferred.",
+      "settles_before_deadline": null
+    }
+  ],
+  "llm": {
+    "used_llm": true,
+    "model_used": "openai/gpt-oss-120b",
+    "prompt_tokens": 741,
+    "completion_tokens": 260
+  },
+  "output_row": {
+    "case_id": "case_335",
+    "allocations_json": "[{\"ad_variant_id\":\"ad_34\",\"scope\":{\"scope_id\":\"scope_853\"},\"allocation_usd\":75}]",
+    "unallocated_budget_usd": 75,
+    "decision_metrics_json": "[{\"ad_variant_id\":\"ad_33\",\"scope\":{\"scope_id\":\"scope_852\"},\"spend_usd\":530.74,\"qualifying_outcomes\":119,\"primary\":{\"name\":\"cost_per_outcome\",\"value\":4.46,\"unit\":\"USD\",\"status\":\"confirmed\"},\"secondary\":{\"name\":\"eligible_case_return_rate\",\"value\":5.71,\"unit\":\"percent\",\"numerator\":14,\"denominator\":245,\"status\":\"confirmed\",\"operator\":\"<=\",\"limit\":10,\"meets_limit\":true}},{\"ad_variant_id\":\"ad_34\",\"scope\":{\"scope_id\":\"scope_853\"},\"spend_usd\":530.74,\"qualifying_outcomes\":77,\"primary\":{\"name\":\"cost_per_outcome\",\"value\":6.89,\"unit\":\"USD\",\"status\":\"confirmed\"},\"secondary\":{\"name\":\"eligible_case_return_rate\",\"value\":7.14,\"unit\":\"percent\",\"numerator\":35,\"denominator\":490,\"status\":\"confirmed\",\"operator\":\"<=\",\"limit\":10,\"meets_limit\":true}}]",
+    "creative_recommendations_json": "[]",
+    "comparisons_json": "[]",
+    "evidence_refs_json": "[{\"source_id\":\"case_335\",\"detail\":\"Objective cost_per_outcome on retained_eligible_stack_case_order; budget $150; cutoff 2026-05-14; secondary eligible_case_return_rate <= 10%.\"},{\"source_id\":\"scope_852\",\"detail\":\"Eligible placement in Mumbai. Spend cap $150.\"},{\"source_id\":\"scope_853\",\"detail\":\"Eligible placement in Delhi NCR. Spend cap $150.\"},{\"source_id\":\"outcome-report_3406\",\"detail\":\"Mumbai outcome report for ad_33: 119 (retained_eligible_stack_case_order).\"},{\"source_id\":\"secondary-report_1688\",\"detail\":\"eligible_case_return_rate was 14 of 245 over 7 days.\"},{\"source_id\":\"ad-limit_283\",\"detail\":\"Ad limit $0: Updated operations approval for compatible case models in serviceable pin codes. Availability is local and cannot be transferred.\"},{\"source_id\":\"outcome-report_3408\",\"detail\":\"Delhi NCR outcome report for ad_34: 77 (retained_eligible_stack_case_order).\"},{\"source_id\":\"secondary-report_1689\",\"detail\":\"eligible_case_return_rate was 35 of 490 over 7 days.\"},{\"source_id\":\"ad-limit_285\",\"detail\":\"Ad limit $75: Approved local backup capacity.\"},{\"source_id\":\"delivery_1620\",\"detail\":\"ad_34 ran in Delhi NCR on 2026-02-21 and spent $530.74.\"}]",
+    "rationale": "There are 196 eligible Stack Leatherette orders (119 from delivery_1619 and 77 from delivery_1620) that were paid, fulfilled, and retained. The case budget is $150 with $75 already allocated, leaving $75 of unallocated budget that can be spent before the 2026-05-16 cutoff. Additional spend beyond this $75 would require extra budget or reallocation."
+  }
+}
